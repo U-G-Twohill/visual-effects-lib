@@ -1,0 +1,25 @@
+/* effects/liquid-colors.css */
+[data-effect="liquid-colors"] {
+  position: relative;
+  overflow: hidden;
+  z-index: 0;
+}
+[data-effect="liquid-colors"] .ve-liquid-colors {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+[data-effect="liquid-colors"] .liquid-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(20px);
+  mix-blend-mode: screen;
+  animation: ve-blob-move 15s infinite ease-in-out;
+}
+@keyframes ve-blob-move {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25% { transform: translate(50px, -30px) scale(1.1); }
+  50% { transform: translate(-30px, 50px) scale(0.9); }
+  75% { transform: translate(30px, 30px) scale(1.05); }
+}

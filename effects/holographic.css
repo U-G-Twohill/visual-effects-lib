@@ -1,0 +1,41 @@
+/* effects/holographic.css */
+[data-effect="holographic"] {
+  --holo-speed: 3s;
+  position: relative;
+  overflow: hidden;
+  z-index: 0;
+  background: linear-gradient(
+    45deg,
+    #ff006e,
+    #8338ec,
+    #3a86ff,
+    #06ffa5,
+    #ffbe0b,
+    #ff006e
+  );
+  background-size: 300% 300%;
+  animation: ve-holographic-shift var(--holo-speed) ease infinite;
+}
+[data-effect="holographic"] .ve-holo-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(255, 255, 255, 0.03) 2px,
+    rgba(255, 255, 255, 0.03) 4px
+  );
+  animation: ve-scan-lines 8s linear infinite;
+}
+@keyframes ve-holographic-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+@keyframes ve-scan-lines {
+  0% { background-position: 0 0; }
+  100% { background-position: 0 100px; }
+}

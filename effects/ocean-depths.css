@@ -1,0 +1,32 @@
+/* effects/ocean-depths.css */
+[data-effect="ocean-depths"] {
+  --ocean-bg1: #0a1628;
+  --ocean-bg2: #001e3c;
+  --ocean-bg3: #003566;
+  --ocean-wave: rgba(0, 119, 190, 0.25);
+  position: relative;
+  overflow: hidden;
+  z-index: 0;
+  background: linear-gradient(180deg, var(--ocean-bg1) 0%, var(--ocean-bg2) 50%, var(--ocean-bg3) 100%);
+}
+[data-effect="ocean-depths"] .ve-ocean-depths {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+[data-effect="ocean-depths"] .ocean-layer {
+  position: absolute;
+  width: 140%;
+  left: -20%;
+  height: 60%;
+  filter: blur(40px);
+  mix-blend-mode: screen;
+  animation: ve-ocean-rise 20s ease-in-out infinite;
+}
+@keyframes ve-ocean-rise {
+  0%, 100% { transform: translateY(80%) scaleY(0.8); opacity: 0; }
+  30% { opacity: 0.7; }
+  50% { transform: translateY(0) scaleY(1); opacity: 1; }
+  70% { opacity: 0.7; }
+}

@@ -1,0 +1,15 @@
+/* effects/magnetic-field.css */
+[data-effect="magnetic-field"] {
+  position: relative;
+  overflow: hidden;
+  z-index: 0;
+  background: #0a0a0a;
+}
+[data-effect="magnetic-field"] .ve-field-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+}

@@ -1,0 +1,19 @@
+/* effects/soft-clouds.css */
+[data-effect="soft-clouds"] {
+  background: linear-gradient(180deg, #fce7f3, #ddd6fe, #bfdbfe);
+  position: relative;
+  overflow: hidden;
+}
+
+[data-effect="soft-clouds"] .cloud-shape {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 100%;
+  filter: blur(10px);
+  animation: cloud-drift linear infinite;
+}
+
+@keyframes cloud-drift {
+  0%   { transform: translateX(-100px); }
+  100% { transform: translateX(calc(100% + 100px)); }
+}

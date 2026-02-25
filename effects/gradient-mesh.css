@@ -1,0 +1,36 @@
+/* effects/gradient-mesh.css */
+[data-effect="gradient-mesh"] {
+  --mesh-color1: rgba(255, 192, 203, 0.3);
+  --mesh-color2: rgba(135, 206, 235, 0.3);
+  --mesh-color3: rgba(152, 251, 152, 0.3);
+  --mesh-bg: #1a1a2e;
+  position: relative;
+  overflow: hidden;
+  z-index: 0;
+  background: var(--mesh-bg);
+}
+[data-effect="gradient-mesh"] .ve-gradient-mesh {
+  position: absolute;
+  inset: -30%;
+  pointer-events: none;
+  z-index: -1;
+  filter: blur(80px);
+  animation: ve-mesh-shift 30s ease-in-out infinite;
+}
+@keyframes ve-mesh-shift {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  33% { transform: rotate(3deg) scale(1.05); }
+  66% { transform: rotate(-2deg) scale(0.97); }
+}
+[data-effect="gradient-mesh"] .mesh-blob {
+  position: absolute;
+  border-radius: 50%;
+  mix-blend-mode: screen;
+  animation: ve-mesh-blob 20s ease-in-out infinite;
+}
+@keyframes ve-mesh-blob {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25% { transform: translate(30px, -20px) scale(1.1); }
+  50% { transform: translate(-20px, 25px) scale(0.9); }
+  75% { transform: translate(15px, 15px) scale(1.05); }
+}

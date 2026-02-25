@@ -1,0 +1,21 @@
+/* effects/particles.css */
+[data-effect="particles"]{
+  position:relative;
+  overflow:hidden;
+  z-index:0;
+}
+[data-effect="particles"] .ve-particles{
+  position:absolute; inset:0;
+  pointer-events:none;
+  z-index:-1; /* behind content */
+}
+[data-effect="particles"] .particle{
+  position:absolute;
+  border-radius:50%;
+  opacity:.8;
+}
+
+@keyframes floatUp{
+  from{ transform:translateY(0);   opacity:.8; }
+  to  { transform:translateY(-120%); opacity:0; }
+}

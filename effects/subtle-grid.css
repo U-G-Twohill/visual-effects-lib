@@ -1,0 +1,40 @@
+/* effects/subtle-grid.css */
+[data-effect="subtle-grid"] {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--grid-bg, #0a0a0a);
+  
+    /* Base defaults */
+    --grid-color: rgba(255, 255, 255, 0.03);
+    --grid-color-2: rgba(255, 255, 255, 0.01);
+    --grid-size: 50px;
+    --grid-size-2: 100px;
+    --grid-speed: 10s;
+  
+    background:
+      linear-gradient(var(--grid-color) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-color) 1px, transparent 1px),
+      linear-gradient(var(--grid-color-2) 2px, transparent 2px),
+      linear-gradient(90deg, var(--grid-color-2) 2px, transparent 2px);
+    background-size:
+      var(--grid-size) var(--grid-size),
+      var(--grid-size) var(--grid-size),
+      var(--grid-size-2) var(--grid-size-2),
+      var(--grid-size-2) var(--grid-size-2);
+  
+    animation: grid-scroll var(--grid-speed) linear infinite;
+  }
+  
+  @keyframes grid-scroll {
+    0% {
+      background-position: 0 0, 0 0, 0 0, 0 0;
+    }
+    100% {
+      background-position:
+        var(--grid-size) var(--grid-size),
+        var(--grid-size) var(--grid-size),
+        var(--grid-size-2) var(--grid-size-2),
+        var(--grid-size-2) var(--grid-size-2);
+    }
+  }
+  

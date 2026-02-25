@@ -1,0 +1,33 @@
+/* effects/ethereal-mist.css */
+[data-effect="ethereal-mist"] {
+  --mist-bg1: #1a1a2e;
+  --mist-bg2: #16213e;
+  --mist-bg3: #0f3460;
+  position: relative;
+  overflow: hidden;
+  z-index: 0;
+  background: linear-gradient(180deg, var(--mist-bg1) 0%, var(--mist-bg2) 50%, var(--mist-bg3) 100%);
+}
+[data-effect="ethereal-mist"] .ve-ethereal-mist {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+[data-effect="ethereal-mist"] .mist-layer {
+  position: absolute;
+  width: 140%;
+  height: 140%;
+  top: -20%;
+  left: -20%;
+  border-radius: 50%;
+  filter: blur(60px);
+  mix-blend-mode: screen;
+  animation: ve-mist-drift 20s ease-in-out infinite;
+}
+@keyframes ve-mist-drift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25% { transform: translate(40px, -25px) scale(1.15); }
+  50% { transform: translate(-15px, 30px) scale(0.95); }
+  75% { transform: translate(-30px, -10px) scale(1.08); }
+}

@@ -1,0 +1,26 @@
+/* effects/neon-ring.css */
+[data-effect="neon-ring"] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--spectral-void, #09090b);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  [data-effect="neon-ring"] .ring {
+    width: 120px;
+    height: 120px;
+    border: 3px solid var(--neon-ring-color, #ff10f0);
+    border-radius: 50%;
+    box-shadow: 
+      0 0 20px var(--neon-ring-color, #ff10f0),
+      inset 0 0 20px var(--neon-ring-color, #ff10f0);
+    animation: neon-ring-pulse var(--neon-ring-speed, 2s) ease-in-out infinite;
+  }
+  
+  @keyframes neon-ring-pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50%      { transform: scale(1.1); opacity: 0.7; }
+  }
+  

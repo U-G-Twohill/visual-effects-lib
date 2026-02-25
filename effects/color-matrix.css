@@ -1,0 +1,18 @@
+/* effects/color-matrix.css */
+[data-effect="color-matrix"] {
+  display: grid;
+  gap: 2px;
+  padding: 10px;
+  background: var(--spectral-void, #09090b);
+}
+
+[data-effect="color-matrix"] .matrix-cell {
+  background: var(--spectral-charcoal, #27272a);
+  transition: all 0.2s ease;
+}
+
+[data-effect="color-matrix"] .matrix-cell:hover {
+  background: var(--neon-cyan, #22d3ee);
+  transform: scale(0.9);
+  box-shadow: 0 0 15px var(--neon-cyan, #22d3ee);
+}

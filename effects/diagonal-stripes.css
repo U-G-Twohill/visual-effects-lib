@@ -1,0 +1,23 @@
+/* effects/diagonal-stripes.css */
+[data-effect="diagonal-stripes"] {
+  --stripe-color1: #ff006e;
+  --stripe-color2: #3a86ff;
+  --stripe-width: 10px;
+  --stripe-speed: 2s;
+  position: relative;
+  overflow: hidden;
+  z-index: 0;
+  background: repeating-linear-gradient(
+    45deg,
+    var(--stripe-color1),
+    var(--stripe-color1) var(--stripe-width),
+    var(--stripe-color2) var(--stripe-width),
+    var(--stripe-color2) calc(var(--stripe-width) * 2)
+  );
+  background-size: 56px 56px;
+  animation: ve-stripes-move var(--stripe-speed) linear infinite;
+}
+@keyframes ve-stripes-move {
+  0% { background-position: 0 0; }
+  100% { background-position: 56px 56px; }
+}

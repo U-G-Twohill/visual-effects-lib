@@ -1,0 +1,46 @@
+/* effects/liquid-chrome.css */
+[data-effect="liquid-chrome"] {
+  position: relative;
+  overflow: hidden;
+  z-index: 0;
+}
+[data-effect="liquid-chrome"] .ve-liquid-chrome {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+[data-effect="liquid-chrome"] .chrome-blob {
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  background: radial-gradient(circle at 30% 30%, #ffffff, #888888, #333333);
+  border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+  filter: blur(0.5px) contrast(20);
+  animation: ve-chrome-morph 8s infinite ease-in-out;
+}
+[data-effect="liquid-chrome"] .chrome-blob::after {
+  content: '';
+  position: absolute;
+  top: 10%;
+  left: 10%;
+  width: 30%;
+  height: 30%;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+  filter: blur(10px);
+}
+@keyframes ve-chrome-morph {
+  0%, 100% {
+    border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    border-radius: 70% 30% 50% 50% / 30% 70% 30% 70%;
+    transform: translate(50px, -30px) scale(1.1);
+  }
+  66% {
+    border-radius: 50% 50% 30% 70% / 70% 30% 70% 30%;
+    transform: translate(-30px, 40px) scale(0.9);
+  }
+}

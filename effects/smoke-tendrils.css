@@ -1,0 +1,32 @@
+/* effects/smoke-tendrils.css */
+[data-effect="smoke-tendrils"] {
+  position: relative;
+  overflow: hidden;
+  z-index: 0;
+}
+[data-effect="smoke-tendrils"] .ve-smoke-tendrils {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+[data-effect="smoke-tendrils"] .smoke {
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.1), transparent);
+  border-radius: 50%;
+  filter: blur(20px);
+  animation: ve-smoke-rise 10s infinite ease-out;
+}
+@keyframes ve-smoke-rise {
+  0% {
+    transform: translateY(100%) translateX(0) scale(0.5);
+    opacity: 0;
+  }
+  20% { opacity: 0.8; }
+  100% {
+    transform: translateY(-200%) translateX(100px) scale(2);
+    opacity: 0;
+  }
+}

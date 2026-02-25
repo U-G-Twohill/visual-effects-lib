@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ambient Backgrounds Collection</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            /* Neutral palette */
+            --ambient-white: #ffffff;
+            --ambient-light: #fafafa;
+            --ambient-soft: #f0f0f0;
+            --ambient-gray: #a0a0a0;
+            --ambient-deep: #505050;
+            --ambient-dark: #202020;
+            --ambient-black: #000000;
+            
+            /* Subtle colors */
+            --subtle-blush: rgba(255, 192, 203, 0.3);
+            --subtle-sky: rgba(135, 206, 235, 0.3);
+            --subtle-mint: rgba(152, 251, 152, 0.3);
+            --subtle-lavender: rgba(230, 230, 250, 0.3);
+            --subtle-peach: rgba(255, 218, 185, 0.3);
+            --subtle-ocean: rgba(72, 209, 204, 0.3);
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--ambient-black);
+            color: var(--ambient-white);
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .main-title {
+            font-size: 3rem;
+            font-weight: 200;
+            letter-spacing: 10px;
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+        
+        .subtitle {
+            color: var(--ambient-gray);
+            font-size: 1rem;
+            letter-spacing: 3px;
+        }
+        
+        .backgrounds-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 30px;
+        }
+        
+        .background-demo {
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+        
+        .background-demo:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .demo-info {
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+        }
+        
+        .demo-name {
+            font-size: 1.5rem;
+            font-weight: 300;
+            margin-bottom: 8px;
+        }
+        
+        .demo-desc {
+            color: var(--ambient-gray);
+            font-size: 0.9rem;
+        }
+        
+        .demo-area {
+            height: 400px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Sample content overlay */
+        .content-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            z-index: 10;
+            padding: 40px;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .content-overlay h3 {
+            font-size: 1.5rem;
+            font-weight: 300;
+            margin-bottom: 10px;
+        }
+        
+        .content-overlay p {
+            color: var(--ambient-gray);
+            font-size: 0.9rem;
+        }
+        
+        /* 1. Ethereal Mist */
+        #ethereal-mist {
+            background: linear-gradient(180deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            position: relative;
+        }
+        
+        .mist-layer {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            opacity: 0.3;
+            animation: mist-drift 20s ease-in-out infinite;
+        }
+        
+        @keyframes mist-drift {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -20px) scale(1.1); }
+            66% { transform: translate(-20px, 10px) scale(0.9); }
+        }
+        
+        /* 2. Gradient Mesh */
+        #gradient-mesh {
+            background: 
+                radial-gradient(at 20% 30%, var(--subtle-blush) 0%, transparent 50%),
+                radial-gradient(at 80% 70%, var(--subtle-sky) 0%, transparent 50%),
+                radial-gradient(at 40% 80%, var(--subtle-mint) 0%, transparent 50%),
+                var(--ambient-light);
+            animation: mesh-shift 30s ease-in-out infinite;
+        }
+        
+        @keyframes mesh-shift {
+            0%, 100% { filter: hue-rotate(0deg); }
+            50% { filter: hue-rotate(30deg); }
+        }
+        
+        /* 3. Silk Waves */
+        #silk-waves {
+            background: linear-gradient(180deg, #f5f5f5 0%, #e0e0e0 100%);
+            position: relative;
+        }
+        
+        .silk-wave {
+            position: absolute;
+            width: 200%;
+            height: 100px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+            transform: translateX(-50%) rotate(-3deg);
+            animation: silk-flow 15s linear infinite;
+        }
+        
+        @keyframes silk-flow {
+            0% { transform: translateX(-50%) translateY(0) rotate(-3deg); }
+            100% { transform: translateX(50%) translateY(20px) rotate(-3deg); }
+        }
+        
+        /* 4. Cosmic Dust */
+        #cosmic-dust {
+            background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+            position: relative;
+        }
+        
+        .dust-particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            animation: dust-float 20s linear infinite;
+        }
+        
+        @keyframes dust-float {
+            0% {
+                transform: translateY(400px) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-50px) translateX(100px);
+                opacity: 0;
+            }
+        }
+        
+        /* 5. Subtle Aurora */
+        #subtle-aurora {
+            background: linear-gradient(0deg, #000428 0%, #004e92 100%);
+            position: relative;
+        }
+        
+        .aurora-ribbon {
+            position: absolute;
+            width: 100%;
+            height: 200px;
+            opacity: 0.2;
+            filter: blur(40px);
+            animation: aurora-sway 25s ease-in-out infinite;
+        }
+        
+        .aurora-ribbon:nth-child(1) {
+            background: linear-gradient(90deg, transparent, #00d2ff, transparent);
+            top: 10%;
+        }
+        
+        .aurora-ribbon:nth-child(2) {
+            background: linear-gradient(90deg, transparent, #3a7bd5, transparent);
+            top: 30%;
+            animation-delay: 5s;
+        }
+        
+        .aurora-ribbon:nth-child(3) {
+            background: linear-gradient(90deg, transparent, #00d2ff, transparent);
+            top: 50%;
+            animation-delay: 10s;
+        }
+        
+        @keyframes aurora-sway {
+            0%, 100% { transform: translateX(-10%) translateY(0); }
+            50% { transform: translateX(10%) translateY(-30px); }
+        }
+        
+        /* 6. Monochrome Flow */
+        #monochrome-flow {
+            background: var(--ambient-dark);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .flow-band {
+            position: absolute;
+            width: 120%;
+            height: 80px;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(255, 255, 255, 0.05),
+                rgba(255, 255, 255, 0.1),
+                rgba(255, 255, 255, 0.05),
+                transparent
+            );
+            animation: band-flow 20s linear infinite;
+        }
+        
+        @keyframes band-flow {
+            0% { transform: translateX(-20%) skewX(-20deg); }
+            100% { transform: translateX(100%) skewX(-20deg); }
+        }
+        
+        /* 7. Soft Nebula */
+        #soft-nebula {
+            background: #2d1b69;
+            position: relative;
+        }
+        
+        .nebula-cloud {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            animation: nebula-morph 30s ease-in-out infinite;
+        }
+        
+        @keyframes nebula-morph {
+            0%, 100% { transform: scale(1) translate(0, 0); }
+            33% { transform: scale(1.2) translate(20px, -30px); }
+            66% { transform: scale(0.8) translate(-30px, 20px); }
+        }
+        
+        /* 8. Crystal Fade */
+        #crystal-fade {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            position: relative;
+        }
+        
+        .crystal-layer {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, 
+                transparent 30%, 
+                rgba(255, 255, 255, 0.1) 50%, 
+                transparent 70%
+            );
+            animation: crystal-shine 15s ease-in-out infinite;
+        }
+        
+        @keyframes crystal-shine {
+            0%, 100% { transform: translateX(-100%); }
+            50% { transform: translateX(100%); }
+        }
+        
+        /* 9. Zen Garden */
+        #zen-garden {
+            background: linear-gradient(180deg, #f5f5f5 0%, #e8e8e8 100%);
+            position: relative;
+        }
+        
+        .zen-circle {
+            position: absolute;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            border-radius: 50%;
+            animation: zen-ripple 10s ease-out infinite;
+        }
+        
+        @keyframes zen-ripple {
+            0% {
+                width: 0;
+                height: 0;
+                opacity: 1;
+            }
+            100% {
+                width: 300px;
+                height: 300px;
+                opacity: 0;
+            }
+        }
+        
+        /* 10. Ocean Depths */
+        #ocean-depths {
+            background: linear-gradient(180deg, #0a1628 0%, #001e3c 50%, #003566 100%);
+            position: relative;
+        }
+        
+        .ocean-layer {
+            position: absolute;
+            width: 100%;
+            height: 40%;
+            background: linear-gradient(180deg, transparent, rgba(0, 119, 190, 0.2), transparent);
+            animation: ocean-rise 20s ease-in-out infinite;
+        }
+        
+        @keyframes ocean-rise {
+            0%, 100% { transform: translateY(100%); opacity: 0; }
+            50% { transform: translateY(0); opacity: 1; }
+        }
+        
+        /* 11. Pastel Dreams */
+        #pastel-dreams {
+            background: linear-gradient(135deg, #ffeaa7 0%, #fab1a0 25%, #ff7675 50%, #fd79a8 75%, #a29bfe 100%);
+            background-size: 400% 400%;
+            animation: pastel-drift 30s ease infinite;
+        }
+        
+        @keyframes pastel-drift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        /* 12. Shadow Realm */
+        #shadow-realm {
+            background: var(--ambient-black);
+            position: relative;
+        }
+        
+        .shadow-shape {
+            position: absolute;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.02) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: shadow-pulse 15s ease-in-out infinite;
+        }
+        
+        @keyframes shadow-pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.5); opacity: 0.2; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="main-title">AMBIENT BACKGROUNDS</h1>
+            <p class="subtitle">Subtle effects for content sections</p>
+        </header>
+        
+        <div class="backgrounds-grid">
+            <!-- 1. Ethereal Mist -->
+            <div class="background-demo">
+                <div class="demo-info">
+                    <h2 class="demo-name">Ethereal Mist</h2>
+                    <p class="demo-desc">Soft drifting fog effect</p>
+                </div>
+                <div class="demo-area" id="ethereal-mist">
+                    <div class="mist-layer"></div>
+                    <div class="mist-layer" style="animation-delay: 10s; opacity: 0.2;"></div>
+                    <div class="content-overlay">
+                        <h3>Content Title</h3>
+                        <p>Your content beautifully displayed</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 2. Gradient Mesh -->
+            <div class="background-demo">
+                <div class="demo-info">
+                    <h2 class="demo-name">Gradient Mesh</h2>
+                    <p class="demo-desc">Soft color blending</p>
+                </div>
+                <div class="demo-area" id="gradient-mesh">
+                    <div class="content-overlay">
+                        <h3>Content Title</h3>
+                        <p>Your content beautifully displayed</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 3. Silk Waves -->
+            <div class="background-demo">
+                <div class="demo-info">
+                    <h2 class="demo-name">Silk Waves</h2>
+                    <p class="demo-desc">Smooth flowing lines</p>
+                </div>
+                <div class="demo-area" id="silk-waves">
+                    <div class="silk-wave" style="top: 20%;"></div>
+                    <div class="silk-wave" style="top: 40%; animation-delay: 5s;"></div>
+                    <div class="silk-wave" style="top: 60%; animation-delay: 10s;"></div>
+                    <div class="content-overlay">
+                        <h3>Content Title</h3>
+                        <p>Your content beautifully displayed</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 4. Cosmic Dust -->
+            <div class="background-demo">
+                <div class="demo-info">
+                    <h2 class="demo-name">Cosmic Dust</h2>
+                    <p class="demo-desc">Gentle starfield effect</p>
+                </div>
+                <div class="demo-area" id="cosmic-dust">
+                    <div class="content-overlay">
+                        <h3>Content Title</h3>
+                        <p>Your content beautifully displayed</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 5. Subtle Aurora -->
+            <div class="background-demo">
+                <div class="demo-info">
+                    <h2 class="demo-name">Subtle Aurora</h2>
+                    <p class="demo-desc">Gentle northern lights</p>
+                </div>
+                <div class="demo-area" id="subtle-aurora">
+                    <div class="aurora-ribbon"></div>
+                    <div class="aurora-ribbon"></div>
+                    <div class="aurora-ribbon"></div>
+                    <div class="content-overlay">
+                        <h3>Content Title</h3>
+                        <p>Your content beautifully displayed</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 6. Monochrome Flow -->
+            <div class="background-demo">
+                <div class="demo-info">
+                    <h2 class="demo-name">Monochrome Flow</h2>
+                    <p class="demo-desc">Grayscale light bands</p>
+                </div>
+                <div class="demo-area" id="monochrome-flow">
+                    <div class="flow-band" style="top: 10%;"></div>
+                    <div class="flow-band" style="top: 30%; animation-delay: 5s;"></div>
+                    <div class="flow-band" style="top: 50%; animation-delay: 10s;"></div>
+                    <div class="flow-band" style="top: 70%; animation-delay: 15s;"></div>
+                    <div class="content-overlay">
+                        <h3>Content Title</h3>
+                        <p>Your content beautifully displayed</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 7. Soft Nebula -->
+            <div class="background-demo">
+                <div class="demo-info">
+                    <h2 class="demo-name">Soft Nebula</h2>
+                    <p class="demo-desc">Dreamy cloud formations</p>
+                </div>
+                <div class="demo-area" id="soft-nebula">
+                    <div class="nebula-cloud" style="width: 300px; height: 300px; background: rgba(138, 43, 226, 0.3); top: 10%; left: 10%;"></div>
+                    <div class="nebula-cloud" style="width: 250px; height: 250px; background: rgba(75, 0, 130, 0.3); top: 50%; left: 60%; animation-delay: 10s;"></div>
+                    <div class="nebula-cloud" style="width: 200px; height: 200px; background: rgba(123, 104, 238, 0.3); top: 20%; left: 40%; animation-delay: 20s;"></div>
+                    <div class="content-overlay">
+                        <h3>Content Title</h3>
+                        <p>Your content beautifully displayed</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 8. Crystal Fade -->
+            <div class="background-demo">
+                <div class="demo-info">
+                    <h2 class="demo-name">Crystal Fade</h2>
+                    <p class="demo-desc">Shimmering light effect</p>
+                </div>
+                <div class="demo-area" id="crystal-fade">
+                    <div class="crystal-layer"></div>
+                    <div class="content-overlay">
+                        <h3>Content Title</h3>
+                        <p>Your content beautifully displayed</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 9. Zen Garden -->
+            <div class="background-demo">
+                <div class="demo-info">
+                    <h2 class="demo-name">Zen Garden</h2>
+                    <p class="demo-desc">Minimal ripple effect</p>
+                </div>
+                <div class="demo-area" id="zen-garden">
+                    <div class="content-overlay">
+                        <h3>Content Title</h3>
+                        <p>Your content beautifully displayed</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 10. Ocean Depths -->
+            <div class="background-demo">
+                <div class="demo-info">
+                    <h2 class="demo-name">Ocean Depths</h2>
+                    <p class="demo-desc">Deep sea ambiance</p>
+                </div>
+                <div class="demo-area" id="ocean-depths">
+                    <div class="ocean-layer" style="bottom: 0;"></div>
+                    <div class="ocean-layer" style="bottom: 20%; animation-delay: 5s;"></div>
+                    <div class="ocean-layer" style="bottom: 40%; animation-delay: 10s;"></div>
+                    <div class="content-overlay">
+                        <h3>Content Title</h3>
+                        <p>Your content beautifully displayed</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 11. Pastel Dreams -->
+            <div class="background-demo">
+                <div class="demo-info">
+                    <h2 class="demo-name">Pastel Dreams</h2>
+                    <p class="demo-desc">Soft gradient animation</p>
+                </div>
+                <div class="demo-area" id="pastel-dreams">
+                    <div class="content-overlay">
+                        <h3>Content Title</h3>
+                        <p>Your content beautifully displayed</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 12. Shadow Realm -->
+            <div class="background-demo">
+                <div class="demo-info">
+                    <h2 class="demo-name">Shadow Realm</h2>
+                    <p class="demo-desc">Subtle dark pulses</p>
+                </div>
+                <div class="demo-area" id="shadow-realm">
+                    <div class="shadow-shape" style="width: 400px; height: 400px; top: -200px; left: -200px;"></div>
+                    <div class="shadow-shape" style="width: 300px; height: 300px; bottom: -150px; right: -150px; animation-delay: 7.5s;"></div>
+                    <div class="content-overlay">
+                        <h3>Content Title</h3>
+                        <p>Your content beautifully displayed</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Cosmic Dust particles
+        const cosmicDust = document.getElementById('cosmic-dust');
+        
+        function createDustParticle() {
+            const particle = document.createElement('div');
+            particle.className = 'dust-particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 20 + 's';
+            particle.style.animationDuration = (15 + Math.random() * 10) + 's';
+            cosmicDust.appendChild(particle);
+            
+            setTimeout(() => particle.remove(), 25000);
+        }
+        
+        // Create initial particles
+        for (let i = 0; i < 30; i++) {
+            setTimeout(createDustParticle, i * 200);
+        }
+        
+        // Continue creating particles
+        setInterval(createDustParticle, 1000);
+        
+        // Zen Garden ripples
+        const zenGarden = document.getElementById('zen-garden');
+        
+        zenGarden.addEventListener('click', (e) => {
+            const rect = zenGarden.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            
+            const ripple = document.createElement('div');
+            ripple.className = 'zen-circle';
+            ripple.style.left = (x - 150) + 'px';
+            ripple.style.top = (y - 150) + 'px';
+            zenGarden.appendChild(ripple);
+            
+            setTimeout(() => ripple.remove(), 10000);
+        });
+    </script>
+</body>
+</html>

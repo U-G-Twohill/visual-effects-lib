@@ -1,0 +1,14 @@
+/* effects/textured-noise.css */
+[data-effect="textured-noise"] {
+    background: var(--spectral-void, #863a3a);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  [data-effect="textured-noise"] canvas {
+    width: 100%;
+    height: 100%;
+    opacity: var(--noise-opacity, 0.8);
+    display: block;
+  }
+  

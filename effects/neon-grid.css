@@ -1,0 +1,50 @@
+/* effects/neon-grid.css */
+[data-effect="neon-grid"]{
+    /* Defaults (override via JS with CSS vars) */
+    --neon-color:#0ff;
+    --flicker-speed:2s;
+    --flicker-min-opacity:.6;
+    --border-glow:20px;
+  
+    position:relative;
+    background-color:#000;
+
+    /* TRUE grid lines */
+    background-image:
+      repeating-linear-gradient(to right, var(--neon-color) 0 2px, transparent 2px 50px),
+      repeating-linear-gradient(to bottom, var(--neon-color) 0 2px, transparent 2px 50px);
+    background-size:50px 50px;
+  
+    /* Glow on the lines */
+    filter: drop-shadow(0 0 6px var(--neon-color));
+  
+    /* Flicker */
+    animation: neon-flicker var(--flicker-speed) infinite alternate;
+  }
+  
+  @keyframes neon-flicker{
+    0%   { opacity:.9 }
+    10%  { opacity:1 }
+    20%  { opacity:.85 }
+    30%  { opacity:1 }
+    40%  { opacity:var(--flicker-min-opacity) }
+    50%  { opacity:1 }
+    60%  { opacity:.9 }
+    70%  { opacity:1 }
+    80%  { opacity:var(--flicker-min-opacity) }
+    90%  { opacity:1 }
+    100% { opacity:.9 }
+  }
+  
+  /* Neon border overlay */
+  [data-effect="neon-grid"]::after{
+    content:"";
+    position:absolute; inset:0;
+    border:2px solid var(--neon-color);
+    box-shadow:
+      0 0 6px var(--neon-color),
+      0 0 var(--border-glow) var(--neon-color);
+    pointer-events:none;
+    z-index:1;
+  }
+  

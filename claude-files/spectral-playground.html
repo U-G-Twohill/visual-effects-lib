@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spectral Playground</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            /* Core palette */
+            --spectral-white: #ffffff;
+            --spectral-pearl: #f4f4f5;
+            --spectral-silver: #a1a1aa;
+            --spectral-charcoal: #27272a;
+            --spectral-void: #09090b;
+            
+            /* Vivid spectrum */
+            --vivid-ruby: #e11d48;
+            --vivid-flame: #ea580c;
+            --vivid-gold: #facc15;
+            --vivid-jade: #16a34a;
+            --vivid-azure: #0ea5e9;
+            --vivid-indigo: #6366f1;
+            --vivid-orchid: #a855f7;
+            --vivid-rose: #e11d48;
+            
+            /* Neon accents */
+            --neon-pink: #ff10f0;
+            --neon-lime: #bef264;
+            --neon-cyan: #22d3ee;
+            --neon-orange: #fb923c;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: var(--spectral-void);
+            color: var(--spectral-white);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+        
+        /* Interactive background */
+        .spectral-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 25% 25%, rgba(225, 29, 72, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 75% 75%, rgba(99, 102, 241, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        /* Animated header */
+        .spectral-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .main-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg,
+                var(--vivid-ruby),
+                var(--vivid-flame),
+                var(--vivid-gold),
+                var(--vivid-jade),
+                var(--vivid-azure),
+                var(--vivid-indigo),
+                var(--vivid-orchid)
+            );
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            background-size: 200% 200%;
+            animation: gradient-dance 8s ease infinite;
+        }
+        
+        @keyframes gradient-dance {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .subtitle {
+            color: var(--spectral-silver);
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+        }
+        
+        /* Card grid */
+        .playground-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 60px;
+        }
+        
+        .play-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .play-card:hover {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+        
+        .card-header {
+            padding: 16px;
+            background: rgba(0, 0, 0, 0.3);
+        }
+        
+        .card-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        
+        .card-tag {
+            font-size: 0.8rem;
+            color: var(--spectral-silver);
+        }
+        
+        .card-playground {
+            height: 250px;
+            position: relative;
+            overflow: hidden;
+            background: rgba(0, 0, 0, 0.5);
+        }
+        
+        /* 1. Chroma Shift */
+        #chroma-shift {
+            background: var(--vivid-ruby);
+            animation: chroma-cycle 10s ease infinite;
+        }
+        
+        @keyframes chroma-cycle {
+            0%, 100% { background: var(--vivid-ruby); filter: hue-rotate(0deg); }
+            25% { background: var(--vivid-flame); filter: hue-rotate(90deg); }
+            50% { background: var(--vivid-jade); filter: hue-rotate(180deg); }
+            75% { background: var(--vivid-azure); filter: hue-rotate(270deg); }
+        }
+        
+        /* 2. Light Prism */
+        #light-prism {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--spectral-void);
+        }
+        
+        .prism-triangle {
+            width: 0;
+            height: 0;
+            border-left: 80px solid transparent;
+            border-right: 80px solid transparent;
+            border-bottom: 140px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            filter: blur(1px);
+        }
+        
+        .prism-light {
+            position: absolute;
+            width: 200px;
+            height: 2px;
+            background: linear-gradient(90deg,
+                var(--vivid-ruby),
+                var(--vivid-flame),
+                var(--vivid-gold),
+                var(--vivid-jade),
+                var(--vivid-azure),
+                var(--vivid-indigo),
+                var(--vivid-orchid)
+            );
+            left: 80px;
+            top: 70px;
+            transform-origin: left center;
+            animation: light-spread 4s ease-in-out infinite;
+        }
+        
+        @keyframes light-spread {
+            0%, 100% { transform: scaleX(0) rotate(0deg); opacity: 0; }
+            50% { transform: scaleX(1) rotate(10deg); opacity: 1; }
+        }
+        
+        /* 3. Bubble Float */
+        #bubble-float {
+            background: linear-gradient(180deg, var(--spectral-charcoal), var(--spectral-void));
+        }
+        
+        .bubble {
+            position: absolute;
+            border-radius: 50%;
+            animation: float-up 8s linear infinite;
+        }
+        
+        @keyframes float-up {
+            0% {
+                transform: translateY(250px) scale(0);
+                opacity: 0;
+            }
+            10% {
+                transform: translateY(200px) scale(1);
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-50px) scale(1.5);
+                opacity: 0;
+            }
+        }
+        
+        /* 4. Color Matrix */
+        #color-matrix {
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            grid-template-rows: repeat(8, 1fr);
+            gap: 2px;
+            padding: 10px;
+        }
+        
+        .matrix-cell {
+            background: var(--spectral-charcoal);
+            transition: all 0.2s ease;
+        }
+        
+        .matrix-cell:hover {
+            background: var(--neon-cyan);
+            transform: scale(0.9);
+            box-shadow: 0 0 15px var(--neon-cyan);
+        }
+        
+        /* 5. Aurora Wave */
+        #aurora-wave {
+            background: linear-gradient(0deg, var(--spectral-void), #001);
+            position: relative;
+        }
+        
+        .aurora-band {
+            position: absolute;
+            width: 100%;
+            height: 40%;
+            opacity: 0.3;
+            filter: blur(30px);
+            animation: aurora-dance 15s ease-in-out infinite;
+        }
+        
+        @keyframes aurora-dance {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-50px) scale(1.2); }
+        }
+        
+        /* 6. Neon Pulse */
+        #neon-pulse {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--spectral-void);
+        }
+        
+        .neon-ring {
+            width: 120px;
+            height: 120px;
+            border: 3px solid var(--neon-pink);
+            border-radius: 50%;
+            box-shadow: 
+                0 0 20px var(--neon-pink),
+                inset 0 0 20px var(--neon-pink);
+            animation: neon-pulse-glow 2s ease-in-out infinite;
+        }
+        
+        @keyframes neon-pulse-glow {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.1); opacity: 0.7; }
+        }
+        
+        /* 7. Gradient River */
+        #gradient-river {
+            background: linear-gradient(90deg,
+                var(--vivid-ruby),
+                var(--vivid-flame),
+                var(--vivid-gold),
+                var(--vivid-jade),
+                var(--vivid-azure),
+                var(--vivid-indigo),
+                var(--vivid-orchid),
+                var(--vivid-ruby)
+            );
+            background-size: 200% 100%;
+            animation: river-flow 10s linear infinite;
+        }
+        
+        @keyframes river-flow {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+        
+        /* 8. Disco Ball */
+        #disco-ball {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--spectral-void);
+        }
+        
+        .disco-sphere {
+            width: 150px;
+            height: 150px;
+            background: linear-gradient(45deg,
+                #ff0080 0%, #ff8c00 25%, #ffd700 50%, #00ff00 75%, #00ffff 100%
+            );
+            border-radius: 50%;
+            animation: disco-spin 5s linear infinite;
+        }
+        
+        @keyframes disco-spin {
+            0% { transform: rotate(0deg); filter: hue-rotate(0deg); }
+            100% { transform: rotate(360deg); filter: hue-rotate(360deg); }
+        }
+        
+        /* 9. Soft Clouds */
+        #soft-clouds {
+            background: linear-gradient(180deg, #fce7f3, #ddd6fe, #bfdbfe);
+        }
+        
+        .cloud-shape {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 100%;
+            filter: blur(10px);
+            animation: cloud-drift 20s linear infinite;
+        }
+        
+        @keyframes cloud-drift {
+            0% { transform: translateX(-100px); }
+            100% { transform: translateX(calc(100% + 100px)); }
+        }
+        
+        /* 10. Pixel Art */
+        #pixel-art {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--spectral-charcoal);
+        }
+        
+        .pixel-heart {
+            display: grid;
+            grid-template-columns: repeat(7, 15px);
+            grid-template-rows: repeat(6, 15px);
+            gap: 1px;
+        }
+        
+        .pixel {
+            background: var(--spectral-charcoal);
+        }
+        
+        .pixel.red {
+            background: var(--vivid-ruby);
+        }
+        
+        /* 11. Color Fountain */
+        #color-fountain {
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            background: var(--spectral-void);
+        }
+        
+        .fountain-drop {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            animation: fountain-arc 2s ease-out infinite;
+        }
+        
+        @keyframes fountain-arc {
+            0% {
+                transform: translateY(0) translateX(0);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-200px) translateX(var(--spread));
+                opacity: 0;
+            }
+        }
+        
+        /* 12. Rainbow Spinner */
+        #rainbow-spinner {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--spectral-void);
+        }
+        
+        .spinner {
+            width: 100px;
+            height: 100px;
+            border: 10px solid transparent;
+            border-top-color: var(--vivid-ruby);
+            border-right-color: var(--vivid-gold);
+            border-bottom-color: var(--vivid-azure);
+            border-left-color: var(--vivid-orchid);
+            border-radius: 50%;
+            animation: rainbow-spin 2s linear infinite;
+        }
+        
+        @keyframes rainbow-spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Navigation */
+        .nav-footer {
+            text-align: center;
+            padding: 40px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .nav-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 20px;
+        }
+        
+        .nav-link {
+            color: var(--spectral-silver);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            color: var(--vivid-azure);
+        }
+        
+        .copyright {
+            color: var(--spectral-silver);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="spectral-bg"></div>
+    
+    <div class="container">
+        <header class="spectral-header">
+            <h1 class="main-title">Spectral Playground</h1>
+            <p class="subtitle">Interactive Color Experiments</p>
+        </header>
+        
+        <div class="playground-grid">
+            <!-- 1. Chroma Shift -->
+            <div class="play-card">
+                <div class="card-header">
+                    <h2 class="card-title">Chroma Shift</h2>
+                    <p class="card-tag">Auto-cycling hues</p>
+                </div>
+                <div class="card-playground" id="chroma-shift"></div>
+            </div>
+            
+            <!-- 2. Light Prism -->
+            <div class="play-card">
+                <div class="card-header">
+                    <h2 class="card-title">Light Prism</h2>
+                    <p class="card-tag">Spectrum dispersion</p>
+                </div>
+                <div class="card-playground" id="light-prism">
+                    <div class="prism-triangle">
+                        <div class="prism-light"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 3. Bubble Float -->
+            <div class="play-card">
+                <div class="card-header">
+                    <h2 class="card-title">Bubble Float</h2>
+                    <p class="card-tag">Rising colors</p>
+                </div>
+                <div class="card-playground" id="bubble-float"></div>
+            </div>
+            
+            <!-- 4. Color Matrix -->
+            <div class="play-card">
+                <div class="card-header">
+                    <h2 class="card-title">Color Matrix</h2>
+                    <p class="card-tag">Interactive grid</p>
+                </div>
+                <div class="card-playground" id="color-matrix"></div>
+            </div>
+            
+            <!-- 5. Aurora Wave -->
+            <div class="play-card">
+                <div class="card-header">
+                    <h2 class="card-title">Aurora Wave</h2>
+                    <p class="card-tag">Northern lights</p>
+                </div>
+                <div class="card-playground" id="aurora-wave"></div>
+            </div>
+            
+            <!-- 6. Neon Pulse -->
+            <div class="play-card">
+                <div class="card-header">
+                    <h2 class="card-title">Neon Pulse</h2>
+                    <p class="card-tag">Glowing ring</p>
+                </div>
+                <div class="card-playground" id="neon-pulse">
+                    <div class="neon-ring"></div>
+                </div>
+            </div>
+            
+            <!-- 7. Gradient River -->
+            <div class="play-card">
+                <div class="card-header">
+                    <h2 class="card-title">Gradient River</h2>
+                    <p class="card-tag">Flowing spectrum</p>
+                </div>
+                <div class="card-playground" id="gradient-river"></div>
+            </div>
+            
+            <!-- 8. Disco Ball -->
+            <div class="play-card">
+                <div class="card-header">
+                    <h2 class="card-title">Disco Ball</h2>
+                    <p class="card-tag">Party lights</p>
+                </div>
+                <div class="card-playground" id="disco-ball">
+                    <div class="disco-sphere"></div>
+                </div>
+            </div>
+            
+            <!-- 9. Soft Clouds -->
+            <div class="play-card">
+                <div class="card-header">
+                    <h2 class="card-title">Soft Clouds</h2>
+                    <p class="card-tag">Dreamy pastels</p>
+                </div>
+                <div class="card-playground" id="soft-clouds"></div>
+            </div>
+            
+            <!-- 10. Pixel Art -->
+            <div class="play-card">
+                <div class="card-header">
+                    <h2 class="card-title">Pixel Art</h2>
+                    <p class="card-tag">8-bit love</p>
+                </div>
+                <div class="card-playground" id="pixel-art">
+                    <div class="pixel-heart"></div>
+                </div>
+            </div>
+            
+            <!-- 11. Color Fountain -->
+            <div class="play-card">
+                <div class="card-header">
+                    <h2 class="card-title">Color Fountain</h2>
+                    <p class="card-tag">Particle spray</p>
+                </div>
+                <div class="card-playground" id="color-fountain"></div>
+            </div>
+            
+            <!-- 12. Rainbow Spinner -->
+            <div class="play-card">
+                <div class="card-header">
+                    <h2 class="card-title">Rainbow Spinner</h2>
+                    <p class="card-tag">Colorful rotation</p>
+                </div>
+                <div class="card-playground" id="rainbow-spinner">
+                    <div class="spinner"></div>
+                </div>
+            </div>
+        </div>
+        
+        <nav class="nav-footer">
+            <div class="nav-links">
+                <a href="#" class="nav-link">About</a>
+                <a href="#" class="nav-link">Experiments</a>
+                <a href="#" class="nav-link">Contact</a>
+            </div>
+            <p class="copyright">© 2024 Spectral Playground</p>
+        </nav>
+    </div>
+    
+    <script>
+        // 3. Bubble Float
+        const bubbleFloat = document.getElementById('bubble-float');
+        const bubbleColors = [
+            'var(--vivid-ruby)',
+            'var(--vivid-flame)',
+            'var(--vivid-gold)',
+            'var(--vivid-jade)',
+            'var(--vivid-azure)',
+            'var(--vivid-indigo)',
+            'var(--vivid-orchid)'
+        ];
+        
+        function createBubble() {
+            const bubble = document.createElement('div');
+            bubble.className = 'bubble';
+            
+            const size = 20 + Math.random() * 30;
+            bubble.style.width = size + 'px';
+            bubble.style.height = size + 'px';
+            bubble.style.left = Math.random() * 100 + '%';
+            bubble.style.background = bubbleColors[Math.floor(Math.random() * bubbleColors.length)];
+            bubble.style.animationDelay = Math.random() * 8 + 's';
+            
+            bubbleFloat.appendChild(bubble);
+            
+            setTimeout(() => bubble.remove(), 8000);
+        }
+        
+        // Create initial bubbles
+        for (let i = 0; i < 5; i++) {
+            setTimeout(createBubble, i * 1000);
+        }
+        setInterval(createBubble, 1500);
+        
+        // 4. Color Matrix
+        const colorMatrix = document.getElementById('color-matrix');
+        const matrixColors = [
+            'var(--vivid-ruby)',
+            'var(--vivid-flame)',
+            'var(--vivid-gold)',
+            'var(--vivid-jade)',
+            'var(--vivid-azure)',
+            'var(--vivid-indigo)',
+            'var(--vivid-orchid)'
+        ];
+        
+        for (let i = 0; i < 64; i++) {
+            const cell = document.createElement('div');
+            cell.className = 'matrix-cell';
+            cell.addEventListener('mouseenter', () => {
+                cell.style.background = matrixColors[Math.floor(Math.random() * matrixColors.length)];
+            });
+            colorMatrix.appendChild(cell);
+        }
+        
+        // 5. Aurora Wave
+        const auroraWave = document.getElementById('aurora-wave');
+        const auroraColors = [
+            'linear-gradient(90deg, transparent, var(--vivid-jade), transparent)',
+            'linear-gradient(90deg, transparent, var(--vivid-azure), transparent)',
+            'linear-gradient(90deg, transparent, var(--vivid-orchid), transparent)'
+        ];
+        
+        auroraColors.forEach((color, i) => {
+            const band = document.createElement('div');
+            band.className = 'aurora-band';
+            band.style.background = color;
+            band.style.top = (20 + i * 20) + '%';
+            band.style.animationDelay = i * 2 + 's';
+            auroraWave.appendChild(band);
+        });
+        
+        // 9. Soft Clouds
+        const softClouds = document.getElementById('soft-clouds');
+        
+        function createCloudShape() {
+            const cloud = document.createElement('div');
+            cloud.className = 'cloud-shape';
+            
+            const width = 100 + Math.random() * 100;
+            const height = 40 + Math.random() * 40;
+            cloud.style.width = width + 'px';
+            cloud.style.height = height + 'px';
+            cloud.style.top = Math.random() * 80 + '%';
+            cloud.style.animationDuration = (15 + Math.random() * 10) + 's';
+            
+            softClouds.appendChild(cloud);
+            
+            setTimeout(() => cloud.remove(), 25000);
+        }
+        
+        setInterval(createCloudShape, 5000);
+        createCloudShape(); // Create first cloud immediately
+        
+        // 10. Pixel Art Heart
+        const pixelHeart = document.querySelector('.pixel-heart');
+        const heartPattern = [
+            0,1,1,0,1,1,0,
+            1,1,1,1,1,1,1,
+            1,1,1,1,1,1,1,
+            0,1,1,1,1,1,0,
+            0,0,1,1,1,0,0,
+            0,0,0,1,0,0,0
+        ];
+        
+        heartPattern.forEach(pixel => {
+            const div = document.createElement('div');
+            div.className = pixel ? 'pixel red' : 'pixel';
+            pixelHeart.appendChild(div);
+        });
+        
+        // 11. Color Fountain
+        const colorFountain = document.getElementById('color-fountain');
+        
+        function createFountainDrop() {
+            const drop = document.createElement('div');
+            drop.className = 'fountain-drop';
+            drop.style.background = bubbleColors[Math.floor(Math.random() * bubbleColors.length)];
+            drop.style.left = '50%';
+            drop.style.bottom = '0';
+            drop.style.setProperty('--spread', (Math.random() - 0.5) * 100 + 'px');
+            drop.style.animationDelay = Math.random() * 2 + 's';
+            
+            colorFountain.appendChild(drop);
+            
+            setTimeout(() => drop.remove(), 2000);
+        }
+        
+        setInterval(createFountainDrop, 100);
+    </script>
+</body>
+</html>

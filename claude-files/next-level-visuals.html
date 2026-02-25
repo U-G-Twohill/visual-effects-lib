@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Next Level Visuals</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #fff;
+            --secondary: #000;
+            --accent: #888;
+        }
+        
+        body {
+            font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #000;
+            color: #fff;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        /* Ambient background effect */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(255,255,255,0.02), transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(255,255,255,0.02), transparent 50%),
+                        radial-gradient(circle at 40% 20%, rgba(255,255,255,0.01), transparent 50%);
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .container {
+            max-width: 1800px;
+            margin: 0 auto;
+            padding: 60px 30px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        /* Animated title */
+        .main-title {
+            font-size: 5rem;
+            font-weight: 100;
+            text-align: center;
+            margin-bottom: 80px;
+            letter-spacing: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .title-text {
+            display: inline-block;
+            position: relative;
+        }
+        
+        .title-text::before {
+            content: 'TRANSCEND';
+            position: absolute;
+            top: 0;
+            left: 0;
+            color: transparent;
+            -webkit-text-stroke: 1px rgba(255,255,255,0.2);
+            animation: title-echo 3s ease-in-out infinite;
+        }
+        
+        @keyframes title-echo {
+            0%, 100% { transform: translateZ(0); opacity: 0; }
+            50% { transform: translateZ(-50px); opacity: 1; }
+        }
+        
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 50px;
+            margin-bottom: 80px;
+        }
+        
+        .visual-card {
+            background: rgba(255,255,255,0.01);
+            border: 1px solid rgba(255,255,255,0.02);
+            border-radius: 40px;
+            overflow: hidden;
+            position: relative;
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        .visual-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at var(--x, 50%) var(--y, 50%), rgba(255,255,255,0.05), transparent 40%);
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+        }
+        
+        .visual-card:hover::before {
+            opacity: 1;
+        }
+        
+        .visual-card:hover {
+            transform: translateY(-20px) scale(1.01);
+            border-color: rgba(255,255,255,0.1);
+            box-shadow: 
+                0 40px 80px rgba(0,0,0,0.5),
+                inset 0 0 60px rgba(255,255,255,0.01);
+        }
+        
+        .card-header {
+            padding: 40px;
+            background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+            backdrop-filter: blur(20px);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .card-title {
+            font-size: 2rem;
+            font-weight: 300;
+            margin-bottom: 10px;
+            letter-spacing: 3px;
+        }
+        
+        .card-subtitle {
+            color: rgba(255,255,255,0.3);
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        
+        .visual-content {
+            height: 600px;
+            position: relative;
+            overflow: hidden;
+            background: #000;
+        }
+        
+        /* 1. Liquid Mirror */
+        #liquid-mirror {
+            background: linear-gradient(180deg, #1a1a1a, #0a0a0a);
+        }
+        
+        .mirror-surface {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            background: linear-gradient(135deg, #2a2a2a, #1a1a1a, #2a2a2a);
+            overflow: hidden;
+        }
+        
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            border: 1px solid rgba(255,255,255,0.3);
+            animation: ripple-expand 2s ease-out forwards;
+            pointer-events: none;
+        }
+        
+        @keyframes ripple-expand {
+            0% {
+                width: 0;
+                height: 0;
+                opacity: 1;
+            }
+            100% {
+                width: 400px;
+                height: 400px;
+                opacity: 0;
+                transform: translate(-200px, -200px);
+            }
+        }
+        
+        /* 2. Fractal Lightning */
+        #fractal-lightning {
+            background: radial-gradient(ellipse at center, #0a0a1a, #000);
+        }
+        
+        .lightning-canvas {
+            width: 100%;
+            height: 100%;
+        }
+        
+        /* 3. Quantum Foam */
+        #quantum-foam {
+            background: #000;
+        }
+        
+        .foam-particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #fff;
+            border-radius: 50%;
+            animation: foam-bubble 2s infinite;
+        }
+        
+        @keyframes foam-bubble {
+            0% {
+                transform: scale(0);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(0);
+                opacity: 0;
+            }
+        }
+        
+        /* 4. Chromatic Aberration */
+        #chromatic-aberration {
+            background: #111;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .chroma-text {
+            font-size: 4rem;
+            font-weight: 900;
+            letter-spacing: -2px;
+            position: relative;
+        }
+        
+        .chroma-text::before,
+        .chroma-text::after {
+            content: 'LIGHT';
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+        
+        .chroma-text::before {
+            color: #ff0080;
+            animation: chroma-shift-1 2s infinite;
+        }
+        
+        .chroma-text::after {
+            color: #0080ff;
+            animation: chroma-shift-2 2s infinite;
+        }
+        
+        @keyframes chroma-shift-1 {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(-5px); }
+        }
+        
+        @keyframes chroma-shift-2 {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(5px); }
+        }
+        
+        /* 5. Tessellation Engine */
+        #tessellation-engine {
+            background: #0a0a0a;
+        }
+        
+        .tess-container {
+            width: 100%;
+            height: 100%;
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            grid-template-rows: repeat(12, 1fr);
+            gap: 2px;
+            padding: 20px;
+        }
+        
+        .tess-cell {
+            background: #1a1a1a;
+            position: relative;
+            transition: all 0.5s ease;
+        }
+        
+        .tess-cell::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 50%;
+            height: 50%;
+            background: #fff;
+            transform: translate(-50%, -50%) scale(0);
+            transition: transform 0.5s ease;
+        }
+        
+        .tess-cell.active::after {
+            transform: translate(-50%, -50%) scale(1);
+        }
+        
+        /* 6. Void Particles */
+        #void-particles {
+            background: #000;
+        }
+        
+        .particle-field {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+        
+        .void-particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            border-radius: 50%;
+        }
+        
+        .matter {
+            background: #fff;
+            box-shadow: 0 0 10px rgba(255,255,255,0.5);
+        }
+        
+        .antimatter {
+            background: #000;
+            box-shadow: 0 0 10px rgba(255,0,255,0.5);
+        }
+        
+        /* 7. Synthetic Neurons */
+        #synthetic-neurons {
+            background: linear-gradient(135deg, #050505, #0a0a0a);
+        }
+        
+        .neuron-network {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+        
+        .synthetic-neuron {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: radial-gradient(circle, #fff, transparent);
+            border-radius: 50%;
+            animation: neuron-pulse 3s infinite;
+        }
+        
+        @keyframes neuron-pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.5); opacity: 1; }
+        }
+        
+        .neural-pathway {
+            position: absolute;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent);
+            transform-origin: left center;
+        }
+        
+        /* 8. Phase Transition */
+        #phase-transition {
+            background: linear-gradient(180deg, #e0e0e0, #f5f5f5, #e0e0e0);
+        }
+        
+        .phase-container {
+            width: 100%;
+            height: 100%;
+            display: grid;
+            grid-template-columns: repeat(40, 1fr);
+            grid-template-rows: repeat(40, 1fr);
+        }
+        
+        .phase-molecule {
+            border-radius: 50%;
+            margin: 1px;
+            transition: all 0.5s ease;
+        }
+        
+        .solid {
+            background: #333;
+            transform: scale(0.9);
+        }
+        
+        .liquid {
+            background: #666;
+            transform: scale(0.7);
+            animation: liquid-move 2s infinite ease-in-out;
+        }
+        
+        .gas {
+            background: #999;
+            transform: scale(0.5);
+            animation: gas-move 1s infinite ease-in-out;
+        }
+        
+        @keyframes liquid-move {
+            0%, 100% { transform: scale(0.7) translateX(0); }
+            50% { transform: scale(0.7) translateX(5px); }
+        }
+        
+        @keyframes gas-move {
+            0%, 100% { transform: scale(0.5) translate(0, 0); }
+            25% { transform: scale(0.5) translate(10px, -10px); }
+            50% { transform: scale(0.5) translate(-10px, -10px); }
+            75% { transform: scale(0.5) translate(-10px, 10px); }
+        }
+        
+        /* 9. Holographic Interference */
+        #holographic-interference {
+            background: #000;
+        }
+        
+        .holo-canvas {
+            width: 100%;
+            height: 100%;
+        }
+        
+        /* 10. Digital Erosion */
+        #digital-erosion {
+            background: #fff;
+            overflow: hidden;
+        }
+        
+        .erosion-canvas {
+            width: 100%;
+            height: 100%;
+        }
+        
+        /* Floating UI elements */
+        .info-badge {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 20px 30px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            z-index: 1000;
+            animation: float-badge 3s ease-in-out infinite;
+        }
+        
+        @keyframes float-badge {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="main-title">
+            <span class="title-text">TRANSCEND</span>
+        </h1>
+        
+        <div class="grid-container">
+            <!-- 1. Liquid Mirror -->
+            <div class="visual-card">
+                <div class="card-header">
+                    <h2 class="card-title">Liquid Mirror</h2>
+                    <p class="card-subtitle">Interactive Mercury Surface</p>
+                </div>
+                <div class="visual-content" id="liquid-mirror">
+                    <div class="mirror-surface"></div>
+                </div>
+            </div>
+            
+            <!-- 2. Fractal Lightning -->
+            <div class="visual-card">
+                <div class="card-header">
+                    <h2 class="card-title">Fractal Lightning</h2>
+                    <p class="card-subtitle">Electrical Discharge Patterns</p>
+                </div>
+                <div class="visual-content" id="fractal-lightning">
+                    <canvas class="lightning-canvas"></canvas>
+                </div>
+            </div>
+            
+            <!-- 3. Quantum Foam -->
+            <div class="visual-card">
+                <div class="card-header">
+                    <h2 class="card-title">Quantum Foam</h2>
+                    <p class="card-subtitle">Planck-Scale Space-Time</p>
+                </div>
+                <div class="visual-content" id="quantum-foam"></div>
+            </div>
+            
+            <!-- 4. Chromatic Aberration -->
+            <div class="visual-card">
+                <div class="card-header">
+                    <h2 class="card-title">Chromatic Aberration</h2>
+                    <p class="card-subtitle">Light Dispersion Effect</p>
+                </div>
+                <div class="visual-content" id="chromatic-aberration">
+                    <div class="chroma-text">LIGHT</div>
+                </div>
+            </div>
+            
+            <!-- 5. Tessellation Engine -->
+            <div class="visual-card">
+                <div class="card-header">
+                    <h2 class="card-title">Tessellation Engine</h2>
+                    <p class="card-subtitle">Self-Organizing Patterns</p>
+                </div>
+                <div class="visual-content" id="tessellation-engine">
+                    <div class="tess-container"></div>
+                </div>
+            </div>
+            
+            <!-- 6. Void Particles -->
+            <div class="visual-card">
+                <div class="card-header">
+                    <h2 class="card-title">Void Particles</h2>
+                    <p class="card-subtitle">Matter-Antimatter Annihilation</p>
+                </div>
+                <div class="visual-content" id="void-particles">
+                    <div class="particle-field"></div>
+                </div>
+            </div>
+            
+            <!-- 7. Synthetic Neurons -->
+            <div class="visual-card">
+                <div class="card-header">
+                    <h2 class="card-title">Synthetic Neurons</h2>
+                    <p class="card-subtitle">Artificial Neural Pathways</p>
+                </div>
+                <div class="visual-content" id="synthetic-neurons">
+                    <div class="neuron-network"></div>
+                </div>
+            </div>
+            
+            <!-- 8. Phase Transition -->
+            <div class="visual-card">
+                <div class="card-header">
+                    <h2 class="card-title">Phase Transition</h2>
+                    <p class="card-subtitle">Matter State Changes</p>
+                </div>
+                <div class="visual-content" id="phase-transition">
+                    <div class="phase-container"></div>
+                </div>
+            </div>
+            
+            <!-- 9. Holographic Interference -->
+            <div class="visual-card">
+                <div class="card-header">
+                    <h2 class="card-title">Holographic Interference</h2>
+                    <p class="card-subtitle">Wave Pattern Visualization</p>
+                </div>
+                <div class="visual-content" id="holographic-interference">
+                    <canvas class="holo-canvas"></canvas>
+                </div>
+            </div>
+            
+            <!-- 10. Digital Erosion -->
+            <div class="visual-card">
+                <div class="card-header">
+                    <h2 class="card-title">Digital Erosion</h2>
+                    <p class="card-subtitle">Pixel Decay Simulation</p>
+                </div>
+                <div class="visual-content" id="digital-erosion">
+                    <canvas class="erosion-canvas"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="info-badge">
+        Interactive Experiments • Move Your Cursor
+    </div>
+    
+    <script>
+        // Card hover tracking
+        document.querySelectorAll('.visual-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = ((e.clientX - rect.left) / rect.width) * 100;
+                const y = ((e.clientY - rect.top) / rect.height) * 100;
+                card.style.setProperty('--x', x + '%');
+                card.style.setProperty('--y', y + '%');
+            });
+        });
+        
+        // 1. Liquid Mirror
+        const mirrorSurface = document.querySelector('.mirror-surface');
+        
+        mirrorSurface.addEventListener('mousemove', (e) => {
+            const rect = mirrorSurface.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            
+            const ripple = document.createElement('div');
+            ripple.className = 'ripple';
+            ripple.style.left = x + 'px';
+            ripple.style.top = y + 'px';
+            mirrorSurface.appendChild(ripple);
+            
+            setTimeout(() => ripple.remove(), 2000);
+        });
+        
+        // 2. Fractal Lightning
+        const lightningCanvas = document.querySelector('.lightning-canvas');
+        const lCtx = lightningCanvas.getContext('2d');
+        lightningCanvas.width = lightningCanvas.offsetWidth;
+        lightningCanvas.height = lightningCanvas.offsetHeight;
+        
+        function drawLightningBranch(x1, y1, x2, y2, depth) {
+            if (depth <= 0) return;
+            
+            lCtx.beginPath();
+            lCtx.moveTo(x1, y1);
+            lCtx.lineTo(x2, y2);
+            lCtx.strokeStyle = `rgba(200, 200, 255, ${depth / 10})`;
+            lCtx.lineWidth = depth / 3;
+            lCtx.stroke();
+            
+            if (Math.random() < 0.6) {
+                const midX = (x1 + x2) / 2;
+                const midY = (y1 + y2) / 2;
+                const angle = Math.atan2(y2 - y1, x2 - x1) + (Math.random() - 0.5) * Math.PI / 2;
+                const length = Math.hypot(x2 - x1, y2 - y1) * 0.7;
+                const newX = midX + Math.cos(angle) * length;
+                const newY = midY + Math.sin(angle) * length;
+                
+                drawLightningBranch(midX, midY, newX, newY, depth - 1);
+            }
+        }
+        
+        function createLightning() {
+            lCtx.fillStyle = 'rgba(0, 0, 0, 0.1)';
+            lCtx.fillRect(0, 0, lightningCanvas.width, lightningCanvas.height);
+            
+            if (Math.random() < 0.05) {
+                const startX = Math.random() * lightningCanvas.width;
+                const startY = 0;
+                const endX = startX + (Math.random() - 0.5) * 200;
+                const endY = lightningCanvas.height;
+                
+                drawLightningBranch(startX, startY, endX, endY, 10);
+            }
+            
+            requestAnimationFrame(createLightning);
+        }
+        createLightning();
+        
+        // 3. Quantum Foam
+        const quantumFoam = document.getElementById('quantum-foam');
+        
+        function createFoamParticle() {
+            const particle = document.createElement('div');
+            particle.className = 'foam-particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.top = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 2 + 's';
+            particle.style.animationDuration = (1 + Math.random() * 2) + 's';
+            
+            quantumFoam.appendChild(particle);
+            
+            setTimeout(() => particle.remove(), 3000);
+        }
+        
+        setInterval(createFoamParticle, 50);
+        
+        // 5. Tessellation Engine
+        const tessContainer = document.querySelector('.tess-container');
+        const tessCells = [];
+        
+        for (let i = 0; i < 144; i++) {
+            const cell = document.createElement('div');
+            cell.className = 'tess-cell';
+            tessContainer.appendChild(cell);
+            tessCells.push(cell);
+        }
+        
+        function updateTessellation() {
+            const centerIndex = Math.floor(Math.random() * tessCells.length);
+            const row = Math.floor(centerIndex / 12);
+            const col = centerIndex % 12;
+            
+            for (let r = 0; r < 12; r++) {
+                for (let c = 0; c < 12; c++) {
+                    const index = r * 12 + c;
+                    const distance = Math.abs(r - row) + Math.abs(c - col);
+                    
+                    setTimeout(() => {
+                        tessCells[index].classList.toggle('active');
+                    }, distance * 50);
+                }
+            }
+        }
+        
+        setInterval(updateTessellation, 2000);
+        
+        // 6. Void Particles
+        const particleField = document.querySelector('.particle-field');
+        const voidParticles = [];
+        
+        class VoidParticle {
+            constructor(type) {
+                this.type = type;
+                this.x = Math.random() * particleField.offsetWidth;
+                this.y = Math.random() * particleField.offsetHeight;
+                this.vx = (Math.random() - 0.5) * 2;
+                this.vy = (Math.random() - 0.5) * 2;
+                
+                this.element = document.createElement('div');
+                this.element.className = `void-particle ${type}`;
+                particleField.appendChild(this.element);
+            }
+            
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                
+                if (this.x < 0 || this.x > particleField.offsetWidth) this.vx *= -1;
+                if (this.y < 0 || this.y > particleField.offsetHeight) this.vy *= -1;
+                
+                this.element.style.left = this.x + 'px';
+                this.element.style.top = this.y + 'px';
+            }
+            
+            checkCollision(other) {
+                const dist = Math.hypot(this.x - other.x, this.y - other.y);
+                return dist < 10;
+            }
+        }
+        
+        // Create particles
+        for (let i = 0; i < 30; i++) {
+            voidParticles.push(new VoidParticle(i % 2 === 0 ? 'matter' : 'antimatter'));
+        }
+        
+        function animateVoidParticles() {
+            voidParticles.forEach((p1, i) => {
+                p1.update();
+                
+                voidParticles.forEach((p2, j) => {
+                    if (i < j && p1.type !== p2.type && p1.checkCollision(p2)) {
+                        // Annihilation effect
+                        const flash = document.createElement('div');
+                        flash.style.position = 'absolute';
+                        flash.style.left = p1.x + 'px';
+                        flash.style.top = p1.y + 'px';
+                        flash.style.width = '50px';
+                        flash.style.height = '50px';
+                        flash.style.background = 'radial-gradient(circle, rgba(255,255,255,1), transparent)';
+                        flash.style.transform = 'translate(-50%, -50%)';
+                        flash.style.animation = 'flash 0.5s ease-out forwards';
+                        particleField.appendChild(flash);
+                        
+                        setTimeout(() => flash.remove(), 500);
+                        
+                        // Reset particles
+                        p1.x = Math.random() * particleField.offsetWidth;
+                        p1.y = Math.random() * particleField.offsetHeight;
+                        p2.x = Math.random() * particleField.offsetWidth;
+                        p2.y = Math.random() * particleField.offsetHeight;
+                    }
+                });
+            });
+            
+            requestAnimationFrame(animateVoidParticles);
+        }
+        animateVoidParticles();
+        
+        // 7. Synthetic Neurons
+        const neuronNetwork = document.querySelector('.neuron-network');
+        const syntheticNeurons = [];
+        
+        class SyntheticNeuron {
+            constructor(x, y) {
+                this.x = x;
+                this.y = y;
+                this.connections = [];
+                
+                this.element = document.createElement('div');
+                this.element.className = 'synthetic-neuron';
+                this.element.style.left = x + 'px';
+                this.element.style.top = y + 'px';
+                neuronNetwork.appendChild(this.element);
+            }
+            
+            connect(other) {
+                const pathway = document.createElement('div');
+                pathway.className = 'neural-pathway';
+                
+                const dx = other.x - this.x;
+                const dy = other.y - this.y;
+                const distance = Math.hypot(dx, dy);
+                const angle = Math.atan2(dy, dx);
+                
+                pathway.style.width = distance + 'px';
+                pathway.style.left = this.x + 'px';
+                pathway.style.top = this.y + 'px';
+                pathway.style.transform = `rotate(${angle}rad)`;
+                
+                neuronNetwork.appendChild(pathway);
+            }
+        }
+        
+        // Create neuron network
+        for (let i = 0; i < 20; i++) {
+            const x = Math.random() * (neuronNetwork.offsetWidth - 50) + 25;
+            const y = Math.random() * (neuronNetwork.offsetHeight - 50) + 25;
+            syntheticNeurons.push(new SyntheticNeuron(x, y));
+        }
+        
+        // Connect neurons
+        syntheticNeurons.forEach((n1, i) => {
+            const connections = 2 + Math.floor(Math.random() * 2);
+            for (let j = 0; j < connections; j++) {
+                const idx = Math.floor(Math.random() * syntheticNeurons.length);
+                if (idx !== i) {
+                    n1.connect(syntheticNeurons[idx]);
+                }
+            }
+        });
+        
+        // 8. Phase Transition
+        const phaseContainer = document.querySelector('.phase-container');
+        const molecules = [];
+        
+        for (let i = 0; i < 1600; i++) {
+            const molecule = document.createElement('div');
+            molecule.className = 'phase-molecule solid';
+            phaseContainer.appendChild(molecule);
+            molecules.push(molecule);
+        }
+        
+        let temperature = 0;
+        let increasing = true;
+        
+        function updatePhaseTransition() {
+            if (increasing) {
+                temperature += 0.01;
+                if (temperature > 1) increasing = false;
+            } else {
+                temperature -= 0.01;
+                if (temperature < 0) increasing = true;
+            }
+            
+            molecules.forEach((mol, i) => {
+                const row = Math.floor(i / 40);
+                const col = i % 40;
+                const centerDist = Math.abs(row - 20) + Math.abs(col - 20);
+                const threshold = temperature * 40;
+                
+                if (centerDist < threshold * 0.5) {
+                    mol.className = 'phase-molecule gas';
+                } else if (centerDist < threshold) {
+                    mol.className = 'phase-molecule liquid';
+                } else {
+                    mol.className = 'phase-molecule solid';
+                }
+            });
+            
+            requestAnimationFrame(updatePhaseTransition);
+        }
+        updatePhaseTransition();
+        
+        // 9. Holographic Interference
+        const holoCanvas = document.querySelector('.holo-canvas');
+        const hCtx = holoCanvas.getContext('2d');
+        holoCanvas.width = holoCanvas.offsetWidth;
+        holoCanvas.height = holoCanvas.offsetHeight;
+        
+        function drawInterference() {
+            const imageData = hCtx.createImageData(holoCanvas.width, holoCanvas.height);
+            const data = imageData.data;
+            const time = Date.now() * 0.001;
+            
+            for (let x = 0; x < holoCanvas.width; x++) {
+                for (let y = 0; y < holoCanvas.height; y++) {
+                    const index = (y * holoCanvas.width + x) * 4;
+                    
+                    // Wave interference pattern
+                    const wave1 = Math.sin(Math.sqrt((x - holoCanvas.width * 0.3) ** 2 + (y - holoCanvas.height * 0.5) ** 2) * 0.05 + time);
+                    const wave2 = Math.sin(Math.sqrt((x - holoCanvas.width * 0.7) ** 2 + (y - holoCanvas.height * 0.5) ** 2) * 0.05 - time);
+                    
+                    const interference = (wave1 + wave2) * 0.5 + 0.5;
+                    const color = interference * 255;
+                    
+                    data[index] = color * 0.5;     // R
+                    data[index + 1] = color * 0.8; // G
+                    data[index + 2] = color;       // B
+                    data[index + 3] = 255;         // A
+                }
+            }
+            
+            hCtx.putImageData(imageData, 0, 0);
+            requestAnimationFrame(drawInterference);
+        }
+        drawInterference();
+        
+        // 10. Digital Erosion
+        const erosionCanvas = document.querySelector('.erosion-canvas');
+        const eCtx = erosionCanvas.getContext('2d');
+        erosionCanvas.width = erosionCanvas.offsetWidth;
+        erosionCanvas.height = erosionCanvas.offsetHeight;
+        
+        // Initialize with white pixels
+        eCtx.fillStyle = '#fff';
+        eCtx.fillRect(0, 0, erosionCanvas.width, erosionCanvas.height);
+        
+        function erodePixels() {
+            const imageData = eCtx.getImageData(0, 0, erosionCanvas.width, erosionCanvas.height);
+            const data = imageData.data;
+            
+            for (let i = 0; i < 100; i++) {
+                const x = Math.floor(Math.random() * erosionCanvas.width);
+                const y = Math.floor(Math.random() * erosionCanvas.height);
+                const index = (y * erosionCanvas.width + x) * 4;
+                
+                // Erode to black
+                data[index] *= 0.99;
+                data[index + 1] *= 0.99;
+                data[index + 2] *= 0.99;
+                
+                // Spread erosion
+                for (let dx = -1; dx <= 1; dx++) {
+                    for (let dy = -1; dy <= 1; dy++) {
+                        const nx = x + dx;
+                        const ny = y + dy;
+                        if (nx >= 0 && nx < erosionCanvas.width && ny >= 0 && ny < erosionCanvas.height) {
+                            const nIndex = (ny * erosionCanvas.width + nx) * 4;
+                            data[nIndex] *= 0.995;
+                            data[nIndex + 1] *= 0.995;
+                            data[nIndex + 2] *= 0.995;
+                        }
+                    }
+                }
+            }
+            
+            eCtx.putImageData(imageData, 0, 0);
+            
+            // Occasionally reset areas
+            if (Math.random() < 0.01) {
+                const size = 50 + Math.random() * 100;
+                eCtx.fillStyle = '#fff';
+                eCtx.fillRect(
+                    Math.random() * erosionCanvas.width,
+                    Math.random() * erosionCanvas.height,
+                    size,
+                    size
+                );
+            }
+            
+            requestAnimationFrame(erodePixels);
+        }
+        erodePixels();
+        
+        // Window resize handlers
+        window.addEventListener('resize', () => {
+            lightningCanvas.width = lightningCanvas.offsetWidth;
+            lightningCanvas.height = lightningCanvas.offsetHeight;
+            holoCanvas.width = holoCanvas.offsetWidth;
+            holoCanvas.height = holoCanvas.offsetHeight;
+            erosionCanvas.width = erosionCanvas.offsetWidth;
+            erosionCanvas.height = erosionCanvas.offsetHeight;
+        });
+    </script>
+</body>
+</html>

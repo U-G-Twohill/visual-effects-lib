@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Color Synthesis Lab</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            /* Lab colors */
+            --lab-white: #ffffff;
+            --lab-gray: #9ca3af;
+            --lab-dark: #1f2937;
+            --lab-black: #030712;
+            
+            /* Experimental palette */
+            --exp-crimson: #dc2626;
+            --exp-tangerine: #f97316;
+            --exp-sunflower: #fbbf24;
+            --exp-emerald: #10b981;
+            --exp-ocean: #06b6d4;
+            --exp-cobalt: #3b82f6;
+            --exp-amethyst: #8b5cf6;
+            --exp-fuchsia: #ec4899;
+            
+            /* Soft tones */
+            --soft-blush: #fecaca;
+            --soft-apricot: #fed7aa;
+            --soft-butter: #fef3c7;
+            --soft-sage: #bbf7d0;
+            --soft-mist: #bfdbfe;
+            --soft-lilac: #ddd6fe;
+            --soft-rose: #fbcfe8;
+        }
+        
+        body {
+            font-family: 'SF Pro Display', -apple-system, sans-serif;
+            background: var(--lab-black);
+            color: var(--lab-white);
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        /* Animated background particles */
+        .bg-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .bg-particle {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.1;
+            animation: float-particle 20s infinite ease-in-out;
+        }
+        
+        @keyframes float-particle {
+            0%, 100% { transform: translate(0, 0); }
+            33% { transform: translate(100px, -100px); }
+            66% { transform: translate(-100px, 100px); }
+        }
+        
+        .container {
+            max-width: 1800px;
+            margin: 0 auto;
+            padding: 50px 20px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        /* Dynamic title */
+        .lab-title {
+            font-size: 4rem;
+            font-weight: 200;
+            text-align: center;
+            margin-bottom: 60px;
+            letter-spacing: 10px;
+            text-transform: uppercase;
+            position: relative;
+        }
+        
+        .lab-title::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, 
+                var(--exp-crimson),
+                var(--exp-tangerine),
+                var(--exp-sunflower),
+                var(--exp-emerald),
+                var(--exp-ocean),
+                var(--exp-cobalt),
+                var(--exp-amethyst),
+                var(--exp-fuchsia)
+            );
+            border-radius: 2px;
+        }
+        
+        .experiments-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+            margin-bottom: 60px;
+        }
+        
+        .experiment {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .experiment:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+        
+        .exp-header {
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.3);
+        }
+        
+        .exp-title {
+            font-size: 1.3rem;
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+        
+        .exp-subtitle {
+            color: var(--lab-gray);
+            font-size: 0.85rem;
+        }
+        
+        .exp-content {
+            height: 300px;
+            position: relative;
+            overflow: hidden;
+            background: rgba(0, 0, 0, 0.5);
+        }
+        
+        /* 1. Color DNA */
+        #color-dna {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            perspective: 800px;
+        }
+        
+        .dna-helix {
+            width: 200px;
+            height: 250px;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: dna-rotate 10s linear infinite;
+        }
+        
+        @keyframes dna-rotate {
+            0% { transform: rotateY(0deg); }
+            100% { transform: rotateY(360deg); }
+        }
+        
+        .dna-strand {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+        
+        /* 2. Gradient Clock */
+        #gradient-clock {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .clock-face {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: conic-gradient(
+                from 0deg,
+                var(--exp-crimson),
+                var(--exp-tangerine),
+                var(--exp-sunflower),
+                var(--exp-emerald),
+                var(--exp-ocean),
+                var(--exp-cobalt),
+                var(--exp-amethyst),
+                var(--exp-fuchsia),
+                var(--exp-crimson)
+            );
+            position: relative;
+            animation: clock-tick 60s linear infinite;
+        }
+        
+        @keyframes clock-tick {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .clock-hand {
+            position: absolute;
+            width: 2px;
+            height: 90px;
+            background: var(--lab-black);
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            transform-origin: bottom center;
+            animation: hand-rotate 10s linear infinite;
+        }
+        
+        @keyframes hand-rotate {
+            0% { transform: translateX(-50%) rotate(0deg); }
+            100% { transform: translateX(-50%) rotate(360deg); }
+        }
+        
+        /* 3. Liquid Colors */
+        #liquid-colors {
+            background: var(--lab-dark);
+        }
+        
+        .liquid-blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(20px);
+            animation: blob-move 15s infinite ease-in-out;
+        }
+        
+        @keyframes blob-move {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(50px, -30px) scale(1.1); }
+            50% { transform: translate(-30px, 50px) scale(0.9); }
+            75% { transform: translate(30px, 30px) scale(1.05); }
+        }
+        
+        /* 4. Pixel Rain */
+        #pixel-rain {
+            background: var(--lab-black);
+        }
+        
+        .pixel {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            animation: pixel-fall 3s linear infinite;
+        }
+        
+        @keyframes pixel-fall {
+            0% {
+                transform: translateY(-10px);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(310px);
+                opacity: 0;
+            }
+        }
+        
+        /* 5. Color Wheel */
+        #color-wheel {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .wheel {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: conic-gradient(
+                red, yellow, lime, cyan, blue, magenta, red
+            );
+            position: relative;
+            animation: wheel-spin 20s linear infinite;
+        }
+        
+        .wheel-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            background: var(--lab-dark);
+            border-radius: 50%;
+        }
+        
+        @keyframes wheel-spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* 6. Pulse Grid */
+        #pulse-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            grid-template-rows: repeat(6, 1fr);
+            gap: 10px;
+            padding: 20px;
+        }
+        
+        .pulse-cell {
+            background: var(--exp-cobalt);
+            border-radius: 4px;
+            animation: cell-pulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes cell-pulse {
+            0%, 100% { transform: scale(0.8); opacity: 0.3; }
+            50% { transform: scale(1); opacity: 1; }
+        }
+        
+        /* 7. Wave Pattern */
+        #wave-pattern {
+            background: linear-gradient(180deg, var(--lab-dark), var(--lab-black));
+        }
+        
+        .wave-line {
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, 
+                transparent,
+                var(--exp-ocean),
+                transparent
+            );
+            animation: wave-motion 3s ease-in-out infinite;
+        }
+        
+        @keyframes wave-motion {
+            0%, 100% { transform: translateY(0) scaleY(1); }
+            50% { transform: translateY(-20px) scaleY(3); }
+        }
+        
+        /* 8. Neon Text */
+        #neon-text {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--lab-black);
+        }
+        
+        .neon {
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--exp-fuchsia);
+            text-shadow: 
+                0 0 10px var(--exp-fuchsia),
+                0 0 20px var(--exp-fuchsia),
+                0 0 30px var(--exp-fuchsia);
+            animation: neon-flicker 2s ease-in-out infinite;
+        }
+        
+        @keyframes neon-flicker {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+        
+        /* 9. Color Blend */
+        #color-blend {
+            position: relative;
+            background: var(--lab-white);
+        }
+        
+        .blend-circle {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            mix-blend-mode: multiply;
+            animation: blend-float 10s infinite ease-in-out;
+        }
+        
+        @keyframes blend-float {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(50px, 50px); }
+        }
+        
+        /* 10. Rainbow Road */
+        #rainbow-road {
+            perspective: 600px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+        }
+        
+        .road {
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(90deg,
+                var(--exp-crimson),
+                var(--exp-tangerine),
+                var(--exp-sunflower),
+                var(--exp-emerald),
+                var(--exp-ocean),
+                var(--exp-cobalt),
+                var(--exp-amethyst),
+                var(--exp-fuchsia)
+            );
+            transform: rotateX(70deg);
+            animation: road-scroll 3s linear infinite;
+        }
+        
+        @keyframes road-scroll {
+            0% { background-position: 0 0; }
+            100% { background-position: 200px 0; }
+        }
+        
+        /* 11. Soft Gradient */
+        #soft-gradient {
+            background: linear-gradient(135deg,
+                var(--soft-blush),
+                var(--soft-apricot),
+                var(--soft-butter),
+                var(--soft-sage),
+                var(--soft-mist),
+                var(--soft-lilac),
+                var(--soft-rose)
+            );
+            background-size: 400% 400%;
+            animation: soft-flow 20s ease infinite;
+        }
+        
+        @keyframes soft-flow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        /* 12. Particle Burst */
+        #particle-burst {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        
+        .burst-text {
+            font-size: 1.2rem;
+            color: var(--lab-gray);
+            user-select: none;
+        }
+        
+        .burst-particle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            animation: burst-out 1s ease-out forwards;
+        }
+        
+        @keyframes burst-out {
+            0% {
+                transform: translate(0, 0) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--x), var(--y)) scale(0);
+                opacity: 0;
+            }
+        }
+        
+        /* Footer */
+        .lab-footer {
+            text-align: center;
+            padding: 40px 0;
+            color: var(--lab-gray);
+            font-size: 0.9rem;
+        }
+        
+        /* Quick nav */
+        .quick-nav {
+            position: fixed;
+            right: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 1000;
+        }
+        
+        .nav-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--lab-gray);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-dot:hover {
+            background: var(--exp-ocean);
+            transform: scale(1.5);
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-particles">
+        <div class="bg-particle" style="background: var(--exp-crimson); top: 10%; left: 10%; animation-delay: 0s;"></div>
+        <div class="bg-particle" style="background: var(--exp-ocean); top: 70%; left: 80%; animation-delay: 5s;"></div>
+        <div class="bg-particle" style="background: var(--exp-amethyst); top: 50%; left: 50%; animation-delay: 10s;"></div>
+    </div>
+    
+    <div class="container">
+        <h1 class="lab-title">Color Lab</h1>
+        
+        <div class="experiments-container">
+            <!-- 1. Color DNA -->
+            <div class="experiment">
+                <div class="exp-header">
+                    <h2 class="exp-title">Color DNA</h2>
+                    <p class="exp-subtitle">Genetic color sequence</p>
+                </div>
+                <div class="exp-content" id="color-dna">
+                    <div class="dna-helix"></div>
+                </div>
+            </div>
+            
+            <!-- 2. Gradient Clock -->
+            <div class="experiment">
+                <div class="exp-header">
+                    <h2 class="exp-title">Gradient Clock</h2>
+                    <p class="exp-subtitle">Time in colors</p>
+                </div>
+                <div class="exp-content" id="gradient-clock">
+                    <div class="clock-face">
+                        <div class="clock-hand"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 3. Liquid Colors -->
+            <div class="experiment">
+                <div class="exp-header">
+                    <h2 class="exp-title">Liquid Colors</h2>
+                    <p class="exp-subtitle">Fluid color mixing</p>
+                </div>
+                <div class="exp-content" id="liquid-colors"></div>
+            </div>
+            
+            <!-- 4. Pixel Rain -->
+            <div class="experiment">
+                <div class="exp-header">
+                    <h2 class="exp-title">Pixel Rain</h2>
+                    <p class="exp-subtitle">Colorful precipitation</p>
+                </div>
+                <div class="exp-content" id="pixel-rain"></div>
+            </div>
+            
+            <!-- 5. Color Wheel -->
+            <div class="experiment">
+                <div class="exp-header">
+                    <h2 class="exp-title">Color Wheel</h2>
+                    <p class="exp-subtitle">Spinning spectrum</p>
+                </div>
+                <div class="exp-content" id="color-wheel">
+                    <div class="wheel">
+                        <div class="wheel-center"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 6. Pulse Grid -->
+            <div class="experiment">
+                <div class="exp-header">
+                    <h2 class="exp-title">Pulse Grid</h2>
+                    <p class="exp-subtitle">Rhythmic colors</p>
+                </div>
+                <div class="exp-content" id="pulse-grid"></div>
+            </div>
+            
+            <!-- 7. Wave Pattern -->
+            <div class="experiment">
+                <div class="exp-header">
+                    <h2 class="exp-title">Wave Pattern</h2>
+                    <p class="exp-subtitle">Oscillating lines</p>
+                </div>
+                <div class="exp-content" id="wave-pattern"></div>
+            </div>
+            
+            <!-- 8. Neon Text -->
+            <div class="experiment">
+                <div class="exp-header">
+                    <h2 class="exp-title">Neon Text</h2>
+                    <p class="exp-subtitle">Glowing typography</p>
+                </div>
+                <div class="exp-content" id="neon-text">
+                    <div class="neon">GLOW</div>
+                </div>
+            </div>
+            
+            <!-- 9. Color Blend -->
+            <div class="experiment">
+                <div class="exp-header">
+                    <h2 class="exp-title">Color Blend</h2>
+                    <p class="exp-subtitle">Mix mode magic</p>
+                </div>
+                <div class="exp-content" id="color-blend"></div>
+            </div>
+            
+            <!-- 10. Rainbow Road -->
+            <div class="experiment">
+                <div class="exp-header">
+                    <h2 class="exp-title">Rainbow Road</h2>
+                    <p class="exp-subtitle">3D color path</p>
+                </div>
+                <div class="exp-content" id="rainbow-road">
+                    <div class="road"></div>
+                </div>
+            </div>
+            
+            <!-- 11. Soft Gradient -->
+            <div class="experiment">
+                <div class="exp-header">
+                    <h2 class="exp-title">Soft Gradient</h2>
+                    <p class="exp-subtitle">Gentle transitions</p>
+                </div>
+                <div class="exp-content" id="soft-gradient"></div>
+            </div>
+            
+            <!-- 12. Particle Burst -->
+            <div class="experiment">
+                <div class="exp-header">
+                    <h2 class="exp-title">Particle Burst</h2>
+                    <p class="exp-subtitle">Click to explode</p>
+                </div>
+                <div class="exp-content" id="particle-burst">
+                    <div class="burst-text">CLICK ME</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="lab-footer">
+            Experimental Color Laboratory
+        </div>
+    </div>
+    
+    <nav class="quick-nav">
+        <div class="nav-dot"></div>
+        <div class="nav-dot"></div>
+        <div class="nav-dot"></div>
+        <div class="nav-dot"></div>
+        <div class="nav-dot"></div>
+        <div class="nav-dot"></div>
+    </nav>
+    
+    <script>
+        // 1. Color DNA
+        const dnaHelix = document.querySelector('.dna-helix');
+        const dnaColors = [
+            'var(--exp-crimson)',
+            'var(--exp-tangerine)',
+            'var(--exp-sunflower)',
+            'var(--exp-emerald)',
+            'var(--exp-ocean)',
+            'var(--exp-cobalt)',
+            'var(--exp-amethyst)',
+            'var(--exp-fuchsia)'
+        ];
+        
+        for (let i = 0; i < 20; i++) {
+            const strand = document.createElement('div');
+            strand.className = 'dna-strand';
+            
+            const angle = (i / 20) * Math.PI * 2;
+            const y = i * 12.5;
+            const x = Math.sin(angle) * 80 + 100;
+            const z = Math.cos(angle) * 80;
+            
+            strand.style.background = dnaColors[i % dnaColors.length];
+            strand.style.transform = `translate3d(${x}px, ${y}px, ${z}px)`;
+            
+            dnaHelix.appendChild(strand);
+        }
+        
+        // 3. Liquid Colors
+        const liquidColors = document.getElementById('liquid-colors');
+        const liquidPalette = [
+            'var(--exp-crimson)',
+            'var(--exp-ocean)',
+            'var(--exp-sunflower)',
+            'var(--exp-amethyst)'
+        ];
+        
+        for (let i = 0; i < 4; i++) {
+            const blob = document.createElement('div');
+            blob.className = 'liquid-blob';
+            blob.style.width = (80 + Math.random() * 40) + 'px';
+            blob.style.height = blob.style.width;
+            blob.style.background = liquidPalette[i];
+            blob.style.left = Math.random() * 80 + '%';
+            blob.style.top = Math.random() * 80 + '%';
+            blob.style.animationDelay = i * 2 + 's';
+            
+            liquidColors.appendChild(blob);
+        }
+        
+        // 4. Pixel Rain
+        const pixelRain = document.getElementById('pixel-rain');
+        
+        function createPixel() {
+            const pixel = document.createElement('div');
+            pixel.className = 'pixel';
+            pixel.style.left = Math.random() * 100 + '%';
+            pixel.style.background = dnaColors[Math.floor(Math.random() * dnaColors.length)];
+            pixel.style.animationDelay = Math.random() * 3 + 's';
+            pixelRain.appendChild(pixel);
+            
+            setTimeout(() => pixel.remove(), 3000);
+        }
+        
+        setInterval(createPixel, 200);
+        
+        // 6. Pulse Grid
+        const pulseGrid = document.getElementById('pulse-grid');
+        const pulseColors = [
+            'var(--exp-crimson)',
+            'var(--exp-tangerine)',
+            'var(--exp-emerald)',
+            'var(--exp-ocean)',
+            'var(--exp-cobalt)',
+            'var(--exp-amethyst)'
+        ];
+        
+        for (let i = 0; i < 36; i++) {
+            const cell = document.createElement('div');
+            cell.className = 'pulse-cell';
+            cell.style.background = pulseColors[i % pulseColors.length];
+            cell.style.animationDelay = (i * 0.05) + 's';
+            pulseGrid.appendChild(cell);
+        }
+        
+        // 7. Wave Pattern
+        const wavePattern = document.getElementById('wave-pattern');
+        
+        for (let i = 0; i < 10; i++) {
+            const wave = document.createElement('div');
+            wave.className = 'wave-line';
+            wave.style.top = (i * 30) + 'px';
+            wave.style.animationDelay = (i * 0.1) + 's';
+            wave.style.background = `linear-gradient(90deg, transparent, ${dnaColors[i % dnaColors.length]}, transparent)`;
+            wavePattern.appendChild(wave);
+        }
+        
+        // 9. Color Blend
+        const colorBlend = document.getElementById('color-blend');
+        const blendColors = ['#ff0000', '#00ff00', '#0000ff'];
+        
+        blendColors.forEach((color, i) => {
+            const circle = document.createElement('div');
+            circle.className = 'blend-circle';
+            circle.style.background = color;
+            circle.style.left = (20 + i * 20) + '%';
+            circle.style.top = (30 + i * 10) + '%';
+            circle.style.animationDelay = i * 2 + 's';
+            colorBlend.appendChild(circle);
+        });
+        
+        // 12. Particle Burst
+        const particleBurst = document.getElementById('particle-burst');
+        
+        particleBurst.addEventListener('click', (e) => {
+            const rect = particleBurst.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            
+            for (let i = 0; i < 20; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'burst-particle';
+                particle.style.left = x + 'px';
+                particle.style.top = y + 'px';
+                particle.style.background = dnaColors[Math.floor(Math.random() * dnaColors.length)];
+                
+                const angle = (Math.PI * 2 * i) / 20;
+                const velocity = 50 + Math.random() * 50;
+                particle.style.setProperty('--x', Math.cos(angle) * velocity + 'px');
+                particle.style.setProperty('--y', Math.sin(angle) * velocity + 'px');
+                
+                particleBurst.appendChild(particle);
+                
+                setTimeout(() => particle.remove(), 1000);
+            }
+        });
+        
+        // Navigation
+        document.querySelectorAll('.nav-dot').forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                const experiments = document.querySelectorAll('.experiment');
+                const target = experiments[index * 2];
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

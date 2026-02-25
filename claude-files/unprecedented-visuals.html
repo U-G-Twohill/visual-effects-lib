@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unprecedented Visual Experiments</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        ::-webkit-scrollbar {
+            width: 10px;
+            background: #000;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255,255,255,0.1);
+            border-radius: 5px;
+        }
+        
+        body {
+            font-family: 'SF Pro Display', -apple-system, sans-serif;
+            background: #000;
+            color: #fff;
+            overflow-x: hidden;
+            cursor: none;
+            min-height: 100vh;
+        }
+        
+        /* Magnetic cursor */
+        .magnetic-cursor {
+            position: fixed;
+            width: 30px;
+            height: 30px;
+            border: 1px solid rgba(255,255,255,0.5);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 10000;
+            mix-blend-mode: exclusion;
+            transition: transform 0.2s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        
+        .cursor-dot {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 4px;
+            height: 4px;
+            background: #fff;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+        }
+        
+        /* Ambient particles */
+        .ambient-particle {
+            position: fixed;
+            width: 2px;
+            height: 2px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: ambient-float 20s infinite linear;
+        }
+        
+        @keyframes ambient-float {
+            0% {
+                transform: translateY(100vh) translateX(0) scale(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(100px) scale(2);
+                opacity: 0;
+            }
+        }
+        
+        .container {
+            max-width: 2400px;
+            margin: 0 auto;
+            padding: 100px 50px;
+            position: relative;
+        }
+        
+        /* Mind-bending title */
+        .mind-title {
+            font-size: 10rem;
+            font-weight: 100;
+            text-align: center;
+            margin-bottom: 120px;
+            letter-spacing: 50px;
+            position: relative;
+            height: 250px;
+            perspective: 1000px;
+        }
+        
+        .title-slice {
+            position: absolute;
+            width: 100%;
+            text-align: center;
+            transform-style: preserve-3d;
+            animation: title-wave 6s ease-in-out infinite;
+        }
+        
+        @keyframes title-wave {
+            0%, 100% { transform: rotateX(0deg) translateZ(0); }
+            25% { transform: rotateX(10deg) translateZ(50px); }
+            50% { transform: rotateX(-10deg) translateZ(100px); }
+            75% { transform: rotateX(5deg) translateZ(50px); }
+        }
+        
+        .visual-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(600px, 1fr));
+            gap: 80px;
+            margin-bottom: 100px;
+        }
+        
+        .visual-experiment {
+            background: rgba(255,255,255,0.002);
+            border: 1px solid rgba(255,255,255,0.01);
+            border-radius: 60px;
+            overflow: hidden;
+            position: relative;
+            transition: all 1.2s cubic-bezier(0.19, 1, 0.22, 1);
+            transform-style: preserve-3d;
+        }
+        
+        .visual-experiment::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg at 50% 50%, transparent, rgba(255,255,255,0.02), transparent);
+            animation: experiment-glow 10s linear infinite;
+            opacity: 0;
+            transition: opacity 0.5s;
+            pointer-events: none;
+        }
+        
+        @keyframes experiment-glow {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .visual-experiment:hover::before {
+            opacity: 1;
+        }
+        
+        .visual-experiment:hover {
+            transform: translateY(-40px) rotateX(5deg) scale(1.02);
+            border-color: rgba(255,255,255,0.05);
+            box-shadow: 
+                0 60px 120px rgba(255,255,255,0.03),
+                0 30px 60px rgba(0,0,0,0.8),
+                inset 0 0 120px rgba(255,255,255,0.01);
+        }
+        
+        .experiment-header {
+            padding: 60px;
+            background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+            backdrop-filter: blur(40px);
+            position: relative;
+            z-index: 2;
+        }
+        
+        .experiment-id {
+            font-size: 0.7rem;
+            color: rgba(255,255,255,0.2);
+            letter-spacing: 4px;
+            margin-bottom: 15px;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .experiment-name {
+            font-size: 3rem;
+            font-weight: 100;
+            margin-bottom: 20px;
+            letter-spacing: 8px;
+            line-height: 1;
+        }
+        
+        .experiment-desc {
+            color: rgba(255,255,255,0.3);
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+            line-height: 1.8;
+            font-weight: 300;
+        }
+        
+        .experiment-area {
+            height: 800px;
+            position: relative;
+            overflow: hidden;
+            background: #000;
+        }
+        
+        /* 1. Memory Fragments */
+        #memory-fragments {
+            background: radial-gradient(circle at center, #030303, #000);
+        }
+        
+        .memory-shard {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background: rgba(255,255,255,0.05);
+            clip-path: polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%);
+            filter: blur(0.5px);
+            transition: all 0.5s ease;
+        }
+        
+        .memory-shard:hover {
+            transform: scale(1.5) rotate(180deg);
+            background: rgba(255,255,255,0.1);
+            filter: blur(0) drop-shadow(0 0 20px rgba(255,255,255,0.5));
+        }
+        
+        /* 2. ASCII Dimension */
+        #ascii-dimension {
+            background: #000;
+            font-family: 'Courier New', monospace;
+            font-size: 10px;
+            line-height: 1;
+            color: #0f0;
+            overflow: hidden;
+        }
+        
+        .ascii-layer {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0.3;
+        }
+        
+        /* 3. Gravity Well */
+        #gravity-well {
+            background: #0a0a0a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .gravity-center {
+            width: 400px;
+            height: 400px;
+            position: relative;
+        }
+        
+        .gravity-ring {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+        }
+        
+        /* 4. White Noise Symphony */
+        #white-noise-symphony {
+            background: #fff;
+        }
+        
+        .noise-symphony-canvas {
+            width: 100%;
+            height: 100%;
+        }
+        
+        /* 5. Temporal Echo */
+        #temporal-echo {
+            background: linear-gradient(180deg, #1a1a1a, #0a0a0a);
+            cursor: crosshair;
+        }
+        
+        .echo-trail {
+            position: absolute;
+            pointer-events: none;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 50%;
+            animation: echo-fade 2s ease-out forwards;
+        }
+        
+        @keyframes echo-fade {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(3);
+                opacity: 0;
+            }
+        }
+        
+        /* 6. Crystalline Thoughts */
+        #crystalline-thoughts {
+            background: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .thought-crystal {
+            width: 300px;
+            height: 300px;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: crystal-think 10s linear infinite;
+        }
+        
+        @keyframes crystal-think {
+            0% { transform: rotateX(0) rotateY(0); }
+            100% { transform: rotateX(360deg) rotateY(360deg); }
+        }
+        
+        .crystal-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+        }
+        
+        /* 7. Data Erosion */
+        #data-erosion {
+            background: #f0f0f0;
+        }
+        
+        .erosion-grid {
+            width: 100%;
+            height: 100%;
+            display: grid;
+            grid-template-columns: repeat(80, 1fr);
+            grid-template-rows: repeat(80, 1fr);
+        }
+        
+        .erosion-pixel {
+            background: #000;
+            transition: all 0.5s ease;
+        }
+        
+        .erosion-pixel.eroded {
+            background: #f0f0f0;
+            transform: scale(0);
+        }
+        
+        /* 8. Phantom Mesh */
+        #phantom-mesh {
+            background: #050505;
+            perspective: 2000px;
+        }
+        
+        .mesh-container {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: mesh-phantom 15s ease-in-out infinite;
+        }
+        
+        @keyframes mesh-phantom {
+            0%, 100% { transform: rotateX(0) rotateY(0) translateZ(0); }
+            25% { transform: rotateX(20deg) rotateY(45deg) translateZ(-100px); }
+            50% { transform: rotateX(-20deg) rotateY(90deg) translateZ(100px); }
+            75% { transform: rotateX(10deg) rotateY(-45deg) translateZ(-50px); }
+        }
+        
+        .mesh-line {
+            position: absolute;
+            background: rgba(255,255,255,0.05);
+            transform-origin: left center;
+        }
+        
+        /* 9. Silence Visualizer */
+        #silence-visualizer {
+            background: radial-gradient(circle at center, #0a0a0a, #000);
+        }
+        
+        .silence-wave {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            animation: silence-expand 4s ease-out infinite;
+        }
+        
+        @keyframes silence-expand {
+            0% {
+                width: 0;
+                height: 0;
+                opacity: 1;
+            }
+            100% {
+                width: 600px;
+                height: 600px;
+                opacity: 0;
+            }
+        }
+        
+        /* 10. Binary Rain */
+        #binary-rain {
+            background: #000;
+            overflow: hidden;
+        }
+        
+        .binary-column {
+            position: absolute;
+            top: -100px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            color: #fff;
+            writing-mode: vertical-rl;
+            text-orientation: upright;
+            animation: binary-fall linear infinite;
+        }
+        
+        @keyframes binary-fall {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(100vh); }
+        }
+        
+        /* 11. Void Canvas */
+        #void-canvas {
+            background: #000;
+            cursor: crosshair;
+        }
+        
+        .void-brush {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            background: radial-gradient(circle, rgba(255,255,255,0.2), transparent);
+            border-radius: 50%;
+            pointer-events: none;
+            mix-blend-mode: screen;
+        }
+        
+        /* 12. Infinite Mirror */
+        #infinite-mirror {
+            background: linear-gradient(45deg, #1a1a1a, #2a2a2a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            perspective: 1000px;
+        }
+        
+        .mirror-tunnel {
+            width: 400px;
+            height: 400px;
+            position: relative;
+            transform-style: preserve-3d;
+        }
+        
+        .mirror-frame {
+            position: absolute;
+            border: 2px solid rgba(255,255,255,0.1);
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(5px);
+        }
+        
+        /* Navigation dots */
+        .nav-dots {
+            position: fixed;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+            z-index: 1000;
+        }
+        
+        .nav-dot {
+            width: 10px;
+            height: 10px;
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-dot:hover {
+            background: rgba(255,255,255,0.5);
+            transform: scale(1.5);
+        }
+    </style>
+</head>
+<body>
+    <div class="magnetic-cursor">
+        <div class="cursor-dot"></div>
+    </div>
+    
+    <!-- Ambient particles -->
+    <script>
+        for (let i = 0; i < 30; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'ambient-particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 20 + 's';
+            particle.style.animationDuration = (15 + Math.random() * 10) + 's';
+            document.body.appendChild(particle);
+        }
+    </script>
+    
+    <div class="container">
+        <h1 class="mind-title">
+            <div class="title-slice" style="animation-delay: 0s">BEYOND</div>
+            <div class="title-slice" style="animation-delay: 0.1s; opacity: 0.8">BEYOND</div>
+            <div class="title-slice" style="animation-delay: 0.2s; opacity: 0.6">BEYOND</div>
+            <div class="title-slice" style="animation-delay: 0.3s; opacity: 0.4">BEYOND</div>
+            <div class="title-slice" style="animation-delay: 0.4s; opacity: 0.2">BEYOND</div>
+        </h1>
+        
+        <div class="visual-grid">
+            <!-- 1. Memory Fragments -->
+            <div class="visual-experiment">
+                <div class="experiment-header">
+                    <div class="experiment-id">EXP://MEMORY.FRAG.001</div>
+                    <h2 class="experiment-name">MEMORY FRAGMENTS</h2>
+                    <p class="experiment-desc">Shattered recollections floating in void space</p>
+                </div>
+                <div class="experiment-area" id="memory-fragments"></div>
+            </div>
+            
+            <!-- 2. ASCII Dimension -->
+            <div class="visual-experiment">
+                <div class="experiment-header">
+                    <div class="experiment-id">EXP://ASCII.DIM.002</div>
+                    <h2 class="experiment-name">ASCII DIMENSION</h2>
+                    <p class="experiment-desc">Reality rendered in pure text</p>
+                </div>
+                <div class="experiment-area" id="ascii-dimension"></div>
+            </div>
+            
+            <!-- 3. Gravity Well -->
+            <div class="visual-experiment">
+                <div class="experiment-header">
+                    <div class="experiment-id">EXP://GRAV.WELL.003</div>
+                    <h2 class="experiment-name">GRAVITY WELL</h2>
+                    <p class="experiment-desc">Matter spiraling into infinity</p>
+                </div>
+                <div class="experiment-area" id="gravity-well">
+                    <div class="gravity-center"></div>
+                </div>
+            </div>
+            
+            <!-- 4. White Noise Symphony -->
+            <div class="visual-experiment">
+                <div class="experiment-header">
+                    <div class="experiment-id">EXP://NOISE.SYM.004</div>
+                    <h2 class="experiment-name">WHITE NOISE SYMPHONY</h2>
+                    <p class="experiment-desc">Chaos finding patterns in static</p>
+                </div>
+                <div class="experiment-area" id="white-noise-symphony">
+                    <canvas class="noise-symphony-canvas"></canvas>
+                </div>
+            </div>
+            
+            <!-- 5. Temporal Echo -->
+            <div class="visual-experiment">
+                <div class="experiment-header">
+                    <div class="experiment-id">EXP://TIME.ECHO.005</div>
+                    <h2 class="experiment-name">TEMPORAL ECHO</h2>
+                    <p class="experiment-desc">Actions rippling through time</p>
+                </div>
+                <div class="experiment-area" id="temporal-echo"></div>
+            </div>
+            
+            <!-- 6. Crystalline Thoughts -->
+            <div class="visual-experiment">
+                <div class="experiment-header">
+                    <div class="experiment-id">EXP://CRYS.THINK.006</div>
+                    <h2 class="experiment-name">CRYSTALLINE THOUGHTS</h2>
+                    <p class="experiment-desc">Ideas forming geometric structures</p>
+                </div>
+                <div class="experiment-area" id="crystalline-thoughts">
+                    <div class="thought-crystal"></div>
+                </div>
+            </div>
+            
+            <!-- 7. Data Erosion -->
+            <div class="visual-experiment">
+                <div class="experiment-header">
+                    <div class="experiment-id">EXP://DATA.EROS.007</div>
+                    <h2 class="experiment-name">DATA EROSION</h2>
+                    <p class="experiment-desc">Information decaying into entropy</p>
+                </div>
+                <div class="experiment-area" id="data-erosion">
+                    <div class="erosion-grid"></div>
+                </div>
+            </div>
+            
+            <!-- 8. Phantom Mesh -->
+            <div class="visual-experiment">
+                <div class="experiment-header">
+                    <div class="experiment-id">EXP://PHAN.MESH.008</div>
+                    <h2 class="experiment-name">PHANTOM MESH</h2>
+                    <p class="experiment-desc">Ghostly wireframes in 4D space</p>
+                </div>
+                <div class="experiment-area" id="phantom-mesh">
+                    <div class="mesh-container"></div>
+                </div>
+            </div>
+            
+            <!-- 9. Silence Visualizer -->
+            <div class="visual-experiment">
+                <div class="experiment-header">
+                    <div class="experiment-id">EXP://SIL.VIZ.009</div>
+                    <h2 class="experiment-name">SILENCE VISUALIZER</h2>
+                    <p class="experiment-desc">The shape of absolute quiet</p>
+                </div>
+                <div class="experiment-area" id="silence-visualizer"></div>
+            </div>
+            
+            <!-- 10. Binary Rain -->
+            <div class="visual-experiment">
+                <div class="experiment-header">
+                    <div class="experiment-id">EXP://BIN.RAIN.010</div>
+                    <h2 class="experiment-name">BINARY RAIN</h2>
+                    <p class="experiment-desc">Pure data falling through reality</p>
+                </div>
+                <div class="experiment-area" id="binary-rain"></div>
+            </div>
+            
+            <!-- 11. Void Canvas -->
+            <div class="visual-experiment">
+                <div class="experiment-header">
+                    <div class="experiment-id">EXP://VOID.CAN.011</div>
+                    <h2 class="experiment-name">VOID CANVAS</h2>
+                    <p class="experiment-desc">Paint with nothingness</p>
+                </div>
+                <div class="experiment-area" id="void-canvas"></div>
+            </div>
+            
+            <!-- 12. Infinite Mirror -->
+            <div class="visual-experiment">
+                <div class="experiment-header">
+                    <div class="experiment-id">EXP://INF.MIR.012</div>
+                    <h2 class="experiment-name">INFINITE MIRROR</h2>
+                    <p class="experiment-desc">Reflections within reflections</p>
+                </div>
+                <div class="experiment-area" id="infinite-mirror">
+                    <div class="mirror-tunnel"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Enhanced magnetic cursor
+        const cursor = document.querySelector('.magnetic-cursor');
+        let cursorX = 0, cursorY = 0;
+        let mouseX = 0, mouseY = 0;
+        
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+        });
+        
+        function updateCursor() {
+            const dx = mouseX - cursorX;
+            const dy = mouseY - cursorY;
+            
+            cursorX += dx * 0.1;
+            cursorY += dy * 0.1;
+            
+            cursor.style.left = cursorX + 'px';
+            cursor.style.top = cursorY + 'px';
+            
+            // Magnetic effect near interactive elements
+            const elements = document.elementsFromPoint(mouseX, mouseY);
+            const interactive = elements.find(el => el.classList.contains('visual-experiment'));
+            
+            if (interactive) {
+                cursor.style.transform = 'scale(1.5)';
+            } else {
+                cursor.style.transform = 'scale(1)';
+            }
+            
+            requestAnimationFrame(updateCursor);
+        }
+        updateCursor();
+        
+        // 1. Memory Fragments
+        const memoryFragments = document.getElementById('memory-fragments');
+        
+        function createMemoryShard() {
+            const shard = document.createElement('div');
+            shard.className = 'memory-shard';
+            shard.style.left = Math.random() * 100 + '%';
+            shard.style.top = Math.random() * 100 + '%';
+            shard.style.transform = `rotate(${Math.random() * 360}deg) scale(${0.5 + Math.random() * 1.5})`;
+            shard.style.animationDelay = Math.random() * 5 + 's';
+            
+            // Store a "memory" in each shard
+            const memories = ['childhood', 'dream', 'fear', 'love', 'loss', 'hope'];
+            shard.dataset.memory = memories[Math.floor(Math.random() * memories.length)];
+            
+            memoryFragments.appendChild(shard);
+        }
+        
+        for (let i = 0; i < 30; i++) {
+            createMemoryShard();
+        }
+        
+        // 2. ASCII Dimension
+        const asciiDimension = document.getElementById('ascii-dimension');
+        const asciiChars = '░▒▓█▄▌▐▀■□▢▣▤▥▦▧▨▩▪▫▬▭▮▯';
+        
+        function createASCIILayer() {
+            const layer = document.createElement('div');
+            layer.className = 'ascii-layer';
+            
+            const rows = 80;
+            const cols = 150;
+            let content = '';
+            
+            for (let r = 0; r < rows; r++) {
+                for (let c = 0; c < cols; c++) {
+                    const wave = Math.sin((r * 0.1) + (Date.now() * 0.001)) * 
+                                Math.cos((c * 0.1) + (Date.now() * 0.001));
+                    const charIndex = Math.floor((wave + 1) * 0.5 * asciiChars.length);
+                    content += asciiChars[charIndex] || ' ';
+                }
+                content += '\n';
+            }
+            
+            layer.textContent = content;
+            return layer;
+        }
+        
+        const asciiLayer = createASCIILayer();
+        asciiDimension.appendChild(asciiLayer);
+        
+        function updateASCII() {
+            const rows = 80;
+            const cols = 150;
+            let content = '';
+            
+            for (let r = 0; r < rows; r++) {
+                for (let c = 0; c < cols; c++) {
+                    const wave = Math.sin((r * 0.1) + (Date.now() * 0.001)) * 
+                                Math.cos((c * 0.1) + (Date.now() * 0.0015));
+                    const charIndex = Math.floor((wave + 1) * 0.5 * asciiChars.length);
+                    content += asciiChars[charIndex] || ' ';
+                }
+                content += '\n';
+            }
+            
+            asciiLayer.textContent = content;
+            requestAnimationFrame(updateASCII);
+        }
+        updateASCII();
+        
+        // 3. Gravity Well
+        const gravityCenter = document.querySelector('.gravity-center');
+        
+        for (let i = 0; i < 20; i++) {
+            const ring = document.createElement('div');
+            ring.className = 'gravity-ring';
+            const size = 50 + i * 30;
+            ring.style.width = size + 'px';
+            ring.style.height = size + 'px';
+            ring.style.animationDelay = `${i * 0.1}s`;
+            
+            // Distort rings based on gravity
+            ring.animate([
+                { transform: 'translate(-50%, -50%) scale(1) rotateX(0deg)' },
+                { transform: 'translate(-50%, -50%) scale(0.8) rotateX(60deg)' },
+                { transform: 'translate(-50%, -50%) scale(1.2) rotateX(-60deg)' },
+                { transform: 'translate(-50%, -50%) scale(1) rotateX(0deg)' }
+            ], {
+                duration: 4000 + i * 200,
+                iterations: Infinity,
+                easing: 'ease-in-out'
+            });
+            
+            gravityCenter.appendChild(ring);
+        }
+        
+        // 4. White Noise Symphony
+        const noiseCanvas = document.querySelector('.noise-symphony-canvas');
+        const noiseCtx = noiseCanvas.getContext('2d');
+        noiseCanvas.width = noiseCanvas.offsetWidth;
+        noiseCanvas.height = noiseCanvas.offsetHeight;
+        
+        function drawNoiseSymphony() {
+            const imageData = noiseCtx.createImageData(noiseCanvas.width, noiseCanvas.height);
+            const data = imageData.data;
+            const time = Date.now() * 0.001;
+            
+            // Create patterns in the noise
+            for (let x = 0; x < noiseCanvas.width; x++) {
+                for (let y = 0; y < noiseCanvas.height; y++) {
+                    const i = (y * noiseCanvas.width + x) * 4;
+                    
+                    // Base noise
+                    let value = Math.random() * 255;
+                    
+                    // Add wave patterns
+                    const wave1 = Math.sin(x * 0.01 + time) * 50;
+                    const wave2 = Math.cos(y * 0.01 + time) * 50;
+                    value = (value + wave1 + wave2) % 255;
+                    
+                    // Create bands
+                    if (y % 50 < 2) value = 0;
+                    
+                    data[i] = value;
+                    data[i + 1] = value;
+                    data[i + 2] = value;
+                    data[i + 3] = 255;
+                }
+            }
+            
+            noiseCtx.putImageData(imageData, 0, 0);
+            requestAnimationFrame(drawNoiseSymphony);
+        }
+        drawNoiseSymphony();
+        
+        // 5. Temporal Echo
+        const temporalEcho = document.getElementById('temporal-echo');
+        const echoHistory = [];
+        
+        temporalEcho.addEventListener('mousemove', (e) => {
+            const rect = temporalEcho.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            
+            echoHistory.push({ x, y, time: Date.now() });
+            
+            // Keep only recent history
+            const now = Date.now();
+            while (echoHistory.length > 0 && now - echoHistory[0].time > 2000) {
+                echoHistory.shift();
+            }
+        });
+        
+        function createEchos() {
+            const now = Date.now();
+            
+            echoHistory.forEach((echo, i) => {
+                const age = now - echo.time;
+                if (age % 200 < 16) { // Create echo every 200ms
+                    const echoEl = document.createElement('div');
+                    echoEl.className = 'echo-trail';
+                    echoEl.style.left = echo.x + 'px';
+                    echoEl.style.top = echo.y + 'px';
+                    echoEl.style.width = '20px';
+                    echoEl.style.height = '20px';
+                    temporalEcho.appendChild(echoEl);
+                    
+                    setTimeout(() => echoEl.remove(), 2000);
+                }
+            });
+            
+            requestAnimationFrame(createEchos);
+        }
+        createEchos();
+        
+        // 6. Crystalline Thoughts
+        const thoughtCrystal = document.querySelector('.thought-crystal');
+        
+        // Create crystal faces
+        const faces = [
+            { x: 0, y: 0, z: 150, rx: 0, ry: 0 },
+            { x: 0, y: 0, z: -150, rx: 0, ry: 180 },
+            { x: 150, y: 0, z: 0, rx: 0, ry: 90 },
+            { x: -150, y: 0, z: 0, rx: 0, ry: -90 },
+            { x: 0, y: 150, z: 0, rx: -90, ry: 0 },
+            { x: 0, y: -150, z: 0, rx: 90, ry: 0 }
+        ];
+        
+        faces.forEach(face => {
+            const el = document.createElement('div');
+            el.className = 'crystal-face';
+            el.style.transform = `translate3d(${face.x}px, ${face.y}px, ${face.z}px) rotateX(${face.rx}deg) rotateY(${face.ry}deg)`;
+            thoughtCrystal.appendChild(el);
+        });
+        
+        // 7. Data Erosion
+        const erosionGrid = document.querySelector('.erosion-grid');
+        const erosionPixels = [];
+        
+        for (let i = 0; i < 6400; i++) {
+            const pixel = document.createElement('div');
+            pixel.className = 'erosion-pixel';
+            erosionGrid.appendChild(pixel);
+            erosionPixels.push(pixel);
+        }
+        
+        function erodeData() {
+            // Random erosion
+            const randomPixel = erosionPixels[Math.floor(Math.random() * erosionPixels.length)];
+            randomPixel.classList.add('eroded');
+            
+            // Spread erosion to neighbors
+            const index = erosionPixels.indexOf(randomPixel);
+            const neighbors = [
+                index - 1, index + 1,
+                index - 80, index + 80
+            ];
+            
+            neighbors.forEach(n => {
+                if (n >= 0 && n < erosionPixels.length && Math.random() > 0.5) {
+                    setTimeout(() => {
+                        erosionPixels[n].classList.add('eroded');
+                    }, 100);
+                }
+            });
+            
+            // Occasionally restore
+            if (Math.random() > 0.9) {
+                const erodedPixels = erosionPixels.filter(p => p.classList.contains('eroded'));
+                if (erodedPixels.length > 0) {
+                    const restore = erodedPixels[Math.floor(Math.random() * erodedPixels.length)];
+                    restore.classList.remove('eroded');
+                }
+            }
+        }
+        
+        setInterval(erodeData, 50);
+        
+        // 8. Phantom Mesh
+        const meshContainer = document.querySelector('.mesh-container');
+        
+        // Create 3D mesh lines
+        for (let i = 0; i < 50; i++) {
+            const line = document.createElement('div');
+            line.className = 'mesh-line';
+            
+            const length = 100 + Math.random() * 300;
+            const angle1 = Math.random() * Math.PI * 2;
+            const angle2 = Math.random() * Math.PI;
+            
+            line.style.width = length + 'px';
+            line.style.height = '1px';
+            line.style.left = '50%';
+            line.style.top = '50%';
+            line.style.transform = `
+                translate(-50%, -50%)
+                rotateX(${angle1}rad)
+                rotateY(${angle2}rad)
+                translateZ(${Math.random() * 200 - 100}px)
+            `;
+            line.style.opacity = Math.random() * 0.3;
+            
+            meshContainer.appendChild(line);
+        }
+        
+        // 9. Silence Visualizer
+        const silenceVisualizer = document.getElementById('silence-visualizer');
+        
+        function createSilenceWave() {
+            const wave = document.createElement('div');
+            wave.className = 'silence-wave';
+            wave.style.animationDelay = '0s';
+            wave.style.animationDuration = (3 + Math.random() * 2) + 's';
+            silenceVisualizer.appendChild(wave);
+            
+            setTimeout(() => wave.remove(), 5000);
+        }
+        
+        // Create waves at irregular intervals (silence has rhythm)
+        function silenceRhythm() {
+            createSilenceWave();
+            const nextInterval = 500 + Math.random() * 2000;
+            setTimeout(silenceRhythm, nextInterval);
+        }
+        silenceRhythm();
+        
+        // 10. Binary Rain
+        const binaryRain = document.getElementById('binary-rain');
+        
+        function createBinaryColumn() {
+            const column = document.createElement('div');
+            column.className = 'binary-column';
+            column.style.left = Math.random() * binaryRain.offsetWidth + 'px';
+            column.style.animationDuration = (5 + Math.random() * 5) + 's';
+            
+            // Generate binary string
+            let binary = '';
+            const length = 20 + Math.floor(Math.random() * 30);
+            for (let i = 0; i < length; i++) {
+                binary += Math.random() > 0.5 ? '1' : '0';
+                if (i % 8 === 7) binary += ' ';
+            }
+            
+            column.textContent = binary;
+            column.style.opacity = 0.3 + Math.random() * 0.7;
+            
+            binaryRain.appendChild(column);
+            
+            setTimeout(() => column.remove(), 10000);
+        }
+        
+        setInterval(createBinaryColumn, 200);
+        
+        // 11. Void Canvas
+        const voidCanvas = document.getElementById('void-canvas');
+        let isDrawing = false;
+        
+        voidCanvas.addEventListener('mousedown', () => isDrawing = true);
+        voidCanvas.addEventListener('mouseup', () => isDrawing = false);
+        
+        voidCanvas.addEventListener('mousemove', (e) => {
+            if (!isDrawing) return;
+            
+            const rect = voidCanvas.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            
+            const brush = document.createElement('div');
+            brush.className = 'void-brush';
+            brush.style.left = x + 'px';
+            brush.style.top = y + 'px';
+            
+            // Randomize brush
+            const size = 20 + Math.random() * 60;
+            brush.style.width = size + 'px';
+            brush.style.height = size + 'px';
+            
+            voidCanvas.appendChild(brush);
+            
+            // Fade out
+            brush.animate([
+                { opacity: 1, transform: 'scale(1)' },
+                { opacity: 0, transform: 'scale(2)' }
+            ], {
+                duration: 3000,
+                easing: 'ease-out'
+            }).onfinish = () => brush.remove();
+        });
+        
+        // 12. Infinite Mirror
+        const mirrorTunnel = document.querySelector('.mirror-tunnel');
+        
+        for (let i = 0; i < 20; i++) {
+            const frame = document.createElement('div');
+            frame.className = 'mirror-frame';
+            
+            const size = 400 - i * 20;
+            const z = i * 50;
+            
+            frame.style.width = size + 'px';
+            frame.style.height = size + 'px';
+            frame.style.left = `calc(50% - ${size/2}px)`;
+            frame.style.top = `calc(50% - ${size/2}px)`;
+            frame.style.transform = `translateZ(${z}px)`;
+            frame.style.opacity = 1 - (i * 0.05);
+            
+            mirrorTunnel.appendChild(frame);
+        }
+        
+        // Rotate based on mouse position
+        document.addEventListener('mousemove', (e) => {
+            const x = (e.clientX / window.innerWidth - 0.5) * 20;
+            const y = (e.clientY / window.innerHeight - 0.5) * 20;
+            
+            mirrorTunnel.style.transform = `rotateX(${-y}deg) rotateY(${x}deg)`;
+        });
+        
+        // Window resize handlers
+        window.addEventListener('resize', () => {
+            noiseCanvas.width = noiseCanvas.offsetWidth;
+            noiseCanvas.height = noiseCanvas.offsetHeight;
+        });
+    </script>
+</body>
+</html>

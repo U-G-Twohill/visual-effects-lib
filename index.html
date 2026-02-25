@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spectral Playground</title>
+
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Existing effects -->
+    <link rel="stylesheet" href="effects/neon-grid.css">
+    <link rel="stylesheet" href="effects/particles.css">
+    <link rel="stylesheet" href="effects/bubble-float.css">
+    <link rel="stylesheet" href="effects/chroma-shift.css">
+    <link rel="stylesheet" href="effects/color-matrix.css">
+    <link rel="stylesheet" href="effects/aurora-wave.css">
+    <link rel="stylesheet" href="effects/neon-ring.css">
+    <link rel="stylesheet" href="effects/gradient-river.css">
+    <link rel="stylesheet" href="effects/disco-ball.css">
+    <link rel="stylesheet" href="effects/soft-clouds.css">
+    <link rel="stylesheet" href="effects/rainbow-spinner.css">
+    <link rel="stylesheet" href="effects/textured-noise.css">
+    <link rel="stylesheet" href="effects/tech-circuit.css">
+    <link rel="stylesheet" href="effects/subtle-grid.css">
+
+    <!-- New effects -->
+    <link rel="stylesheet" href="effects/liquid-chrome.css">
+    <link rel="stylesheet" href="effects/void-portal.css">
+    <link rel="stylesheet" href="effects/smoke-tendrils.css">
+    <link rel="stylesheet" href="effects/ethereal-mist.css">
+    <link rel="stylesheet" href="effects/gradient-mesh.css">
+    <link rel="stylesheet" href="effects/silk-waves.css">
+    <link rel="stylesheet" href="effects/cosmic-dust.css">
+    <link rel="stylesheet" href="effects/ocean-depths.css">
+    <link rel="stylesheet" href="effects/soft-nebula.css">
+    <link rel="stylesheet" href="effects/pulse-ring.css">
+    <link rel="stylesheet" href="effects/color-rain.css">
+    <link rel="stylesheet" href="effects/liquid-colors.css">
+    <link rel="stylesheet" href="effects/diagonal-stripes.css">
+    <link rel="stylesheet" href="effects/holographic.css">
+    <link rel="stylesheet" href="effects/matrix-rain.css">
+    <link rel="stylesheet" href="effects/fractal-lightning.css">
+    <link rel="stylesheet" href="effects/magnetic-field.css">
+</head>
+<body>
+    <div class="spectral-bg"></div>
+
+    <div class="container">
+        <header class="spectral-header">
+            <h1 class="main-title">Spectral Playground</h1>
+            <p class="subtitle">Interactive Color Experiments</p>
+        </header>
+
+        <div class="playground-grid">
+
+            <!-- ═══════════════════════════════════════════ -->
+            <!-- AMBIENT & ATMOSPHERIC                      -->
+            <!-- ═══════════════════════════════════════════ -->
+            <div class="category-section">
+                <h2 class="category-title">Ambient &amp; Atmospheric</h2>
+                <p class="category-desc">Soft, immersive backgrounds and environmental effects</p>
+            </div>
+
+            <!-- Ethereal Mist -->
+            <div class="play-card">
+                <div class="card-header">
+                    <h2 class="card-title">Ethereal Mist</h2>
+                    <p class="card-tag">Drifting Fog</p>
+                </div>
+                <div class="card-playground" data-effect="ethereal-mist"
+                     data-layers="3" data-speed="18"></div>
+            </div>
+
+            <!-- Ethereal Mist – Midnight Fog Preset -->
+            <div class="play-card">
+                <div class="card-header">
+                    <h2 class="card-title">Midnight Fog</h2>
+                    <p class="card-tag">Preset</p>
+                </div>
+                <div class="card-playground" data-effect-preset="midnight-fog"></div>
+            </div>
+
+            <!-- Gradient Mesh -->
+            <div class="play-card">
+                <div class="card-header">
+                    <h2 class="card-title">Gradient Mesh</h2>
+                    <p class="card-tag">Color Blending</p>
+                </div>
+                <div class="card-playground" data-effect="gradient-mesh"></div>
+            </div>
+
+            <!-- Soft Nebula -->
+            <div class="play-card">
+                <div class="card-header">
+                    <h2 class="card-title">Soft Nebula</h2>
+                    <p class="card-tag">Dreamy Clouds</p>
+                </div>
+                <div class="card-playground" data-effect="soft-nebula"
+                     data-speed="25" data-blur="50"></div>
+            </div>
+
+            <!-- Ocean Depths -->
+            <div class="play-card">
+                <div class="card-header">
+                    <h2 class="card-title">Ocean Depths</h2>
+                    <p class="card-tag">Deep Sea Layers</p>
+                </div>
+                <div class="card-playground" data-effect="ocean-depths"
+                     data-layers="4" data-speed="18"></div>
+            </div>
+
+            <!-- Deep Ocean Preset -->
+            <div class="play-card">
+                <div class="card-header">
+                    <h2 class="card-title">Deep Ocean</h2>
+                    <p class="card-tag">Preset</p>
+                </div>
+                <div class="card-playground" data-effect-preset="deep-ocean"></div>
+            </div>
+
+            <!-- Cosmic Dust -->
+            <div class="play-card">
+                <div class="card-header">
+                    <h2 class="card-title">Cosmic Dust</h2>
+                    <p class="card-tag">Gentle Starfield</p>
+                </div>
+                <div class="card-playground" data-effect="cosmic-dust"
+                     data-count="40" data-speed="18"></div>
+            </div>
+
+            <!-- Silk Waves -->
+            <div class="play-card">
+                <div class="card-header">
+                    <h2 class="card-title">Silk Waves</h2>
+                    <p class="card-tag">Flowing Bands</p>
+                </div>
+                <div class="card-playground" data-effect="silk-waves"
+                     data-count="5" data-speed="12"></div>
+            </div>
+
+            <!-- Soft Clouds -->
+            <div class="play-card">
+                <div class="card-header">
+                    <h2 class="card-title">Soft Clouds</h2>
+                    <p class="card-tag">Peaceful</p>
+                </div>
+                <div class="card-playground" data-effect="soft-clouds"
+                    data-count="6"
+                    data-min-width="80" data-max-width="180"
+                    data-min-height="30" data-max-height="70"
+                    data-min-speed="12" data-max-speed="20"></div>
+            </div>
+
+            <!-- Aurora Wave -->
+            <div class="play-card">
+                <div class="card-header">
+                    <h2 class="card-title">Aurora Wave</h2>
+                    <p class="card-tag">Northern Lights</p>
+                </div>
+                <div class="card-playground" data-effect="aurora-wave"
+                    data-speed="12"
+                    data-blur="40"
+                    data-colors="linear-gradient(90deg, transparent, #e11d48, transparent),
+                                linear-gradient(90deg, transparent, #facc15, transparent),
+                                linear-gradient(90deg, transparent, #ea580c, transparent)"></div>
+            </div>
+
+            <!-- Aurora Pastels Preset -->
+            <div class="play-card">
+                <div class="card-header">
+                    <h2 class="card-title">Aurora Pastels</h2>
+                    <p class="card-tag">Preset</p>
+                </div>
+                <div class="card-playground" data-effect-preset="aurora-pastels"></div>
+            </div>
+
+            <!-- ═══════════════════════════════════════════ -->
+            <!-- NEON & GLOW                                -->
+            <!-- ═══════════════════════════════════════════ -->
+            <div class="category-section">
+                <h2 class="category-title">Neon &amp; Glow</h2>
+                <p class="category-desc">Electric grids, rings, and pulse effects</p>
+            </div>
+
+            <!-- Neon Grid Electric Blue -->
+            <div class="play-card">
+                <div class="card-header">
+                    <h2 class="card-title">Neon Grid Electric Blue</h2>
+                    <p class="card-tag">Preset</p>
+                </div>
+                <div class="card-playground" data-effect-preset="electric-blue"></div>
+            </div>
+
+            <!-- Neon Grid Custom -->
+            <div class="play-card">
+                <div class="card-header">
+                    <h2 class="card-title">Neon Grid</h2>
+                    <p class="card-tag">Custom Config</p>
+                </div>
+                <div class="card-playground" data-effect="neon-grid"
+                     data-color="#39ff14"
+                     data-speed="3.5"
+                     data-flicker-smoothness="0.85"
+                     data-border-glow="36"></div>
+            </div>
+
+            <!-- Neon Ring -->
+            <div class="play-card">
+                <div class="card-header">
+                    <h2 class="card-title">Neon Ring</h2>
+                    <p class="card-tag">Colourful Ring</p>
+                </div>
+                <div class="card-playground" data-effect="neon-ring"
+                    data-color="#39ff14"
+                    data-speed="4"
+                    data-size="175"
+                    data-thickness="8"></div>
+            </div>
+
+            <!-- Pulse Ring -->
+            <div class="play-card">
+                <div class="card-header">
+                    <h2 class="card-title">Pulse Ring</h2>
+                    <p class="card-tag">Expanding Circles</p>
+                </div>
+                <div class="card-playground" data-effect="pulse-ring"
+                     data-color="#22d3ee"
+                     data-size="120"
+                     data-speed="2.5"
+                     data-interval="800"></div>
+            </div>
+
+            <!-- Tech Circuit -->
+            <div class="play-card">
+                <div class="card-header">
+                    <h2 class="card-title">Data Circuit</h2>
+                    <p class="card-tag">Circuits</p>
+                </div>
+                <div class="card-playground" data-effect="tech-circuit"
+                    data-rows="6"
+                    data-cols="12"
+                    data-density="0.4"
+                    data-nodes="0.7"
+                    data-thickness="2"
+                    data-node-size="8"
+                    data-color="#00f0ff"
+                    data-glow="26"
+                    data-pulse="3"
+                    data-packets="10"
+                    data-packet-speed="5"
+                    data-packet-chance="0.7"></div>
+            </div>
+
+            <!-- ═══════════════════════════════════════════ -->
+            <!-- PARTICLES & MOTION                         -->
+            <!-- ═══════════════════════════════════════════ -->
+            <div class="category-section">
+                <h2 class="category-title">Particles &amp; Motion</h2>
+                <p class="category-desc">Floating, falling, and rising particle systems</p>
+            </div>
+
+            <!-- Sparkling Stars -->
+            <div class="play-card">
+                <div class="card-header">
+                    <h2 class="card-title">Sparkling Stars</h2>
+                    <p class="card-tag">Preset</p>
+                </div>
+                <div class="card-playground" data-effect-preset="sparkling-stars"></div>
+            </div>
+
+            <!-- Particles -->
+            <div class="play-card">
+                <div class="card-header">
+                    <h2 class="card-title">Particles</h2>
+                    <p class="card-tag">Custom Particles</p>
+                </div>
+                <div class="card-playground" data-effect="particles"
+                     data-count="30"
+                     data-color="#e11d48"
+                     data-size="4"
+                     data-speed="8"
+                     data-shape="square"></div>
+            </div>
+
+            <!-- Bubbles -->
+            <div class="play-card">
+                <div class="card-header">
+                    <h2 class="card-title">Bubbles</h2>
+                    <p class="card-tag">Random Bubbles</p>
+                </div>
+                <div class="card-playground" data-effect="bubble-float"
+                     data-count="20" data-size="25" data-speed="10"
+                     data-colors="var(--vivid-ruby),var(--vivid-azure),var(--vivid-orchid)"></div>
+            </div>
+
+            <!-- Smoke Tendrils -->
+            <div class="play-card">
+                <div class="card-header">
+                    <h2 class="card-title">Smoke Tendrils</h2>
+                    <p class="card-tag">Rising Smoke</p>
+                </div>
+                <div class="card-playground" data-effect="smoke-tendrils"
+                     data-speed="8" data-interval="600" data-blur="25"></div>
+            </div>
+
+            <!-- Color Rain -->
+            <div class="play-card">
+                <div class="card-header">
+                    <h2 class="card-title">Color Rain</h2>
+                    <p class="card-tag">Falling Lines</p>
+                </div>
+                <div class="card-playground" data-effect="color-rain"
+                     data-speed="2.5"
+                     data-interval="150"
+                     data-colors="#e11d48,#facc15,#16a34a,#0ea5e9,#a855f7"></div>
+            </div>
+
+            <!-- ═══════════════════════════════════════════ -->
+            <!-- COLOR & GRADIENT                           -->
+            <!-- ═══════════════════════════════════════════ -->
+            <div class="category-section">
+                <h2 class="category-title">Color &amp; Gradient</h2>
+                <p class="category-desc">Fluid colors, iridescent effects, and gradient animations</p>
+            </div>
+
+            <!-- Chroma Shift -->
+            <div class="play-card">
+                <div class="card-header">
+                    <h2 class="card-title">Chroma Shift</h2>
+                    <p class="card-tag">Colours</p>
+                </div>
+                <div class="card-playground" data-effect="chroma-shift"
+                     data-speed="12"
+                     data-colors="var(--vivid-ruby), var(--vivid-gold), var(--vivid-jade), var(--vivid-azure)"></div>
+            </div>
+
+            <!-- Gradient River -->
+            <div class="play-card">
+                <div class="card-header">
+                    <h2 class="card-title">Gradient River</h2>
+                    <p class="card-tag">Pretty Rainbows</p>
+                </div>
+                <div class="card-playground" data-effect="gradient-river"
+                    data-speed="6"
+                    data-colors="red, orange, yellow, green, blue, indigo, violet"></div>
+            </div>
+
+            <!-- Liquid Chrome -->
+            <div class="play-card">
+                <div class="card-header">
+                    <h2 class="card-title">Liquid Chrome</h2>
+                    <p class="card-tag">Metallic Blobs</p>
+                </div>
+                <div class="card-playground" data-effect="liquid-chrome"
+                     data-count="4" data-speed="10"></div>
+            </div>
+
+            <!-- Lava Lamp Preset -->
+            <div class="play-card">
+                <div class="card-header">
+                    <h2 class="card-title">Lava Lamp</h2>
+                    <p class="card-tag">Preset</p>
+                </div>
+                <div class="card-playground" data-effect-preset="lava-lamp"></div>
+            </div>
+
+            <!-- Liquid Colors -->
+            <div class="play-card">
+                <div class="card-header">
+                    <h2 class="card-title">Liquid Colors</h2>
+                    <p class="card-tag">Fluid Blobs</p>
+                </div>
+                <div class="card-playground" data-effect="liquid-colors"
+                     data-count="5" data-blur="25"
+                     data-colors="#e11d48,#0ea5e9,#facc15,#a855f7,#16a34a"></div>
+            </div>
+
+            <!-- Holographic -->
+            <div class="play-card">
+                <div class="card-header">
+                    <h2 class="card-title">Holographic</h2>
+                    <p class="card-tag">Iridescent</p>
+                </div>
+                <div class="card-playground" data-effect="holographic"
+                     data-speed="4"></div>
+            </div>
+
+            <!-- Diagonal Stripes -->
+            <div class="play-card">
+                <div class="card-header">
+                    <h2 class="card-title">Diagonal Stripes</h2>
+                    <p class="card-tag">Animated Pattern</p>
+                </div>
+                <div class="card-playground" data-effect="diagonal-stripes"
+                     data-color1="#ff006e"
+                     data-color2="#3a86ff"
+                     data-speed="2"></div>
+            </div>
+
+            <!-- ═══════════════════════════════════════════ -->
+            <!-- GEOMETRIC & PATTERN                        -->
+            <!-- ═══════════════════════════════════════════ -->
+            <div class="category-section">
+                <h2 class="category-title">Geometric &amp; Pattern</h2>
+                <p class="category-desc">Grids, spinners, matrices, and structured visuals</p>
+            </div>
+
+            <!-- Color Matrix -->
+            <div class="play-card">
+                <div class="card-header">
+                    <h2 class="card-title">Color Matrix</h2>
+                    <p class="card-tag">Light Up Squares</p>
+                </div>
+                <div class="card-playground" data-effect="color-matrix"
+                    data-rows="12" data-cols="12"
+                    data-colors="var(--vivid-ruby), var(--vivid-gold), var(--vivid-azure), var(--neon-cyan), var(--spectral-charcoal)"></div>
+            </div>
+
+            <!-- Rainbow Spinner -->
+            <div class="play-card">
+                <div class="card-header">
+                    <h2 class="card-title">Rainbow Spinner</h2>
+                    <p class="card-tag">Spinny Rainbow</p>
+                </div>
+                <div class="card-playground" data-effect="rainbow-spinner"
+                    data-size="120"
+                    data-thickness="12"
+                    data-speed="3"
+                    data-colors="red, yellow, lime, cyan"></div>
+            </div>
+
+            <!-- Disco Ball -->
+            <div class="play-card">
+                <div class="card-header">
+                    <h2 class="card-title">Disco Ball</h2>
+                    <p class="card-tag">Groovy</p>
+                </div>
+                <div class="card-playground" data-effect="disco-ball"
+                    data-size="180"
+                    data-speed="4"
+                    data-colors="#ff0080,#ff8c00,#ffd700,#00ff00,#00ffff,#8a2be2"></div>
+            </div>
+
+            <!-- Subtle Grid -->
+            <div class="play-card">
+                <div class="card-header">
+                    <h2 class="card-title">Subtle Grid</h2>
+                    <p class="card-tag">Minimal Grid</p>
+                </div>
+                <div class="card-playground" data-effect="subtle-grid"
+                     data-color="rgba(255,255,255,0.04)"
+                     data-color2="rgba(255,255,255,0.015)"
+                     data-bg="#050505"
+                     data-size="40"
+                     data-size2="80"
+                     data-speed="12"></div>
+            </div>
+
+            <!-- Void Portal -->
+            <div class="play-card">
+                <div class="card-header">
+                    <h2 class="card-title">Void Portal</h2>
+                    <p class="card-tag">Rotating Rings</p>
+                </div>
+                <div class="card-playground" data-effect="void-portal"
+                     data-rings="10" data-speed="8" data-color="#a855f7"></div>
+            </div>
+
+            <!-- Textured Noise -->
+            <div class="play-card">
+                <div class="card-header">
+                    <h2 class="card-title">Textured Noise</h2>
+                    <p class="card-tag">Static Noise</p>
+                </div>
+                <div class="card-playground" data-effect="textured-noise"
+                    data-opacity="0.7"
+                    data-intensity="1.2"
+                    data-speed="0"></div>
+            </div>
+
+            <!-- ═══════════════════════════════════════════ -->
+            <!-- HEAVY / CANVAS                             -->
+            <!-- ═══════════════════════════════════════════ -->
+            <div class="category-section">
+                <h2 class="category-title">Heavy / Canvas</h2>
+                <p class="category-desc">GPU-intensive canvas-rendered effects</p>
+            </div>
+
+            <!-- Matrix Rain -->
+            <div class="play-card">
+                <div class="card-header">
+                    <h2 class="card-title">Matrix Rain <span class="badge-heavy">Heavy</span></h2>
+                    <p class="card-tag">Digital Rain</p>
+                </div>
+                <div class="card-playground" data-effect="matrix-rain"
+                     data-color="#00ff41" data-font-size="12"></div>
+            </div>
+
+            <!-- Cyber Rain Preset -->
+            <div class="play-card">
+                <div class="card-header">
+                    <h2 class="card-title">Cyber Rain <span class="badge-heavy">Heavy</span></h2>
+                    <p class="card-tag">Preset</p>
+                </div>
+                <div class="card-playground" data-effect-preset="cyber-rain"></div>
+            </div>
+
+            <!-- Fractal Lightning -->
+            <div class="play-card">
+                <div class="card-header">
+                    <h2 class="card-title">Fractal Lightning <span class="badge-heavy">Heavy</span></h2>
+                    <p class="card-tag">Electric Discharge</p>
+                </div>
+                <div class="card-playground" data-effect="fractal-lightning"
+                     data-depth="10" data-spawn-rate="0.06"></div>
+            </div>
+
+            <!-- Storm Preset -->
+            <div class="play-card">
+                <div class="card-header">
+                    <h2 class="card-title">Storm <span class="badge-heavy">Heavy</span></h2>
+                    <p class="card-tag">Preset</p>
+                </div>
+                <div class="card-playground" data-effect-preset="storm"></div>
+            </div>
+
+            <!-- Magnetic Field -->
+            <div class="play-card">
+                <div class="card-header">
+                    <h2 class="card-title">Magnetic Field <span class="badge-heavy">Heavy</span></h2>
+                    <p class="card-tag">Force Field Lines</p>
+                </div>
+                <div class="card-playground" data-effect="magnetic-field"
+                     data-speed="2" data-spawn-rate="0.12" data-max-lines="25"></div>
+            </div>
+
+        </div>
+
+        <nav class="nav-footer">
+            <div class="nav-links">
+                <a href="#" class="nav-link">About</a>
+                <a href="#" class="nav-link">Experiments</a>
+                <a href="#" class="nav-link">Contact</a>
+            </div>
+            <p class="copyright">&copy; 2024 Spectral Playground</p>
+        </nav>
+    </div>
+
+    <script src="loader.js" defer></script>
+    <script src="presets.js" defer></script>
+
+    <!-- Existing effects -->
+    <script src="effects/neon-grid.js" defer></script>
+    <script src="effects/particles.js" defer></script>
+    <script src="effects/bubble-float.js" defer></script>
+    <script src="effects/chroma-shift.js" defer></script>
+    <script src="effects/color-matrix.js" defer></script>
+    <script src="effects/aurora-wave.js" defer></script>
+    <script src="effects/neon-ring.js" defer></script>
+    <script src="effects/gradient-river.js" defer></script>
+    <script src="effects/disco-ball.js" defer></script>
+    <script src="effects/soft-clouds.js" defer></script>
+    <script src="effects/rainbow-spinner.js" defer></script>
+    <script src="effects/textured-noise.js" defer></script>
+    <script src="effects/tech-circuit.js" defer></script>
+    <script src="effects/subtle-grid.js" defer></script>
+
+    <!-- New effects -->
+    <script src="effects/liquid-chrome.js" defer></script>
+    <script src="effects/void-portal.js" defer></script>
+    <script src="effects/smoke-tendrils.js" defer></script>
+    <script src="effects/ethereal-mist.js" defer></script>
+    <script src="effects/gradient-mesh.js" defer></script>
+    <script src="effects/silk-waves.js" defer></script>
+    <script src="effects/cosmic-dust.js" defer></script>
+    <script src="effects/ocean-depths.js" defer></script>
+    <script src="effects/soft-nebula.js" defer></script>
+    <script src="effects/pulse-ring.js" defer></script>
+    <script src="effects/color-rain.js" defer></script>
+    <script src="effects/liquid-colors.js" defer></script>
+    <script src="effects/diagonal-stripes.js" defer></script>
+    <script src="effects/holographic.js" defer></script>
+    <script src="effects/matrix-rain.js" defer></script>
+    <script src="effects/fractal-lightning.js" defer></script>
+    <script src="effects/magnetic-field.js" defer></script>
+</body>
+</html>

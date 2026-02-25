@@ -1,0 +1,21 @@
+/* effects/gradient-river.css */
+[data-effect="gradient-river"] {
+  background: linear-gradient(
+    90deg,
+    var(--vivid-ruby, #e11d48),
+    var(--vivid-flame, #ea580c),
+    var(--vivid-gold, #facc15),
+    var(--vivid-jade, #16a34a),
+    var(--vivid-azure, #0ea5e9),
+    var(--vivid-indigo, #6366f1),
+    var(--vivid-orchid, #a855f7),
+    var(--vivid-ruby, #e11d48)
+  );
+  background-size: 200% 100%;
+  animation: river-flow var(--river-speed, 10s) linear infinite;
+}
+
+@keyframes river-flow {
+  0%   { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}

@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chromatic Minimalism</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --chrome-white: #ffffff;
+            --chrome-pearl: #f5f7fa;
+            --chrome-mist: #e1e8ed;
+            --chrome-slate: #8899a6;
+            --chrome-ocean: #22303c;
+            --chrome-deep: #15202b;
+            --chrome-void: #0a0e13;
+            
+            /* Subtle color accents */
+            --accent-rose: #ff6b6b;
+            --accent-coral: #ff8787;
+            --accent-peach: #ffa94d;
+            --accent-amber: #ffd43b;
+            --accent-mint: #51cf66;
+            --accent-teal: #20c997;
+            --accent-sky: #74c0fc;
+            --accent-indigo: #748ffc;
+            --accent-violet: #9775fa;
+            --accent-pink: #f06595;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--chrome-void);
+            color: var(--chrome-white);
+            overflow-x: hidden;
+            cursor: crosshair;
+            line-height: 1.6;
+        }
+        
+        /* Simple, elegant cursor */
+        body::after {
+            content: '';
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--chrome-white);
+            border-radius: 50%;
+            pointer-events: none;
+            mix-blend-mode: difference;
+            transition: transform 0.2s ease;
+            z-index: 10000;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 80px 40px;
+        }
+        
+        /* Clean, minimal title */
+        .main-title {
+            font-size: 4rem;
+            font-weight: 200;
+            text-align: center;
+            margin-bottom: 100px;
+            letter-spacing: 20px;
+            background: linear-gradient(90deg, 
+                var(--accent-rose),
+                var(--accent-violet),
+                var(--accent-sky),
+                var(--accent-mint)
+            );
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradient-shift 10s ease infinite;
+            background-size: 200% 100%;
+        }
+        
+        @keyframes gradient-shift {
+            0% { background-position: 0% 0%; }
+            50% { background-position: 100% 0%; }
+            100% { background-position: 0% 0%; }
+        }
+        
+        .experiments-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 40px;
+            margin-bottom: 100px;
+        }
+        
+        .experiment-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.5s ease;
+            position: relative;
+        }
+        
+        .experiment-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        .card-header {
+            padding: 30px;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+        }
+        
+        .card-number {
+            font-size: 0.8rem;
+            color: var(--chrome-slate);
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+        
+        .card-title {
+            font-size: 1.8rem;
+            font-weight: 300;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+        
+        .card-description {
+            color: var(--chrome-mist);
+            font-size: 0.9rem;
+        }
+        
+        .card-visual {
+            height: 400px;
+            position: relative;
+            overflow: hidden;
+            background: var(--chrome-deep);
+        }
+        
+        /* 1. Color Breathe */
+        #color-breathe {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .breathe-circle {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--accent-rose), var(--accent-violet));
+            animation: breathe 4s ease-in-out infinite;
+        }
+        
+        @keyframes breathe {
+            0%, 100% { transform: scale(0.8); opacity: 0.5; }
+            50% { transform: scale(1.2); opacity: 0.8; }
+        }
+        
+        /* 2. Wave Spectrum */
+        #wave-spectrum {
+            background: linear-gradient(180deg, var(--chrome-deep), var(--chrome-void));
+        }
+        
+        .spectrum-wave {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, 
+                var(--accent-rose),
+                var(--accent-amber),
+                var(--accent-mint),
+                var(--accent-sky),
+                var(--accent-violet)
+            );
+            animation: wave-flow 3s ease-in-out infinite;
+        }
+        
+        @keyframes wave-flow {
+            0%, 100% { transform: translateY(0) scaleY(1); }
+            50% { transform: translateY(-100px) scaleY(50); }
+        }
+        
+        /* 3. Minimal Particles */
+        #minimal-particles {
+            background: var(--chrome-void);
+        }
+        
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            animation: float-up 10s linear infinite;
+        }
+        
+        @keyframes float-up {
+            0% {
+                transform: translateY(400px) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-50px) translateX(100px);
+                opacity: 0;
+            }
+        }
+        
+        /* 4. Color Grid */
+        #color-grid {
+            display: grid;
+            grid-template-columns: repeat(10, 1fr);
+            grid-template-rows: repeat(10, 1fr);
+            padding: 20px;
+        }
+        
+        .grid-cell {
+            background: var(--chrome-deep);
+            margin: 2px;
+            transition: all 0.3s ease;
+            border-radius: 4px;
+        }
+        
+        .grid-cell:hover {
+            transform: scale(0.9);
+            border-radius: 50%;
+        }
+        
+        /* 5. Gradient Flow */
+        #gradient-flow {
+            background: linear-gradient(45deg,
+                var(--accent-rose),
+                var(--accent-violet),
+                var(--accent-sky),
+                var(--accent-mint)
+            );
+            background-size: 400% 400%;
+            animation: gradient-flow 15s ease infinite;
+        }
+        
+        @keyframes gradient-flow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        /* 6. Pulse Ring */
+        #pulse-ring {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--chrome-deep);
+        }
+        
+        .pulse {
+            width: 150px;
+            height: 150px;
+            border: 2px solid var(--accent-teal);
+            border-radius: 50%;
+            animation: pulse-out 2s ease-out infinite;
+        }
+        
+        @keyframes pulse-out {
+            0% {
+                transform: scale(0.8);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(1.5);
+                opacity: 0;
+            }
+        }
+        
+        /* 7. Color Rain */
+        #color-rain {
+            background: var(--chrome-void);
+        }
+        
+        .rain-drop {
+            position: absolute;
+            width: 2px;
+            height: 20px;
+            animation: rain-fall 2s linear infinite;
+        }
+        
+        @keyframes rain-fall {
+            0% {
+                transform: translateY(-20px);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(420px);
+                opacity: 0;
+            }
+        }
+        
+        /* 8. Soft Glow */
+        #soft-glow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--chrome-deep);
+        }
+        
+        .glow-orb {
+            width: 100px;
+            height: 100px;
+            background: var(--accent-pink);
+            border-radius: 50%;
+            filter: blur(40px);
+            animation: glow-pulse 3s ease-in-out infinite alternate;
+        }
+        
+        @keyframes glow-pulse {
+            0% { transform: scale(1); opacity: 0.5; }
+            100% { transform: scale(1.5); opacity: 0.8; }
+        }
+        
+        /* 9. Line Dance */
+        #line-dance {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--chrome-void);
+        }
+        
+        .dance-line {
+            width: 200px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent-amber), transparent);
+            animation: line-rotate 4s linear infinite;
+        }
+        
+        @keyframes line-rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* 10. Color Shift */
+        #color-shift {
+            background: var(--accent-rose);
+            animation: shift-colors 10s ease infinite;
+        }
+        
+        @keyframes shift-colors {
+            0% { background: var(--accent-rose); }
+            20% { background: var(--accent-coral); }
+            40% { background: var(--accent-amber); }
+            60% { background: var(--accent-mint); }
+            80% { background: var(--accent-sky); }
+            100% { background: var(--accent-rose); }
+        }
+        
+        /* 11. Ripple Effect */
+        #ripple-effect {
+            background: var(--chrome-deep);
+            cursor: pointer;
+        }
+        
+        .ripple {
+            position: absolute;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            animation: ripple-expand 1s ease-out forwards;
+        }
+        
+        @keyframes ripple-expand {
+            0% {
+                width: 0;
+                height: 0;
+                opacity: 1;
+            }
+            100% {
+                width: 300px;
+                height: 300px;
+                opacity: 0;
+            }
+        }
+        
+        /* 12. Zen Circle */
+        #zen-circle {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--chrome-void);
+        }
+        
+        .zen-ring {
+            width: 200px;
+            height: 200px;
+            border: 1px solid var(--chrome-mist);
+            border-radius: 50%;
+            position: relative;
+        }
+        
+        .zen-dot {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: var(--accent-violet);
+            border-radius: 50%;
+            top: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: zen-orbit 6s linear infinite;
+        }
+        
+        @keyframes zen-orbit {
+            0% { transform: translateX(-50%) rotate(0deg) translateY(-100px); }
+            100% { transform: translateX(-50%) rotate(360deg) translateY(-100px); }
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 60px 0;
+            color: var(--chrome-slate);
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+        }
+        
+        /* Simple navigation dots */
+        .nav-dots {
+            position: fixed;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            z-index: 1000;
+        }
+        
+        .nav-dot {
+            width: 10px;
+            height: 10px;
+            border: 1px solid var(--chrome-mist);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: transparent;
+        }
+        
+        .nav-dot:hover {
+            background: var(--chrome-mist);
+            transform: scale(1.5);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="main-title">CHROMATIC</h1>
+        
+        <div class="experiments-grid">
+            <!-- 1. Color Breathe -->
+            <div class="experiment-card">
+                <div class="card-header">
+                    <div class="card-number">001</div>
+                    <h2 class="card-title">Color Breathe</h2>
+                    <p class="card-description">Gentle pulsing gradients</p>
+                </div>
+                <div class="card-visual" id="color-breathe">
+                    <div class="breathe-circle"></div>
+                </div>
+            </div>
+            
+            <!-- 2. Wave Spectrum -->
+            <div class="experiment-card">
+                <div class="card-header">
+                    <div class="card-number">002</div>
+                    <h2 class="card-title">Wave Spectrum</h2>
+                    <p class="card-description">Colorful wave animation</p>
+                </div>
+                <div class="card-visual" id="wave-spectrum">
+                    <div class="spectrum-wave"></div>
+                </div>
+            </div>
+            
+            <!-- 3. Minimal Particles -->
+            <div class="experiment-card">
+                <div class="card-header">
+                    <div class="card-number">003</div>
+                    <h2 class="card-title">Minimal Particles</h2>
+                    <p class="card-description">Floating color dots</p>
+                </div>
+                <div class="card-visual" id="minimal-particles"></div>
+            </div>
+            
+            <!-- 4. Color Grid -->
+            <div class="experiment-card">
+                <div class="card-header">
+                    <div class="card-number">004</div>
+                    <h2 class="card-title">Color Grid</h2>
+                    <p class="card-description">Interactive grid pattern</p>
+                </div>
+                <div class="card-visual" id="color-grid"></div>
+            </div>
+            
+            <!-- 5. Gradient Flow -->
+            <div class="experiment-card">
+                <div class="card-header">
+                    <div class="card-number">005</div>
+                    <h2 class="card-title">Gradient Flow</h2>
+                    <p class="card-description">Smooth color transitions</p>
+                </div>
+                <div class="card-visual" id="gradient-flow"></div>
+            </div>
+            
+            <!-- 6. Pulse Ring -->
+            <div class="experiment-card">
+                <div class="card-header">
+                    <div class="card-number">006</div>
+                    <h2 class="card-title">Pulse Ring</h2>
+                    <p class="card-description">Expanding circles</p>
+                </div>
+                <div class="card-visual" id="pulse-ring"></div>
+            </div>
+            
+            <!-- 7. Color Rain -->
+            <div class="experiment-card">
+                <div class="card-header">
+                    <div class="card-number">007</div>
+                    <h2 class="card-title">Color Rain</h2>
+                    <p class="card-description">Gentle color drops</p>
+                </div>
+                <div class="card-visual" id="color-rain"></div>
+            </div>
+            
+            <!-- 8. Soft Glow -->
+            <div class="experiment-card">
+                <div class="card-header">
+                    <div class="card-number">008</div>
+                    <h2 class="card-title">Soft Glow</h2>
+                    <p class="card-description">Ambient light effect</p>
+                </div>
+                <div class="card-visual" id="soft-glow">
+                    <div class="glow-orb"></div>
+                </div>
+            </div>
+            
+            <!-- 9. Line Dance -->
+            <div class="experiment-card">
+                <div class="card-header">
+                    <div class="card-number">009</div>
+                    <h2 class="card-title">Line Dance</h2>
+                    <p class="card-description">Rotating gradient line</p>
+                </div>
+                <div class="card-visual" id="line-dance">
+                    <div class="dance-line"></div>
+                </div>
+            </div>
+            
+            <!-- 10. Color Shift -->
+            <div class="experiment-card">
+                <div class="card-header">
+                    <div class="card-number">010</div>
+                    <h2 class="card-title">Color Shift</h2>
+                    <p class="card-description">Smooth color cycling</p>
+                </div>
+                <div class="card-visual" id="color-shift"></div>
+            </div>
+            
+            <!-- 11. Ripple Effect -->
+            <div class="experiment-card">
+                <div class="card-header">
+                    <div class="card-number">011</div>
+                    <h2 class="card-title">Ripple Effect</h2>
+                    <p class="card-description">Click to create ripples</p>
+                </div>
+                <div class="card-visual" id="ripple-effect"></div>
+            </div>
+            
+            <!-- 12. Zen Circle -->
+            <div class="experiment-card">
+                <div class="card-header">
+                    <div class="card-number">012</div>
+                    <h2 class="card-title">Zen Circle</h2>
+                    <p class="card-description">Meditative orbit</p>
+                </div>
+                <div class="card-visual" id="zen-circle">
+                    <div class="zen-ring">
+                        <div class="zen-dot"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            CHROMATIC MINIMALISM © 2024
+        </div>
+    </div>
+    
+    <nav class="nav-dots">
+        <div class="nav-dot"></div>
+        <div class="nav-dot"></div>
+        <div class="nav-dot"></div>
+        <div class="nav-dot"></div>
+    </nav>
+    
+    <script>
+        // Simple cursor following
+        const cursor = document.styleSheets[0];
+        document.addEventListener('mousemove', (e) => {
+            const rule = `body::after { left: ${e.clientX - 10}px; top: ${e.clientY - 10}px; }`;
+            if (cursor.cssRules.length > 0) {
+                cursor.deleteRule(cursor.cssRules.length - 1);
+            }
+            cursor.insertRule(rule, cursor.cssRules.length);
+        });
+        
+        // 3. Minimal Particles
+        const particlesContainer = document.getElementById('minimal-particles');
+        const colors = [
+            'var(--accent-rose)',
+            'var(--accent-amber)',
+            'var(--accent-mint)',
+            'var(--accent-sky)',
+            'var(--accent-violet)'
+        ];
+        
+        function createParticle() {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+            particle.style.animationDelay = Math.random() * 10 + 's';
+            particlesContainer.appendChild(particle);
+            
+            setTimeout(() => particle.remove(), 10000);
+        }
+        
+        // Create initial particles
+        for (let i = 0; i < 15; i++) {
+            setTimeout(createParticle, i * 200);
+        }
+        
+        // Continue creating particles
+        setInterval(createParticle, 1000);
+        
+        // 4. Color Grid
+        const colorGrid = document.getElementById('color-grid');
+        const gridColors = [
+            'var(--accent-rose)',
+            'var(--accent-coral)',
+            'var(--accent-peach)',
+            'var(--accent-amber)',
+            'var(--accent-mint)',
+            'var(--accent-teal)',
+            'var(--accent-sky)',
+            'var(--accent-indigo)',
+            'var(--accent-violet)',
+            'var(--accent-pink)'
+        ];
+        
+        for (let i = 0; i < 100; i++) {
+            const cell = document.createElement('div');
+            cell.className = 'grid-cell';
+            cell.addEventListener('mouseenter', () => {
+                cell.style.background = gridColors[Math.floor(Math.random() * gridColors.length)];
+            });
+            cell.addEventListener('mouseleave', () => {
+                setTimeout(() => {
+                    cell.style.background = 'var(--chrome-deep)';
+                }, 500);
+            });
+            colorGrid.appendChild(cell);
+        }
+        
+        // 6. Pulse Ring
+        const pulseRing = document.getElementById('pulse-ring');
+        
+        setInterval(() => {
+            const pulse = document.createElement('div');
+            pulse.className = 'pulse';
+            pulseRing.appendChild(pulse);
+            
+            setTimeout(() => pulse.remove(), 2000);
+        }, 1000);
+        
+        // 7. Color Rain
+        const colorRain = document.getElementById('color-rain');
+        
+        function createRainDrop() {
+            const drop = document.createElement('div');
+            drop.className = 'rain-drop';
+            drop.style.left = Math.random() * 100 + '%';
+            drop.style.background = colors[Math.floor(Math.random() * colors.length)];
+            drop.style.animationDelay = Math.random() * 2 + 's';
+            colorRain.appendChild(drop);
+            
+            setTimeout(() => drop.remove(), 2000);
+        }
+        
+        setInterval(createRainDrop, 200);
+        
+        // 11. Ripple Effect
+        const rippleEffect = document.getElementById('ripple-effect');
+        
+        rippleEffect.addEventListener('click', (e) => {
+            const rect = rippleEffect.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            
+            const ripple = document.createElement('div');
+            ripple.className = 'ripple';
+            ripple.style.left = (x - 150) + 'px';
+            ripple.style.top = (y - 150) + 'px';
+            rippleEffect.appendChild(ripple);
+            
+            setTimeout(() => ripple.remove(), 1000);
+        });
+        
+        // Navigation dots
+        document.querySelectorAll('.nav-dot').forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                const cards = document.querySelectorAll('.experiment-card');
+                const targetCard = cards[index * 3];
+                if (targetCard) {
+                    targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

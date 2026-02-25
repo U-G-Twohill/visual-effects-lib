@@ -1,0 +1,26 @@
+/* effects/soft-nebula.css */
+[data-effect="soft-nebula"] {
+  position: relative;
+  overflow: hidden;
+  z-index: 0;
+  background: #2d1b69;
+}
+[data-effect="soft-nebula"] .ve-soft-nebula {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+[data-effect="soft-nebula"] .nebula-cloud {
+  position: absolute;
+  border-radius: 50%;
+  mix-blend-mode: screen;
+  animation: ve-nebula-morph 30s ease-in-out infinite;
+}
+@keyframes ve-nebula-morph {
+  0%, 100% { transform: scale(1) translate(0, 0); }
+  20% { transform: scale(1.15) translate(15px, -25px); }
+  40% { transform: scale(0.9) translate(-25px, 10px); }
+  60% { transform: scale(1.1) translate(10px, 20px); }
+  80% { transform: scale(0.95) translate(-15px, -15px); }
+}

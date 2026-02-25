@@ -1,0 +1,25 @@
+/* effects/void-portal.css */
+[data-effect="void-portal"] {
+  position: relative;
+  overflow: hidden;
+  z-index: 0;
+}
+[data-effect="void-portal"] .ve-void-portal {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+[data-effect="void-portal"] .portal-ring {
+  position: absolute;
+  border: 2px solid;
+  border-radius: 50%;
+  animation: ve-portal-spin 10s linear infinite;
+}
+@keyframes ve-portal-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}

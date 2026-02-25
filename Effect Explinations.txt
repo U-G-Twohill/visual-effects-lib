@@ -1,0 +1,150 @@
+EFFECT: neon-grid
+
+color – grid & border glow color (CSS color). Default: #0ff
+speed – flicker cycle duration in seconds. Default: 2
+flickerSmoothness – minimum opacity during flicker (0.2–0.95). Default: 0.6
+borderGlow – border glow radius (px). Default: 20
+Example:
+
+<div data-effect="neon-grid" data-color="#39ff14" data-speed="3.5" data-flicker-smoothness="0.85" data-border-glow="36"></div>
+
+EFFECT: particles
+count – number of particles. Default: 40
+color – particle color. Default: #fff
+size – base particle size (px). Default: 5
+speed – base rise duration (s). Default: 6
+shape – circle | square. Default: circle
+Example:
+
+<div data-effect="particles" data-color="#ff00ff" data-count="200" data-size="4" data-speed="7" data-shape="circle"></div>
+
+EFFECT: bubble-float
+count – number of bubbles. Default: 15
+size – base bubble size (px). Default: 30
+speed – base float duration (s). Default: 8
+colors – comma-separated color list. Default: vivid spectrum
+Example:
+
+<div data-effect="bubble-float" data-count="20" data-size="24" data-speed="10" data-colors="var(--vivid-ruby),var(--vivid-azure),var(--vivid-orchid)"></div>
+
+EFFECT: chroma-shift
+speed – hue cycle duration (s). Default: 10
+colors – 2–4 colors to cycle (comma-separated).
+Example:
+
+<div data-effect="chroma-shift" data-speed="12" data-colors="#f00,#ff0,#0f0,#0ff"></div>
+
+EFFECT: light-prism
+width – beam width (px). Default: 200
+speed – animation duration (s). Default: 4
+angle – beam rotation angle (deg). Optional
+colors – gradient colors for beam (comma-separated).
+Example:
+
+<div data-effect="light-prism" data-width="250" data-speed="5" data-colors="red,orange,yellow,green,blue"></div>
+
+EFFECT: color-matrix
+rows – grid rows. Default: 8
+cols – grid columns. Default: 8
+colors – hover color palette (comma-separated).
+Example:
+
+<div data-effect="color-matrix" data-rows="10" data-cols="12" data-colors="#f43,#fd0,#0f0,#0bf,#80f"></div>
+
+EFFECT: aurora-wave
+colors – gradient bands (comma-separated). Default: jade, azure, orchid
+speed – animation duration (s). Default: 15
+blur – blur strength (px). Default: 30
+Example:
+
+<div data-effect="aurora-wave" data-speed="12" data-blur="40" data-colors="linear-gradient(90deg,transparent,#16a34a,transparent),linear-gradient(90deg,transparent,#0ea5e9,transparent)"></div>
+
+EFFECT: neon-ring
+color – ring/glow color. Default: #ff10f0
+speed – pulse duration (s). Default: 2
+size – ring diameter (px). Default: 120
+thickness – border width (px). Default: 3
+Example:
+
+<div data-effect="neon-ring" data-color="#39ff14" data-speed="3" data-size="150" data-thickness="4"></div>
+
+EFFECT: gradient-river
+speed – scroll duration (s). Default: 10
+colors – comma-separated gradient stops (repeat first color at end for seamless loop).
+Example:
+
+<div data-effect="gradient-river" data-speed="6" data-colors="red,orange,yellow,green,blue,indigo,violet,red"></div>
+
+EFFECT: disco-ball
+size – sphere diameter (px). Default: 150
+speed – rotation / hue cycle duration (s). Default: 5
+colors – gradient color stops (comma-separated).
+Example:
+
+<div data-effect="disco-ball" data-size="180" data-speed="4" data-colors="#ff0080,#ff8c00,#ffd700,#00ff00,#00ffff,#8a2be2"></div>
+
+EFFECT: soft-clouds
+count – number of clouds. Default: 5
+minWidth / maxWidth – cloud width range (px). Default: 100 / 200
+minHeight / maxHeight – cloud height range (px). Default: 40 / 80
+minSpeed / maxSpeed – drift duration range (s). Default: 15 / 25
+Example:
+
+<div data-effect="soft-clouds" data-count="6" data-min-width="80" data-max-width="180" data-min-height="30" data-max-height="70" data-min-speed="12" data-max-speed="20"></div>
+
+EFFECT: rainbow-spinner
+size – spinner diameter (px). Default: 100
+thickness – border thickness (px). Default: 10
+speed – rotation duration (s). Default: 2
+colors – four border colors: top,right,bottom,left (comma-separated).
+Example:
+
+<div data-effect="rainbow-spinner" data-size="120" data-thickness="12" data-speed="3" data-colors="red,yellow,lime,cyan"></div>
+
+EFFECT: textured-noise
+opacity – canvas opacity (0–1). Default: 0.8
+intensity – brightness multiplier (>1 = more contrast). Default: 1
+speed – frame skip (0 = every frame, 1 = every second frame, etc.). Default: 0
+Example:
+
+<div data-effect="textured-noise" data-opacity="0.7" data-intensity="1.2" data-speed="0"></div>
+
+EFFECT: tech-circuit
+rows / cols – grid resolution. Default: 6 / 10
+density – connection probability (0–1). Default: 0.35
+nodes – probability to show node at grid point (0–1). Default: 0.65
+thickness – trace thickness (px). Default: 2
+nodeSize – node diameter (px). Default: 6
+color – trace and node color. Default: #00f0ff
+glow – glow radius (px). Default: 20
+bg – background color. Default: #050508
+pulse – node pulse duration (s). Default: 3
+packets – how many lines carry moving packets. Default: 8
+packetSpeed – packet travel duration (s). Default: 4
+packetChance – probability a line has a packet (0–1). Default: 0.6
+Example:
+
+<div data-effect="tech-circuit" data-rows="6" data-cols="12" data-density="0.4" data-nodes="0.7" data-thickness="2" data-node-size="8" data-color="#00f0ff" data-glow="26" data-pulse="3" data-packets="10" data-packet-speed="5" data-packet-chance="0.7"></div>
+
+EFFECT: subtle-grid
+bg – background color. Default: #0a0a0a
+color – fine line color. Default: rgba(255,255,255,0.03)
+color2 – coarse line color. Default: rgba(255,255,255,0.01)
+size – fine grid cell size (px). Default: 50
+size2 – coarse grid cell size (px). Default: 100
+speed – scroll speed (s). Default: 10
+Example:
+
+<div data-effect="subtle-grid" data-color="rgba(255,255,255,0.04)" data-color2="rgba(255,255,255,0.015)" data-bg="#050505" data-size="40" data-size2="80" data-speed="12"></div>
+
+NOTES
+
+Repeat first color at the end of looping gradients for seamless flow.
+
+Remove random animationDelay in bubble-float to prevent spawning mid-cycle.
+
+Override min-height for neon-grid inside cards with .card-playground[data-effect="neon-grid"] { min-height: 100%; }.
+
+Last completed modular effects: Textured Noise, Tech Circuit, Subtle Grid.
+
+Next to modularize: Geometric Dots, Holographic, Matrix Rain.

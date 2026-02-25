@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zenith Visual Paradigm</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --zenith-pure: #ffffff;
+            --zenith-light: #fafafa;
+            --zenith-pale: #f0f0f0;
+            --zenith-silver: #d0d0d0;
+            --zenith-medium: #a0a0a0;
+            --zenith-deep: #707070;
+            --zenith-dark: #404040;
+            --zenith-shadow: #202020;
+            --zenith-void: #000000;
+            --zenith-accent: rgba(255, 255, 255, 0.02);
+        }
+        
+        body {
+            font-family: 'SF Pro Display', -apple-system, sans-serif;
+            background: var(--zenith-void);
+            color: var(--zenith-pure);
+            overflow-x: hidden;
+            cursor: none;
+            position: relative;
+            min-height: 100vh;
+        }
+        
+        /* Zenith cursor - the pinnacle of interaction */
+        .zenith-cursor {
+            position: fixed;
+            width: 120px;
+            height: 120px;
+            pointer-events: none;
+            z-index: 100000;
+            mix-blend-mode: difference;
+        }
+        
+        .cursor-zenith {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            animation: zenith-evolution 6s cubic-bezier(0.23, 1, 0.32, 1) infinite;
+        }
+        
+        .cursor-core {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 4px;
+            height: 4px;
+            background: var(--zenith-pure);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+        }
+        
+        .cursor-ring {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 1px solid var(--zenith-pure);
+            border-radius: 50%;
+            opacity: 0.2;
+        }
+        
+        @keyframes zenith-evolution {
+            0%, 100% {
+                transform: scale(1) rotate(0deg);
+                opacity: 0.2;
+            }
+            25% {
+                transform: scale(1.2) rotate(90deg);
+                opacity: 0.4;
+            }
+            50% {
+                transform: scale(0.8) rotate(180deg);
+                opacity: 0.6;
+            }
+            75% {
+                transform: scale(1.1) rotate(270deg);
+                opacity: 0.3;
+            }
+        }
+        
+        /* Zenith field - the ultimate background */
+        .zenith-field {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+        
+        .field-layer {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0.01;
+        }
+        
+        .field-gradient {
+            width: 200%;
+            height: 200%;
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            background: radial-gradient(
+                circle at center,
+                var(--zenith-accent) 0%,
+                transparent 30%,
+                transparent 70%,
+                var(--zenith-accent) 100%
+            );
+            animation: field-zenith 60s linear infinite;
+        }
+        
+        @keyframes field-zenith {
+            0% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(180deg) scale(1.2); }
+            100% { transform: rotate(360deg) scale(1); }
+        }
+        
+        .zenith-container {
+            max-width: 3600px;
+            margin: 0 auto;
+            padding: 300px 150px;
+            position: relative;
+            z-index: 10;
+        }
+        
+        /* Zenith title - the ultimate expression */
+        .zenith-title {
+            font-size: 24rem;
+            font-weight: 100;
+            text-align: center;
+            margin-bottom: 500px;
+            position: relative;
+            height: 800px;
+            letter-spacing: 150px;
+            perspective: 10000px;
+            overflow: visible;
+        }
+        
+        .title-zenith {
+            position: absolute;
+            width: 100%;
+            text-align: center;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            transform-style: preserve-3d;
+        }
+        
+        .zenith-character {
+            display: inline-block;
+            position: relative;
+            animation: character-zenith 15s cubic-bezier(0.23, 1, 0.32, 1) infinite;
+        }
+        
+        .zenith-character::before,
+        .zenith-character::after {
+            content: attr(data-char);
+            position: absolute;
+            top: 0;
+            left: 0;
+            color: transparent;
+            -webkit-text-stroke: 1px rgba(255, 255, 255, 0.02);
+        }
+        
+        .zenith-character::before {
+            animation: char-depth-1 8s ease-in-out infinite;
+        }
+        
+        .zenith-character::after {
+            animation: char-depth-2 8s ease-in-out infinite;
+        }
+        
+        @keyframes character-zenith {
+            0%, 100% {
+                transform: translateZ(0) rotateY(0deg);
+                filter: blur(0);
+                opacity: 1;
+            }
+            25% {
+                transform: translateZ(200px) rotateY(90deg);
+                filter: blur(1px);
+                opacity: 0.5;
+            }
+            50% {
+                transform: translateZ(-200px) rotateY(180deg);
+                filter: blur(0);
+                opacity: 0.8;
+            }
+            75% {
+                transform: translateZ(100px) rotateY(270deg);
+                filter: blur(2px);
+                opacity: 0.3;
+            }
+        }
+        
+        @keyframes char-depth-1 {
+            0%, 100% { transform: translateZ(-300px); opacity: 0; }
+            50% { transform: translateZ(-600px); opacity: 0.5; }
+        }
+        
+        @keyframes char-depth-2 {
+            0%, 100% { transform: translateZ(300px); opacity: 0; }
+            50% { transform: translateZ(600px); opacity: 0.3; }
+        }
+        
+        .paradigm-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(1000px, 1fr));
+            gap: 300px;
+            margin-bottom: 500px;
+        }
+        
+        .paradigm-dimension {
+            background: rgba(255, 255, 255, 0.00001);
+            border: 1px solid rgba(255, 255, 255, 0.001);
+            border-radius: 200px;
+            overflow: hidden;
+            position: relative;
+            transition: all 3.5s cubic-bezier(0.23, 1, 0.32, 1);
+            transform-style: preserve-3d;
+            min-height: 1600px;
+        }
+        
+        .paradigm-dimension::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(
+                circle at center,
+                rgba(255, 255, 255, 0.001),
+                transparent 50%
+            );
+            opacity: 0;
+            transition: opacity 2s;
+            pointer-events: none;
+        }
+        
+        .paradigm-dimension:hover::before {
+            opacity: 1;
+        }
+        
+        .paradigm-dimension:hover {
+            transform: translateY(-150px) translateZ(300px) rotateX(3deg) scale(1.01);
+            border-color: rgba(255, 255, 255, 0.005);
+            box-shadow: 
+                0 200px 400px rgba(255, 255, 255, 0.002),
+                0 100px 200px rgba(0, 0, 0, 0.995),
+                inset 0 0 600px rgba(255, 255, 255, 0.0001);
+        }
+        
+        .dimension-header {
+            padding: 200px;
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0.95), transparent);
+            backdrop-filter: blur(200px);
+            position: relative;
+            z-index: 2;
+        }
+        
+        .dimension-cipher {
+            font-size: 0.5rem;
+            color: rgba(255, 255, 255, 0.03);
+            letter-spacing: 12px;
+            margin-bottom: 60px;
+            font-family: 'JetBrains Mono', monospace;
+            opacity: 0.15;
+        }
+        
+        .dimension-title {
+            font-size: 8rem;
+            font-weight: 100;
+            margin-bottom: 60px;
+            letter-spacing: 40px;
+            line-height: 0.7;
+            text-transform: uppercase;
+        }
+        
+        .dimension-philosophy {
+            color: rgba(255, 255, 255, 0.08);
+            font-size: 2rem;
+            letter-spacing: 10px;
+            line-height: 3;
+            font-weight: 100;
+        }
+        
+        .dimension-zenith {
+            height: 1600px;
+            position: relative;
+            overflow: hidden;
+            background: var(--zenith-void);
+        }
+        
+        /* Individual paradigm styles */
+        
+        /* 1. Pure Consciousness */
+        #pure-consciousness {
+            background: radial-gradient(circle at center, #010101, #000);
+        }
+        
+        .consciousness-pure {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .pure-essence {
+            width: 800px;
+            height: 800px;
+            position: relative;
+        }
+        
+        .essence-ring {
+            position: absolute;
+            border: 1px solid rgba(255, 255, 255, 0.02);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: essence-breathe 8s ease-in-out infinite;
+        }
+        
+        @keyframes essence-breathe {
+            0%, 100% {
+                width: 100px;
+                height: 100px;
+                opacity: 0;
+            }
+            50% {
+                width: 800px;
+                height: 800px;
+                opacity: 0.5;
+            }
+        }
+        
+        /* 2. Void Mathematics */
+        #void-mathematics {
+            background: #000;
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--zenith-pure);
+        }
+        
+        .mathematics-void {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            padding: 80px;
+            overflow: hidden;
+        }
+        
+        .void-equation {
+            position: absolute;
+            font-size: 24px;
+            opacity: 0;
+            animation: equation-manifest 10s ease-in-out infinite;
+        }
+        
+        @keyframes equation-manifest {
+            0%, 100% {
+                opacity: 0;
+                transform: translateY(50px) scale(0.8);
+                filter: blur(10px);
+            }
+            50% {
+                opacity: 0.1;
+                transform: translateY(0) scale(1);
+                filter: blur(0);
+            }
+        }
+        
+        /* 3. Temporal Sculpture */
+        #temporal-sculpture {
+            background: linear-gradient(180deg, #050505, #000);
+            perspective: 5000px;
+        }
+        
+        .sculpture-temporal {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: sculpture-time 30s linear infinite;
+        }
+        
+        @keyframes sculpture-time {
+            0% { transform: rotateX(0) rotateY(0) rotateZ(0); }
+            100% { transform: rotateX(360deg) rotateY(360deg) rotateZ(360deg); }
+        }
+        
+        .time-fragment {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.01);
+            border: 1px solid rgba(255, 255, 255, 0.02);
+        }
+        
+        /* 4. Silent Symphony */
+        #silent-symphony {
+            background: var(--zenith-void);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .symphony-silent {
+            width: 1000px;
+            height: 1000px;
+            position: relative;
+        }
+        
+        .silence-note {
+            position: absolute;
+            width: 2px;
+            background: var(--zenith-pure);
+            opacity: 0;
+            transform-origin: bottom center;
+            animation: note-silence 6s ease-in-out infinite;
+        }
+        
+        @keyframes note-silence {
+            0%, 100% {
+                height: 0;
+                opacity: 0;
+                transform: scaleX(1);
+            }
+            50% {
+                height: 500px;
+                opacity: 0.05;
+                transform: scaleX(5);
+            }
+        }
+        
+        /* 5. Reality Canvas */
+        #reality-canvas {
+            background: var(--zenith-light);
+        }
+        
+        .canvas-reality {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            cursor: crosshair;
+        }
+        
+        .reality-brush {
+            position: absolute;
+            background: var(--zenith-void);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: brush-fade 4s ease-out forwards;
+        }
+        
+        @keyframes brush-fade {
+            0% {
+                transform: scale(1);
+                opacity: 0.1;
+                filter: blur(0);
+            }
+            100% {
+                transform: scale(3);
+                opacity: 0;
+                filter: blur(20px);
+            }
+        }
+        
+        /* 6. Quantum Garden */
+        #quantum-garden {
+            background: radial-gradient(circle at center, #030303, #000);
+        }
+        
+        .garden-quantum {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+        
+        .quantum-flower {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            animation: flower-quantum 12s ease-in-out infinite;
+        }
+        
+        @keyframes flower-quantum {
+            0%, 100% {
+                transform: scale(0) rotate(0deg);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1) rotate(180deg);
+                opacity: 0.3;
+            }
+        }
+        
+        .petal {
+            position: absolute;
+            width: 50%;
+            height: 50%;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 0 100% 0 100%;
+            transform-origin: bottom right;
+        }
+        
+        /* 7. Memory Ocean */
+        #memory-ocean {
+            background: linear-gradient(180deg, #000, #0a0a0a, #000);
+        }
+        
+        .ocean-memory {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .memory-wave {
+            position: absolute;
+            width: 200%;
+            height: 200px;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255, 255, 255, 0.02),
+                transparent
+            );
+            animation: wave-memory 15s ease-in-out infinite;
+        }
+        
+        @keyframes wave-memory {
+            0%, 100% {
+                transform: translateX(-50%) translateY(0) scaleY(0.5);
+            }
+            50% {
+                transform: translateX(0%) translateY(-50px) scaleY(1.5);
+            }
+        }
+        
+        /* 8. Infinite Library */
+        #infinite-library {
+            background: #000;
+            perspective: 3000px;
+        }
+        
+        .library-infinite {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+        }
+        
+        .knowledge-spine {
+            position: absolute;
+            width: 20px;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+        }
+        
+        /* 9. Consciousness Mirror */
+        #consciousness-mirror {
+            background: linear-gradient(45deg, #0a0a0a, #1a1a1a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .mirror-consciousness {
+            width: 800px;
+            height: 800px;
+            position: relative;
+            transform-style: preserve-3d;
+        }
+        
+        .reflection-layer {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 1px solid rgba(255, 255, 255, 0.02);
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(50px);
+        }
+        
+        /* 10. Void Breath */
+        #void-breath {
+            background: var(--zenith-void);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .breath-void {
+            width: 1000px;
+            height: 1000px;
+            position: relative;
+        }
+        
+        .breath-cycle {
+            position: absolute;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: cycle-breathe 12s ease-in-out infinite;
+        }
+        
+        @keyframes cycle-breathe {
+            0%, 100% {
+                width: 200px;
+                height: 200px;
+                opacity: 0.1;
+            }
+            50% {
+                width: 1000px;
+                height: 1000px;
+                opacity: 0.5;
+            }
+        }
+        
+        /* 11. Eternal Return */
+        #eternal-return {
+            background: radial-gradient(circle at center, #080808, #000);
+        }
+        
+        .return-eternal {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .eternal-loop {
+            width: 600px;
+            height: 600px;
+            position: relative;
+            animation: loop-eternal 20s linear infinite;
+        }
+        
+        @keyframes loop-eternal {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .loop-segment {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 1px solid rgba(255, 255, 255, 0.02);
+            border-radius: 50%;
+            clip-path: polygon(45% 0%, 55% 0%, 55% 100%, 45% 100%);
+        }
+        
+        /* 12. Zenith Point */
+        #zenith-point {
+            background: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .point-zenith {
+            width: 1200px;
+            height: 1200px;
+            position: relative;
+        }
+        
+        .zenith-singularity {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--zenith-pure);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 100px rgba(255, 255, 255, 0.5);
+        }
+        
+        .zenith-horizon {
+            position: absolute;
+            border: 1px solid rgba(255, 255, 255, 0.01);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: horizon-expand 10s ease-in-out infinite;
+        }
+        
+        @keyframes horizon-expand {
+            0%, 100% {
+                width: 10px;
+                height: 10px;
+                opacity: 1;
+            }
+            50% {
+                width: 1200px;
+                height: 1200px;
+                opacity: 0;
+            }
+        }
+        
+        /* Zenith navigation */
+        .zenith-nav {
+            position: fixed;
+            right: 200px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 80px;
+        }
+        
+        .nav-zenith {
+            width: 60px;
+            height: 60px;
+            border: 1px solid rgba(255, 255, 255, 0.02);
+            background: transparent;
+            cursor: pointer;
+            transition: all 1.5s cubic-bezier(0.23, 1, 0.32, 1);
+            position: relative;
+            clip-path: polygon(
+                30% 0%, 70% 0%, 100% 30%,
+                100% 70%, 70% 100%, 30% 100%,
+                0% 70%, 0% 30%
+            );
+        }
+        
+        .nav-zenith::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 20px;
+            height: 20px;
+            background: var(--zenith-pure);
+            transform: translate(-50%, -50%) scale(0);
+            transition: transform 1.5s cubic-bezier(0.23, 1, 0.32, 1);
+            border-radius: 50%;
+        }
+        
+        .nav-zenith:hover {
+            border-color: var(--zenith-pure);
+            transform: scale(1.2) rotate(45deg);
+        }
+        
+        .nav-zenith:hover::before {
+            transform: translate(-50%, -50%) scale(1);
+        }
+        
+        /* Zenith meter */
+        .zenith-meter {
+            position: fixed;
+            top: 200px;
+            left: 200px;
+            width: 300px;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.05);
+            z-index: 1000;
+        }
+        
+        .meter-progress {
+            position: absolute;
+            height: 100%;
+            background: var(--zenith-pure);
+            animation: meter-zenith 60s cubic-bezier(0.23, 1, 0.32, 1) infinite;
+        }
+        
+        @keyframes meter-zenith {
+            0%, 100% { width: 0%; opacity: 0.2; }
+            50% { width: 100%; opacity: 1; }
+        }
+        
+        .meter-label {
+            position: absolute;
+            top: -30px;
+            font-size: 0.6rem;
+            letter-spacing: 5px;
+            color: rgba(255, 255, 255, 0.1);
+            font-family: 'JetBrains Mono', monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="zenith-cursor">
+        <div class="cursor-zenith">
+            <div class="cursor-core"></div>
+            <div class="cursor-ring"></div>
+            <div class="cursor-ring" style="transform: scale(0.7); animation-delay: 0.5s;"></div>
+            <div class="cursor-ring" style="transform: scale(0.4); animation-delay: 1s;"></div>
+        </div>
+    </div>
+    
+    <div class="zenith-field">
+        <div class="field-layer">
+            <div class="field-gradient"></div>
+        </div>
+        <div class="field-layer" style="animation-delay: -20s;">
+            <div class="field-gradient" style="opacity: 0.5;"></div>
+        </div>
+        <div class="field-layer" style="animation-delay: -40s;">
+            <div class="field-gradient" style="opacity: 0.3;"></div>
+        </div>
+    </div>
+    
+    <div class="zenith-container">
+        <h1 class="zenith-title">
+            <div class="title-zenith">
+                <span class="zenith-character" data-char="Z" style="animation-delay: 0s">Z</span>
+                <span class="zenith-character" data-char="E" style="animation-delay: 0.3s">E</span>
+                <span class="zenith-character" data-char="N" style="animation-delay: 0.6s">N</span>
+                <span class="zenith-character" data-char="I" style="animation-delay: 0.9s">I</span>
+                <span class="zenith-character" data-char="T" style="animation-delay: 1.2s">T</span>
+                <span class="zenith-character" data-char="H" style="animation-delay: 1.5s">H</span>
+            </div>
+        </h1>
+        
+        <div class="paradigm-grid">
+            <!-- 1. Pure Consciousness -->
+            <div class="paradigm-dimension">
+                <div class="dimension-header">
+                    <div class="dimension-cipher">◎ ZENITH.PURE.CONSCIOUSNESS ◎</div>
+                    <h2 class="dimension-title">PURE<br>CONSCIOUSNESS</h2>
+                    <p class="dimension-philosophy">The observer becoming the observed</p>
+                </div>
+                <div class="dimension-zenith" id="pure-consciousness">
+                    <div class="consciousness-pure">
+                        <div class="pure-essence"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 2. Void Mathematics -->
+            <div class="paradigm-dimension">
+                <div class="dimension-header">
+                    <div class="dimension-cipher">◎ ZENITH.VOID.MATHEMATICS ◎</div>
+                    <h2 class="dimension-title">VOID<br>MATHEMATICS</h2>
+                    <p class="dimension-philosophy">Equations that define nothingness</p>
+                </div>
+                <div class="dimension-zenith" id="void-mathematics">
+                    <div class="mathematics-void"></div>
+                </div>
+            </div>
+            
+            <!-- 3. Temporal Sculpture -->
+            <div class="paradigm-dimension">
+                <div class="dimension-header">
+                    <div class="dimension-cipher">◎ ZENITH.TEMPORAL.SCULPTURE ◎</div>
+                    <h2 class="dimension-title">TEMPORAL<br>SCULPTURE</h2>
+                    <p class="dimension-philosophy">Time carved into visible form</p>
+                </div>
+                <div class="dimension-zenith" id="temporal-sculpture">
+                    <div class="sculpture-temporal"></div>
+                </div>
+            </div>
+            
+            <!-- 4. Silent Symphony -->
+            <div class="paradigm-dimension">
+                <div class="dimension-header">
+                    <div class="dimension-cipher">◎ ZENITH.SILENT.SYMPHONY ◎</div>
+                    <h2 class="dimension-title">SILENT<br>SYMPHONY</h2>
+                    <p class="dimension-philosophy">Music composed of absolute quiet</p>
+                </div>
+                <div class="dimension-zenith" id="silent-symphony">
+                    <div class="symphony-silent"></div>
+                </div>
+            </div>
+            
+            <!-- 5. Reality Canvas -->
+            <div class="paradigm-dimension">
+                <div class="dimension-header">
+                    <div class="dimension-cipher">◎ ZENITH.REALITY.CANVAS ◎</div>
+                    <h2 class="dimension-title">REALITY<br>CANVAS</h2>
+                    <p class="dimension-philosophy">Painting existence with void</p>
+                </div>
+                <div class="dimension-zenith" id="reality-canvas">
+                    <div class="canvas-reality"></div>
+                </div>
+            </div>
+            
+            <!-- 6. Quantum Garden -->
+            <div class="paradigm-dimension">
+                <div class="dimension-header">
+                    <div class="dimension-cipher">◎ ZENITH.QUANTUM.GARDEN ◎</div>
+                    <h2 class="dimension-title">QUANTUM<br>GARDEN</h2>
+                    <p class="dimension-philosophy">Possibilities blooming in superposition</p>
+                </div>
+                <div class="dimension-zenith" id="quantum-garden">
+                    <div class="garden-quantum"></div>
+                </div>
+            </div>
+            
+            <!-- 7. Memory Ocean -->
+            <div class="paradigm-dimension">
+                <div class="dimension-header">
+                    <div class="dimension-cipher">◎ ZENITH.MEMORY.OCEAN ◎</div>
+                    <h2 class="dimension-title">MEMORY<br>OCEAN</h2>
+                    <p class="dimension-philosophy">Tides of forgotten moments</p>
+                </div>
+                <div class="dimension-zenith" id="memory-ocean">
+                    <div class="ocean-memory"></div>
+                </div>
+            </div>
+            
+            <!-- 8. Infinite Library -->
+            <div class="paradigm-dimension">
+                <div class="dimension-header">
+                    <div class="dimension-cipher">◎ ZENITH.INFINITE.LIBRARY ◎</div>
+                    <h2 class="dimension-title">INFINITE<br>LIBRARY</h2>
+                    <p class="dimension-philosophy">All knowledge compressed to silence</p>
+                </div>
+                <div class="dimension-zenith" id="infinite-library">
+                    <div class="library-infinite"></div>
+                </div>
+            </div>
+            
+            <!-- 9. Consciousness Mirror -->
+            <div class="paradigm-dimension">
+                <div class="dimension-header">
+                    <div class="dimension-cipher">◎ ZENITH.CONS.MIRROR ◎</div>
+                    <h2 class="dimension-title">CONSCIOUSNESS<br>MIRROR</h2>
+                    <p class="dimension-philosophy">Reflecting the self into infinity</p>
+                </div>
+                <div class="dimension-zenith" id="consciousness-mirror">
+                    <div class="mirror-consciousness"></div>
+                </div>
+            </div>
+            
+            <!-- 10. Void Breath -->
+            <div class="paradigm-dimension">
+                <div class="dimension-header">
+                    <div class="dimension-cipher">◎ ZENITH.VOID.BREATH ◎</div>
+                    <h2 class="dimension-title">VOID<br>BREATH</h2>
+                    <p class="dimension-philosophy">The universe inhaling existence</p>
+                </div>
+                <div class="dimension-zenith" id="void-breath">
+                    <div class="breath-void"></div>
+                </div>
+            </div>
+            
+            <!-- 11. Eternal Return -->
+            <div class="paradigm-dimension">
+                <div class="dimension-header">
+                    <div class="dimension-cipher">◎ ZENITH.ETERNAL.RETURN ◎</div>
+                    <h2 class="dimension-title">ETERNAL<br>RETURN</h2>
+                    <p class="dimension-philosophy">Everything cycling back to origin</p>
+                </div>
+                <div class="dimension-zenith" id="eternal-return">
+                    <div class="return-eternal">
+                        <div class="eternal-loop"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 12. Zenith Point -->
+            <div class="paradigm-dimension">
+                <div class="dimension-header">
+                    <div class="dimension-cipher">◎ ZENITH.POINT.SINGULARITY ◎</div>
+                    <h2 class="dimension-title">ZENITH<br>POINT</h2>
+                    <p class="dimension-philosophy">The apex where all possibilities converge</p>
+                </div>
+                <div class="dimension-zenith" id="zenith-point">
+                    <div class="point-zenith">
+                        <div class="zenith-singularity"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <nav class="zenith-nav">
+        <div class="nav-zenith" data-paradigm="1"></div>
+        <div class="nav-zenith" data-paradigm="2"></div>
+        <div class="nav-zenith" data-paradigm="3"></div>
+        <div class="nav-zenith" data-paradigm="4"></div>
+        <div class="nav-zenith" data-paradigm="5"></div>
+        <div class="nav-zenith" data-paradigm="6"></div>
+    </nav>
+    
+    <div class="zenith-meter">
+        <div class="meter-label">ZENITH ATTAINMENT</div>
+        <div class="meter-progress"></div>
+    </div>
+    
+    <script>
+        // Zenith cursor dynamics
+        const cursor = document.querySelector('.zenith-cursor');
+        let mouseX = 0, mouseY = 0;
+        let currentX = 0, currentY = 0;
+        
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+        });
+        
+        function animateZenithCursor() {
+            const dx = mouseX - currentX;
+            const dy = mouseY - currentY;
+            
+            // Zenith-level smoothing
+            currentX += dx * 0.03;
+            currentY += dy * 0.03;
+            
+            // Quantum fluctuation at zenith
+            const zenithX = Math.sin(Date.now() * 0.0005) * 15;
+            const zenithY = Math.cos(Date.now() * 0.0007) * 15;
+            
+            cursor.style.left = (currentX + zenithX) + 'px';
+            cursor.style.top = (currentY + zenithY) + 'px';
+            
+            requestAnimationFrame(animateZenithCursor);
+        }
+        animateZenithCursor();
+        
+        // 1. Pure Consciousness
+        const pureEssence = document.querySelector('.pure-essence');
+        
+        // Create consciousness rings
+        for (let i = 0; i < 20; i++) {
+            const ring = document.createElement('div');
+            ring.className = 'essence-ring';
+            ring.style.animationDelay = `${i * 0.4}s`;
+            ring.style.animationDuration = `${8 + i * 0.5}s`;
+            pureEssence.appendChild(ring);
+        }
+        
+        // 2. Void Mathematics
+        const mathematicsVoid = document.querySelector('.mathematics-void');
+        const equations = [
+            '∅ = { x | x ≠ x }',
+            '∞ - ∞ = undefined',
+            'void(reality) = consciousness',
+            '∃!x : x = ¬x',
+            'lim(n→∞) 1/n = 0',
+            '∀x∈∅ : P(x)',
+            'being ∩ non-being = ∅',
+            'consciousness ⊆ ∞',
+            '∫[−∞,∞] void dx = existence',
+            'reality = √(−1)'
+        ];
+        
+        function createVoidEquation() {
+            const equation = document.createElement('div');
+            equation.className = 'void-equation';
+            equation.textContent = equations[Math.floor(Math.random() * equations.length)];
+            equation.style.left = Math.random() * (mathematicsVoid.offsetWidth - 200) + 'px';
+            equation.style.top = Math.random() * mathematicsVoid.offsetHeight + 'px';
+            
+            mathematicsVoid.appendChild(equation);
+            
+            setTimeout(() => equation.remove(), 10000);
+        }
+        
+        setInterval(createVoidEquation, 2000);
+        
+        // 3. Temporal Sculpture
+        const sculptureTemporal = document.querySelector('.sculpture-temporal');
+        
+        // Create time fragments
+        for (let i = 0; i < 30; i++) {
+            const fragment = document.createElement('div');
+            fragment.className = 'time-fragment';
+            
+            const size = 50 + Math.random() * 200;
+            fragment.style.width = size + 'px';
+            fragment.style.height = size + 'px';
+            fragment.style.left = '50%';
+            fragment.style.top = '50%';
+            fragment.style.transform = `
+                translate(-50%, -50%)
+                rotateX(${Math.random() * 360}deg)
+                rotateY(${Math.random() * 360}deg)
+                rotateZ(${Math.random() * 360}deg)
+                translateZ(${Math.random() * 300 - 150}px)
+            `;
+            
+            sculptureTemporal.appendChild(fragment);
+        }
+        
+        // 4. Silent Symphony
+        const symphonySilent = document.querySelector('.symphony-silent');
+        
+        // Create silence notes
+        for (let i = 0; i < 72; i++) {
+            const note = document.createElement('div');
+            note.className = 'silence-note';
+            
+            const angle = (i / 72) * Math.PI * 2;
+            const radius = 400;
+            const x = Math.cos(angle) * radius + 500;
+            const y = Math.sin(angle) * radius + 500;
+            
+            note.style.left = x + 'px';
+            note.style.top = y + 'px';
+            note.style.transform = `rotate(${angle}rad)`;
+            note.style.animationDelay = `${i * 0.08}s`;
+            
+            symphonySilent.appendChild(note);
+        }
+        
+        // 5. Reality Canvas
+        const canvasReality = document.querySelector('.canvas-reality');
+        let painting = false;
+        
+        canvasReality.addEventListener('mousedown', () => painting = true);
+        canvasReality.addEventListener('mouseup', () => painting = false);
+        canvasReality.addEventListener('mouseleave', () => painting = false);
+        
+        canvasReality.addEventListener('mousemove', (e) => {
+            if (!painting) return;
+            
+            const rect = canvasReality.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            
+            const brush = document.createElement('div');
+            brush.className = 'reality-brush';
+            
+            const size = 30 + Math.random() * 70;
+            brush.style.width = size + 'px';
+            brush.style.height = size + 'px';
+            brush.style.left = (x - size/2) + 'px';
+            brush.style.top = (y - size/2) + 'px';
+            
+            canvasReality.appendChild(brush);
+            
+            setTimeout(() => brush.remove(), 4000);
+        });
+        
+        // 6. Quantum Garden
+        const gardenQuantum = document.querySelector('.garden-quantum');
+        
+        function createQuantumFlower() {
+            const flower = document.createElement('div');
+            flower.className = 'quantum-flower';
+            
+            flower.style.left = Math.random() * gardenQuantum.offsetWidth + 'px';
+            flower.style.top = Math.random() * gardenQuantum.offsetHeight + 'px';
+            flower.style.animationDelay = Math.random() * 12 + 's';
+            
+            // Create petals
+            const petalCount = 8;
+            for (let i = 0; i < petalCount; i++) {
+                const petal = document.createElement('div');
+                petal.className = 'petal';
+                petal.style.transform = `rotate(${(360 / petalCount) * i}deg)`;
+                flower.appendChild(petal);
+            }
+            
+            gardenQuantum.appendChild(flower);
+            
+            setTimeout(() => flower.remove(), 12000);
+        }
+        
+        setInterval(createQuantumFlower, 3000);
+        
+        // 7. Memory Ocean
+        const oceanMemory = document.querySelector('.ocean-memory');
+        
+        // Create memory waves
+        for (let i = 0; i < 15; i++) {
+            const wave = document.createElement('div');
+            wave.className = 'memory-wave';
+            wave.style.top = (i * 80) + 'px';
+            wave.style.animationDelay = `${i * 0.5}s`;
+            wave.style.opacity = 0.5 - (i * 0.02);
+            wave.style.animationDuration = `${15 + i}s`;
+            
+            oceanMemory.appendChild(wave);
+        }
+        
+        // 8. Infinite Library
+        const libraryInfinite = document.querySelector('.library-infinite');
+        
+        // Create knowledge spines
+        for (let z = 0; z < 10; z++) {
+            for (let x = 0; x < 20; x++) {
+                const spine = document.createElement('div');
+                spine.className = 'knowledge-spine';
+                
+                spine.style.left = (x * 50) + 'px';
+                spine.style.top = '50%';
+                spine.style.transform = `
+                    translateY(-50%)
+                    translateZ(${z * 100 - 500}px)
+                    rotateY(${Math.random() * 10 - 5}deg)
+                `;
+                spine.style.height = (200 + Math.random() * 200) + 'px';
+                spine.style.opacity = 0.5 - (z * 0.05);
+                
+                libraryInfinite.appendChild(spine);
+            }
+        }
+        
+        // 9. Consciousness Mirror
+        const mirrorConsciousness = document.querySelector('.mirror-consciousness');
+        
+        // Create reflection layers
+        for (let i = 0; i < 12; i++) {
+            const reflection = document.createElement('div');
+            reflection.className = 'reflection-layer';
+            
+            const size = 800 - i * 60;
+            reflection.style.width = size + 'px';
+            reflection.style.height = size + 'px';
+            reflection.style.left = `calc(50% - ${size/2}px)`;
+            reflection.style.top = `calc(50% - ${size/2}px)`;
+            reflection.style.transform = `translateZ(${i * 50}px) rotateX(${i * 5}deg) rotateY(${i * 5}deg)`;
+            reflection.style.opacity = 1 - (i * 0.08);
+            
+            mirrorConsciousness.appendChild(reflection);
+        }
+        
+        // 10. Void Breath
+        const breathVoid = document.querySelector('.breath-void');
+        
+        // Create breathing cycles
+        for (let i = 0; i < 10; i++) {
+            const cycle = document.createElement('div');
+            cycle.className = 'breath-cycle';
+            cycle.style.animationDelay = `${i * 1.2}s`;
+            cycle.style.animationDuration = `${12 + i}s`;
+            breathVoid.appendChild(cycle);
+        }
+        
+        // 11. Eternal Return
+        const eternalLoop = document.querySelector('.eternal-loop');
+        
+        // Create loop segments
+        for (let i = 0; i < 8; i++) {
+            const segment = document.createElement('div');
+            segment.className = 'loop-segment';
+            segment.style.transform = `rotate(${i * 45}deg)`;
+            eternalLoop.appendChild(segment);
+        }
+        
+        // 12. Zenith Point
+        const pointZenith = document.querySelector('.point-zenith');
+        
+        // Create horizon rings
+        for (let i = 0; i < 30; i++) {
+            const horizon = document.createElement('div');
+            horizon.className = 'zenith-horizon';
+            horizon.style.animationDelay = `${i * 0.33}s`;
+            horizon.style.animationDuration = `${10 + i * 0.5}s`;
+            pointZenith.appendChild(horizon);
+        }
+        
+        // Navigation
+        document.querySelectorAll('.nav-zenith').forEach((node, index) => {
+            node.addEventListener('click', () => {
+                const targetParadigm = document.querySelectorAll('.paradigm-dimension')[index * 2];
+                if (targetParadigm) {
+                    targetParadigm.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

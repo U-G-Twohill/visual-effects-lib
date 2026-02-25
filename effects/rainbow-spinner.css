@@ -1,0 +1,26 @@
+/* effects/rainbow-spinner.css */
+[data-effect="rainbow-spinner"] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--spectral-void, #09090b);
+  position: relative;
+  overflow: hidden;
+}
+
+[data-effect="rainbow-spinner"] .spinner {
+  width: var(--spinner-size, 100px);
+  height: var(--spinner-size, 100px);
+  border: var(--spinner-thickness, 10px) solid transparent;
+  border-top-color: var(--vivid-ruby, #e11d48);
+  border-right-color: var(--vivid-gold, #facc15);
+  border-bottom-color: var(--vivid-azure, #0ea5e9);
+  border-left-color: var(--vivid-orchid, #a855f7);
+  border-radius: 50%;
+  animation: rainbow-spin var(--spinner-speed, 2s) linear infinite;
+}
+
+@keyframes rainbow-spin {
+  0%   { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}

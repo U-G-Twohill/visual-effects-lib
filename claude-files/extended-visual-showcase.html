@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Extended Visual Patterns</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #0a0a0a;
+            color: #fff;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        h1 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            background: linear-gradient(45deg, #00f5ff, #0080ff, #ff00ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradient-shift 3s ease infinite;
+        }
+        
+        @keyframes gradient-shift {
+            0%, 100% { filter: hue-rotate(0deg); }
+            50% { filter: hue-rotate(30deg); }
+        }
+        
+        .patterns-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .pattern-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .pattern-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 200, 255, 0.1);
+            border-color: rgba(0, 200, 255, 0.3);
+        }
+        
+        .pattern-header {
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.02);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        
+        .pattern-title {
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+            color: #00f5ff;
+        }
+        
+        .pattern-description {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+        }
+        
+        .pattern-content {
+            height: 300px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* 1. Textured Noise */
+        #textured-noise {
+            background: #1a1a1a;
+        }
+        
+        .noise-canvas {
+            width: 100%;
+            height: 100%;
+            opacity: 0.8;
+        }
+        
+        /* 2. Floating Circles */
+        #floating-circles {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+        }
+        
+        .floating-circle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            animation: float-up 10s infinite ease-in-out;
+        }
+        
+        @keyframes float-up {
+            0% {
+                transform: translateY(100vh) translateX(0) scale(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(100px) scale(1.5);
+                opacity: 0;
+            }
+        }
+        
+        /* 3. Diagonal Stripes */
+        #diagonal-stripes {
+            background: repeating-linear-gradient(
+                45deg,
+                #ff006e,
+                #ff006e 10px,
+                #3a86ff 10px,
+                #3a86ff 20px
+            );
+            animation: stripes-move 2s linear infinite;
+        }
+        
+        @keyframes stripes-move {
+            0% {
+                background-position: 0 0;
+            }
+            100% {
+                background-position: 28px 28px;
+            }
+        }
+        
+        /* 4. Tech Circuit */
+        #tech-circuit {
+            background: #000;
+            position: relative;
+        }
+        
+        .circuit-line {
+            position: absolute;
+            background: #00ff88;
+            box-shadow: 0 0 5px #00ff88;
+        }
+        
+        .circuit-dot {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: #00ff88;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #00ff88;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(1.5);
+                opacity: 0.5;
+            }
+        }
+        
+        /* 5. Subtle Grid */
+        #subtle-grid {
+            background: 
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(rgba(255, 255, 255, 0.01) 2px, transparent 2px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.01) 2px, transparent 2px);
+            background-size: 50px 50px, 50px 50px, 100px 100px, 100px 100px;
+            background-color: #0a0a0a;
+            animation: grid-move 10s linear infinite;
+        }
+        
+        @keyframes grid-move {
+            0% {
+                background-position: 0 0, 0 0, 0 0, 0 0;
+            }
+            100% {
+                background-position: 50px 50px, 50px 50px, 100px 100px, 100px 100px;
+            }
+        }
+        
+        /* 6. Geometric Dots */
+        #geometric-dots {
+            background: #1a1a1a;
+        }
+        
+        .dots-container {
+            display: grid;
+            grid-template-columns: repeat(10, 1fr);
+            grid-template-rows: repeat(10, 1fr);
+            width: 100%;
+            height: 100%;
+            padding: 20px;
+        }
+        
+        .dot {
+            width: 10px;
+            height: 10px;
+            background: #00f5ff;
+            border-radius: 50%;
+            margin: auto;
+            transition: all 0.3s ease;
+        }
+        
+        .dot:hover {
+            transform: scale(2);
+            background: #ff00ff;
+            box-shadow: 0 0 20px #ff00ff;
+        }
+        
+        /* 7. Holographic */
+        #holographic {
+            background: linear-gradient(
+                45deg,
+                #ff006e,
+                #8338ec,
+                #3a86ff,
+                #06ffa5,
+                #ffbe0b,
+                #ff006e
+            );
+            background-size: 300% 300%;
+            animation: holographic-shift 3s ease infinite;
+        }
+        
+        @keyframes holographic-shift {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+        
+        .holo-overlay {
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                0deg,
+                transparent,
+                transparent 2px,
+                rgba(255, 255, 255, 0.03) 2px,
+                rgba(255, 255, 255, 0.03) 4px
+            );
+            animation: scan-lines 8s linear infinite;
+        }
+        
+        @keyframes scan-lines {
+            0% {
+                background-position: 0 0;
+            }
+            100% {
+                background-position: 0 10px;
+            }
+        }
+        
+        /* 8. Matrix Rain */
+        #matrix-rain {
+            background: #000;
+            font-family: monospace;
+        }
+        
+        .matrix-canvas {
+            width: 100%;
+            height: 100%;
+        }
+        
+        /* 9. Fractal Pattern */
+        #fractal-pattern {
+            background: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .fractal {
+            width: 200px;
+            height: 200px;
+            position: relative;
+            animation: fractal-rotate 20s linear infinite;
+        }
+        
+        @keyframes fractal-rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .fractal-square {
+            position: absolute;
+            border: 2px solid #00f5ff;
+            animation: fractal-pulse 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes fractal-pulse {
+            0% { opacity: 0.3; transform: scale(0.9); }
+            100% { opacity: 1; transform: scale(1.1); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Extended Visual Patterns Collection</h1>
+        
+        <div class="patterns-grid">
+            <!-- 1. Textured Noise -->
+            <div class="pattern-card">
+                <div class="pattern-header">
+                    <h2 class="pattern-title">Textured Noise</h2>
+                    <p class="pattern-description">Dynamic noise texture generator</p>
+                </div>
+                <div class="pattern-content" id="textured-noise">
+                    <canvas class="noise-canvas" id="noise-canvas"></canvas>
+                </div>
+            </div>
+            
+            <!-- 2. Floating Circles -->
+            <div class="pattern-card">
+                <div class="pattern-header">
+                    <h2 class="pattern-title">Floating Circles</h2>
+                    <p class="pattern-description">Bubbles rising with parallax effect</p>
+                </div>
+                <div class="pattern-content" id="floating-circles"></div>
+            </div>
+            
+            <!-- 3. Diagonal Stripes -->
+            <div class="pattern-card">
+                <div class="pattern-header">
+                    <h2 class="pattern-title">Diagonal Stripes</h2>
+                    <p class="pattern-description">Animated stripe pattern</p>
+                </div>
+                <div class="pattern-content" id="diagonal-stripes"></div>
+            </div>
+            
+            <!-- 4. Tech Circuit -->
+            <div class="pattern-card">
+                <div class="pattern-header">
+                    <h2 class="pattern-title">Tech Circuit</h2>
+                    <p class="pattern-description">Futuristic circuit board design</p>
+                </div>
+                <div class="pattern-content" id="tech-circuit"></div>
+            </div>
+            
+            <!-- 5. Subtle Grid -->
+            <div class="pattern-card">
+                <div class="pattern-header">
+                    <h2 class="pattern-title">Subtle Grid</h2>
+                    <p class="pattern-description">Multi-layered animated grid</p>
+                </div>
+                <div class="pattern-content" id="subtle-grid"></div>
+            </div>
+            
+            <!-- 6. Geometric Dots -->
+            <div class="pattern-card">
+                <div class="pattern-header">
+                    <h2 class="pattern-title">Geometric Dots</h2>
+                    <p class="pattern-description">Interactive dot matrix</p>
+                </div>
+                <div class="pattern-content" id="geometric-dots">
+                    <div class="dots-container"></div>
+                </div>
+            </div>
+            
+            <!-- 7. Holographic Effect -->
+            <div class="pattern-card">
+                <div class="pattern-header">
+                    <h2 class="pattern-title">Holographic Effect</h2>
+                    <p class="pattern-description">Iridescent gradient with scan lines</p>
+                </div>
+                <div class="pattern-content" id="holographic">
+                    <div class="holo-overlay"></div>
+                </div>
+            </div>
+            
+            <!-- 8. Matrix Rain -->
+            <div class="pattern-card">
+                <div class="pattern-header">
+                    <h2 class="pattern-title">Matrix Rain</h2>
+                    <p class="pattern-description">Digital rain effect</p>
+                </div>
+                <div class="pattern-content" id="matrix-rain">
+                    <canvas class="matrix-canvas" id="matrix-canvas"></canvas>
+                </div>
+            </div>
+            
+            <!-- 9. Fractal Pattern -->
+            <div class="pattern-card">
+                <div class="pattern-header">
+                    <h2 class="pattern-title">Fractal Pattern</h2>
+                    <p class="pattern-description">Self-similar geometric shapes</p>
+                </div>
+                <div class="pattern-content" id="fractal-pattern">
+                    <div class="fractal"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // 1. Textured Noise
+        const noiseCanvas = document.getElementById('noise-canvas');
+        const noiseCtx = noiseCanvas.getContext('2d');
+        
+        function resizeNoiseCanvas() {
+            noiseCanvas.width = noiseCanvas.offsetWidth;
+            noiseCanvas.height = noiseCanvas.offsetHeight;
+        }
+        resizeNoiseCanvas();
+        
+        function generateNoise() {
+            const imageData = noiseCtx.createImageData(noiseCanvas.width, noiseCanvas.height);
+            const data = imageData.data;
+            
+            for (let i = 0; i < data.length; i += 4) {
+                const value = Math.random() * 255;
+                data[i] = value * 0.5;     // R
+                data[i + 1] = value * 0.8; // G
+                data[i + 2] = value;       // B
+                data[i + 3] = 255;         // A
+            }
+            
+            noiseCtx.putImageData(imageData, 0, 0);
+            requestAnimationFrame(generateNoise);
+        }
+        generateNoise();
+        
+        // 2. Floating Circles
+        const floatingContainer = document.getElementById('floating-circles');
+        
+        function createFloatingCircle() {
+            const circle = document.createElement('div');
+            circle.className = 'floating-circle';
+            
+            const size = Math.random() * 60 + 20;
+            circle.style.width = size + 'px';
+            circle.style.height = size + 'px';
+            circle.style.left = Math.random() * 100 + '%';
+            circle.style.animationDuration = (Math.random() * 5 + 5) + 's';
+            circle.style.animationDelay = Math.random() * 5 + 's';
+            
+            floatingContainer.appendChild(circle);
+            
+            setTimeout(() => circle.remove(), 15000);
+        }
+        
+        setInterval(createFloatingCircle, 1000);
+        
+        // 4. Tech Circuit
+        const circuitContainer = document.getElementById('tech-circuit');
+        
+        // Create circuit lines
+        for (let i = 0; i < 5; i++) {
+            const line = document.createElement('div');
+            line.className = 'circuit-line';
+            line.style.width = Math.random() * 200 + 50 + 'px';
+            line.style.height = '2px';
+            line.style.left = Math.random() * 80 + '%';
+            line.style.top = Math.random() * 80 + '%';
+            line.style.transform = `rotate(${Math.random() * 360}deg)`;
+            circuitContainer.appendChild(line);
+            
+            // Add dots at ends
+            const dot1 = document.createElement('div');
+            dot1.className = 'circuit-dot';
+            dot1.style.left = line.style.left;
+            dot1.style.top = line.style.top;
+            circuitContainer.appendChild(dot1);
+        }
+        
+        // 6. Geometric Dots
+        const dotsContainer = document.querySelector('.dots-container');
+        for (let i = 0; i < 100; i++) {
+            const dot = document.createElement('div');
+            dot.className = 'dot';
+            dot.style.animationDelay = Math.random() * 2 + 's';
+            dotsContainer.appendChild(dot);
+        }
+        
+        // 8. Matrix Rain
+        const matrixCanvas = document.getElementById('matrix-canvas');
+        const matrixCtx = matrixCanvas.getContext('2d');
+        
+        function resizeMatrixCanvas() {
+            matrixCanvas.width = matrixCanvas.offsetWidth;
+            matrixCanvas.height = matrixCanvas.offsetHeight;
+        }
+        resizeMatrixCanvas();
+        
+        const matrixChars = 'アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+        const fontSize = 14;
+        const columns = matrixCanvas.width / fontSize;
+        const drops = [];
+        
+        for (let i = 0; i < columns; i++) {
+            drops[i] = 1;
+        }
+        
+        function drawMatrix() {
+            matrixCtx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+            matrixCtx.fillRect(0, 0, matrixCanvas.width, matrixCanvas.height);
+            
+            matrixCtx.fillStyle = '#0F0';
+            matrixCtx.font = fontSize + 'px monospace';
+            
+            for (let i = 0; i < drops.length; i++) {
+                const text = matrixChars[Math.floor(Math.random() * matrixChars.length)];
+                matrixCtx.fillText(text, i * fontSize, drops[i] * fontSize);
+                
+                if (drops[i] * fontSize > matrixCanvas.height && Math.random() > 0.975) {
+                    drops[i] = 0;
+                }
+                drops[i]++;
+            }
+        }
+        
+        setInterval(drawMatrix, 33);
+        
+        // 9. Fractal Pattern
+        const fractalContainer = document.querySelector('.fractal');
+        
+        function createFractalSquare(size, depth, parent) {
+            if (depth <= 0) return;
+            
+            const square = document.createElement('div');
+            square.className = 'fractal-square';
+            square.style.width = size + 'px';
+            square.style.height = size + 'px';
+            square.style.left = '50%';
+            square.style.top = '50%';
+            square.style.transform = 'translate(-50%, -50%)';
+            square.style.animationDelay = depth * 0.1 + 's';
+            
+            parent.appendChild(square);
+            
+            createFractalSquare(size * 0.5, depth - 1, square);
+        }
+        
+        createFractalSquare(200, 5, fractalContainer);
+        
+        // Window resize handlers
+        window.addEventListener('resize', () => {
+            resizeNoiseCanvas();
+            resizeMatrixCanvas();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visual Examples Showcase</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #0a0a0a;
+            color: #fff;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        h1 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            background: linear-gradient(45deg, #ff006e, #8338ec, #3a86ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .examples-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .example-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .example-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .example-header {
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.03);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .example-title {
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+        }
+        
+        .example-description {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+        
+        .example-content {
+            height: 300px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* 1. Organic Waves */
+        #organic-waves {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .wave {
+            position: absolute;
+            width: 200%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateX(-50%);
+        }
+        
+        /* 2. Hexagon Grid */
+        #hexagon-grid {
+            background: #1a1a1a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            padding: 20px;
+        }
+        
+        .hexagon {
+            width: 60px;
+            height: 34.64px;
+            background: #3a86ff;
+            position: relative;
+            margin: 17.32px 5px;
+            transition: all 0.3s ease;
+        }
+        
+        .hexagon:before,
+        .hexagon:after {
+            content: "";
+            position: absolute;
+            width: 0;
+            border-left: 30px solid transparent;
+            border-right: 30px solid transparent;
+        }
+        
+        .hexagon:before {
+            bottom: 100%;
+            border-bottom: 17.32px solid #3a86ff;
+        }
+        
+        .hexagon:after {
+            top: 100%;
+            border-top: 17.32px solid #3a86ff;
+        }
+        
+        .hexagon:hover {
+            background: #ff006e;
+            transform: scale(1.1);
+        }
+        
+        .hexagon:hover:before {
+            border-bottom-color: #ff006e;
+        }
+        
+        .hexagon:hover:after {
+            border-top-color: #ff006e;
+        }
+        
+        /* 3. Particle System */
+        #particle-system {
+            background: radial-gradient(circle at center, #1a1a2e, #000);
+        }
+        
+        /* 4. Morphing Blobs */
+        #morphing-blobs {
+            background: #0f0f0f;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .blob {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            filter: blur(40px);
+            mix-blend-mode: screen;
+            animation: float 20s infinite ease-in-out;
+        }
+        
+        .blob1 {
+            background: #ff006e;
+            animation-delay: 0s;
+        }
+        
+        .blob2 {
+            background: #3a86ff;
+            animation-delay: 5s;
+        }
+        
+        .blob3 {
+            background: #8338ec;
+            animation-delay: 10s;
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translate(0, 0) scale(1);
+            }
+            25% {
+                transform: translate(50px, -50px) scale(1.1);
+            }
+            50% {
+                transform: translate(-50px, 50px) scale(0.9);
+            }
+            75% {
+                transform: translate(30px, 30px) scale(1.05);
+            }
+        }
+        
+        /* 5. Neon Text */
+        #neon-text {
+            background: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .neon {
+            font-size: 3rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            animation: neon-flicker 2s infinite alternate;
+        }
+        
+        @keyframes neon-flicker {
+            0%, 100% {
+                text-shadow: 
+                    0 0 10px #ff006e,
+                    0 0 20px #ff006e,
+                    0 0 30px #ff006e,
+                    0 0 40px #ff006e;
+            }
+            50% {
+                text-shadow: 
+                    0 0 20px #ff006e,
+                    0 0 30px #ff006e,
+                    0 0 40px #ff006e,
+                    0 0 50px #ff006e,
+                    0 0 60px #ff006e;
+            }
+        }
+        
+        /* 6. 3D Card */
+        #card-3d {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            perspective: 1000px;
+        }
+        
+        .card-3d {
+            width: 200px;
+            height: 250px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 15px;
+            transform-style: preserve-3d;
+            transition: transform 0.6s;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .card-3d:hover {
+            transform: rotateY(180deg);
+        }
+        
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 15px;
+        }
+        
+        .card-back {
+            background: linear-gradient(135deg, #ff006e, #8338ec);
+            transform: rotateY(180deg);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Interactive Visual Examples</h1>
+        
+        <div class="examples-grid">
+            <!-- 1. Organic Waves -->
+            <div class="example-card">
+                <div class="example-header">
+                    <h2 class="example-title">Organic Waves</h2>
+                    <p class="example-description">Smooth, flowing wave animations</p>
+                </div>
+                <div class="example-content" id="organic-waves">
+                    <svg width="100%" height="100%" viewBox="0 0 400 300">
+                        <path id="wave1" fill="rgba(255,255,255,0.1)" />
+                        <path id="wave2" fill="rgba(255,255,255,0.08)" />
+                        <path id="wave3" fill="rgba(255,255,255,0.06)" />
+                    </svg>
+                </div>
+            </div>
+            
+            <!-- 2. Hexagon Grid -->
+            <div class="example-card">
+                <div class="example-header">
+                    <h2 class="example-title">Hexagon Grid</h2>
+                    <p class="example-description">Interactive geometric patterns</p>
+                </div>
+                <div class="example-content" id="hexagon-grid">
+                    <div class="hexagon"></div>
+                    <div class="hexagon"></div>
+                    <div class="hexagon"></div>
+                    <div class="hexagon"></div>
+                    <div class="hexagon"></div>
+                    <div class="hexagon"></div>
+                </div>
+            </div>
+            
+            <!-- 3. Particle System -->
+            <div class="example-card">
+                <div class="example-header">
+                    <h2 class="example-title">Particle System</h2>
+                    <p class="example-description">Dynamic particle animations</p>
+                </div>
+                <div class="example-content" id="particle-system">
+                    <canvas id="particles-canvas"></canvas>
+                </div>
+            </div>
+            
+            <!-- 4. Morphing Blobs -->
+            <div class="example-card">
+                <div class="example-header">
+                    <h2 class="example-title">Morphing Blobs</h2>
+                    <p class="example-description">Fluid, organic shapes</p>
+                </div>
+                <div class="example-content" id="morphing-blobs">
+                    <div class="blob blob1"></div>
+                    <div class="blob blob2"></div>
+                    <div class="blob blob3"></div>
+                </div>
+            </div>
+            
+            <!-- 5. Neon Text Effect -->
+            <div class="example-card">
+                <div class="example-header">
+                    <h2 class="example-title">Neon Text</h2>
+                    <p class="example-description">Glowing text animations</p>
+                </div>
+                <div class="example-content" id="neon-text">
+                    <div class="neon">GLOW</div>
+                </div>
+            </div>
+            
+            <!-- 6. 3D Card Flip -->
+            <div class="example-card">
+                <div class="example-header">
+                    <h2 class="example-title">3D Card Flip</h2>
+                    <p class="example-description">Hover to flip the card</p>
+                </div>
+                <div class="example-content" id="card-3d">
+                    <div class="card-3d">
+                        <div class="card-front">Front</div>
+                        <div class="card-back">Back</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Organic Waves Animation
+        function animateWaves() {
+            const time = Date.now() * 0.001;
+            
+            for (let i = 1; i <= 3; i++) {
+                const wave = document.getElementById(`wave${i}`);
+                let path = 'M0,150 ';
+                
+                for (let x = 0; x <= 400; x += 10) {
+                    const y = 150 + Math.sin((x * 0.01) + time + (i * 0.5)) * 30 * i;
+                    path += `L${x},${y} `;
+                }
+                
+                path += 'L400,300 L0,300 Z';
+                wave.setAttribute('d', path);
+            }
+            
+            requestAnimationFrame(animateWaves);
+        }
+        animateWaves();
+        
+        // Particle System
+        const canvas = document.getElementById('particles-canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = canvas.parentElement.offsetWidth;
+        canvas.height = canvas.parentElement.offsetHeight;
+        
+        const particles = [];
+        for (let i = 0; i < 50; i++) {
+            particles.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                vx: (Math.random() - 0.5) * 2,
+                vy: (Math.random() - 0.5) * 2,
+                radius: Math.random() * 3 + 1
+            });
+        }
+        
+        function animateParticles() {
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            ctx.fillStyle = '#3a86ff';
+            particles.forEach(p => {
+                p.x += p.vx;
+                p.y += p.vy;
+                
+                if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+                if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+                
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                ctx.fill();
+            });
+            
+            requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+        
+        // Resize canvas on window resize
+        window.addEventListener('resize', () => {
+            canvas.width = canvas.parentElement.offsetWidth;
+            canvas.height = canvas.parentElement.offsetHeight;
+        });
+    </script>
+</body>
+</html>

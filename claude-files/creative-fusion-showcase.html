@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creative Fusion Experiments</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #000;
+            color: #fff;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        h1 {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 50px;
+            font-weight: 900;
+            letter-spacing: -2px;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .glitch-title {
+            animation: glitch 2s infinite;
+        }
+        
+        .glitch-title::before,
+        .glitch-title::after {
+            content: 'CREATIVE FUSION';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .glitch-title::before {
+            animation: glitch-1 0.5s infinite;
+            color: #ff00ff;
+            z-index: -1;
+        }
+        
+        .glitch-title::after {
+            animation: glitch-2 0.5s infinite;
+            color: #00ffff;
+            z-index: -2;
+        }
+        
+        @keyframes glitch {
+            0%, 100% { text-shadow: 0 0 10px rgba(255,255,255,0.5); }
+            50% { text-shadow: 0 0 20px rgba(255,255,255,0.8); }
+        }
+        
+        @keyframes glitch-1 {
+            0%, 100% { clip-path: inset(0 0 0 0); }
+            20% { clip-path: inset(20% 0 60% 0); transform: translateX(-2px); }
+            40% { clip-path: inset(50% 0 20% 0); transform: translateX(2px); }
+            60% { clip-path: inset(10% 0 80% 0); transform: translateX(-1px); }
+            80% { clip-path: inset(80% 0 5% 0); transform: translateX(1px); }
+        }
+        
+        @keyframes glitch-2 {
+            0%, 100% { clip-path: inset(0 0 0 0); }
+            20% { clip-path: inset(60% 0 10% 0); transform: translateX(2px) translateY(1px); }
+            40% { clip-path: inset(20% 0 50% 0); transform: translateX(-2px) translateY(-1px); }
+            60% { clip-path: inset(80% 0 10% 0); transform: translateX(1px) translateY(1px); }
+            80% { clip-path: inset(5% 0 80% 0); transform: translateX(-1px) translateY(-1px); }
+        }
+        
+        .experiments-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .experiment-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+        
+        .experiment-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255,255,255,0.1), transparent 50%);
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+        }
+        
+        .experiment-card:hover::before {
+            opacity: 1;
+        }
+        
+        .experiment-card:hover {
+            transform: translateY(-10px) rotateX(5deg);
+            box-shadow: 0 30px 60px rgba(255, 255, 255, 0.1);
+        }
+        
+        .experiment-header {
+            padding: 25px;
+            background: rgba(255, 255, 255, 0.01);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .experiment-title {
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+        
+        .experiment-description {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+        
+        .experiment-content {
+            height: 400px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* 1. Liquid Chrome */
+        #liquid-chrome {
+            background: #0a0a0a;
+        }
+        
+        .chrome-blob {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            background: radial-gradient(circle at 30% 30%, #ffffff, #888888, #333333);
+            border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+            filter: blur(0.5px) contrast(20);
+            animation: chrome-morph 8s infinite ease-in-out;
+        }
+        
+        .chrome-blob::after {
+            content: '';
+            position: absolute;
+            top: 10%;
+            left: 10%;
+            width: 30%;
+            height: 30%;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            filter: blur(10px);
+        }
+        
+        @keyframes chrome-morph {
+            0%, 100% {
+                border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+                transform: translate(0, 0) scale(1);
+            }
+            33% {
+                border-radius: 70% 30% 50% 50% / 30% 70% 30% 70%;
+                transform: translate(50px, -30px) scale(1.1);
+            }
+            66% {
+                border-radius: 50% 50% 30% 70% / 70% 30% 70% 30%;
+                transform: translate(-30px, 40px) scale(0.9);
+            }
+        }
+        
+        /* 2. Quantum Field */
+        #quantum-field {
+            background: #000;
+        }
+        
+        .quantum-canvas {
+            width: 100%;
+            height: 100%;
+        }
+        
+        /* 3. Neural Synapses */
+        #neural-synapses {
+            background: radial-gradient(ellipse at center, #0a0a0a, #000);
+        }
+        
+        .synapse {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+        
+        .synapse-connection {
+            position: absolute;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+            transform-origin: left center;
+            animation: pulse-connection 3s infinite;
+        }
+        
+        @keyframes pulse-connection {
+            0%, 100% { opacity: 0.1; }
+            50% { opacity: 0.8; }
+        }
+        
+        /* 4. Void Portal */
+        #void-portal {
+            background: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .portal {
+            width: 250px;
+            height: 250px;
+            position: relative;
+        }
+        
+        .portal-ring {
+            position: absolute;
+            border: 2px solid;
+            border-radius: 50%;
+            animation: portal-spin 10s linear infinite;
+        }
+        
+        @keyframes portal-spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* 5. Crystal Formation */
+        #crystal-formation {
+            background: linear-gradient(135deg, #1a1a1a, #2a2a2a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .crystal {
+            width: 0;
+            height: 0;
+            border-style: solid;
+            position: absolute;
+            filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.3));
+            animation: crystal-grow 4s infinite ease-in-out;
+        }
+        
+        @keyframes crystal-grow {
+            0%, 100% { transform: scale(0.8) rotate(0deg); opacity: 0.5; }
+            50% { transform: scale(1.2) rotate(180deg); opacity: 1; }
+        }
+        
+        /* 6. Glitch Reality */
+        #glitch-reality {
+            background: #111;
+            position: relative;
+        }
+        
+        .reality-layer {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                0deg,
+                transparent,
+                transparent 2px,
+                rgba(255, 0, 255, 0.03) 2px,
+                rgba(255, 0, 255, 0.03) 4px
+            );
+            animation: reality-shift 0.5s infinite;
+        }
+        
+        @keyframes reality-shift {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(2px); }
+        }
+        
+        /* 7. Smoke Tendrils */
+        #smoke-tendrils {
+            background: #000;
+            overflow: hidden;
+        }
+        
+        .smoke {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1), transparent);
+            border-radius: 50%;
+            filter: blur(20px);
+            animation: smoke-rise 10s infinite ease-out;
+        }
+        
+        @keyframes smoke-rise {
+            0% {
+                transform: translateY(100%) translateX(0) scale(0.5);
+                opacity: 0;
+            }
+            20% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-200%) translateX(100px) scale(2);
+                opacity: 0;
+            }
+        }
+        
+        /* 8. Dimensional Mesh */
+        #dimensional-mesh {
+            background: #050505;
+            perspective: 1000px;
+        }
+        
+        .mesh-plane {
+            width: 100%;
+            height: 100%;
+            display: grid;
+            grid-template-columns: repeat(10, 1fr);
+            grid-template-rows: repeat(10, 1fr);
+            transform-style: preserve-3d;
+            animation: mesh-wave 5s infinite ease-in-out;
+        }
+        
+        @keyframes mesh-wave {
+            0%, 100% { transform: rotateX(20deg) rotateY(0deg); }
+            50% { transform: rotateX(20deg) rotateY(20deg); }
+        }
+        
+        .mesh-point {
+            width: 20px;
+            height: 20px;
+            background: rgba(255, 255, 255, 0.5);
+            margin: auto;
+            animation: point-pulse 2s infinite;
+            animation-delay: calc(var(--i) * 0.1s + var(--j) * 0.1s);
+        }
+        
+        @keyframes point-pulse {
+            0%, 100% { transform: translateZ(0) scale(0.5); opacity: 0.3; }
+            50% { transform: translateZ(50px) scale(1); opacity: 1; }
+        }
+        
+        /* 9. Aurora Flow */
+        #aurora-flow {
+            background: #000;
+            overflow: hidden;
+        }
+        
+        .aurora {
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                45deg,
+                transparent,
+                rgba(0, 255, 200, 0.3),
+                rgba(0, 200, 255, 0.3),
+                rgba(150, 50, 255, 0.3),
+                transparent
+            );
+            filter: blur(60px);
+            animation: aurora-dance 15s infinite ease-in-out;
+        }
+        
+        @keyframes aurora-dance {
+            0%, 100% {
+                transform: translateX(-50%) translateY(-50%) rotate(0deg);
+            }
+            33% {
+                transform: translateX(-30%) translateY(-60%) rotate(120deg);
+            }
+            66% {
+                transform: translateX(-70%) translateY(-40%) rotate(240deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="glitch-title">CREATIVE FUSION</h1>
+        
+        <div class="experiments-grid">
+            <!-- 1. Liquid Chrome -->
+            <div class="experiment-card">
+                <div class="experiment-header">
+                    <h2 class="experiment-title">Liquid Chrome</h2>
+                    <p class="experiment-description">Metallic fluid dynamics with realistic reflections</p>
+                </div>
+                <div class="experiment-content" id="liquid-chrome">
+                    <div class="chrome-blob" style="top: 20%; left: 20%;"></div>
+                    <div class="chrome-blob" style="top: 50%; left: 60%; animation-delay: -2s;"></div>
+                    <div class="chrome-blob" style="top: 70%; left: 30%; animation-delay: -4s;"></div>
+                </div>
+            </div>
+            
+            <!-- 2. Quantum Field -->
+            <div class="experiment-card">
+                <div class="experiment-header">
+                    <h2 class="experiment-title">Quantum Field</h2>
+                    <p class="experiment-description">Particle entanglement visualization with probability waves</p>
+                </div>
+                <div class="experiment-content" id="quantum-field">
+                    <canvas class="quantum-canvas" id="quantum-canvas"></canvas>
+                </div>
+            </div>
+            
+            <!-- 3. Neural Synapses -->
+            <div class="experiment-card">
+                <div class="experiment-header">
+                    <h2 class="experiment-title">Neural Synapses</h2>
+                    <p class="experiment-description">Brain-inspired network with signal propagation</p>
+                </div>
+                <div class="experiment-content" id="neural-synapses"></div>
+            </div>
+            
+            <!-- 4. Void Portal -->
+            <div class="experiment-card">
+                <div class="experiment-header">
+                    <h2 class="experiment-title">Void Portal</h2>
+                    <p class="experiment-description">Black hole visualization with gravitational lensing</p>
+                </div>
+                <div class="experiment-content" id="void-portal">
+                    <div class="portal"></div>
+                </div>
+            </div>
+            
+            <!-- 5. Crystal Formation -->
+            <div class="experiment-card">
+                <div class="experiment-header">
+                    <h2 class="experiment-title">Crystal Formation</h2>
+                    <p class="experiment-description">Geometric crystallization in monochrome</p>
+                </div>
+                <div class="experiment-content" id="crystal-formation"></div>
+            </div>
+            
+            <!-- 6. Glitch Reality -->
+            <div class="experiment-card">
+                <div class="experiment-header">
+                    <h2 class="experiment-title">Glitch Reality</h2>
+                    <p class="experiment-description">Reality breaking down into digital artifacts</p>
+                </div>
+                <div class="experiment-content" id="glitch-reality">
+                    <div class="reality-layer"></div>
+                    <div class="reality-layer" style="animation-delay: 0.1s; opacity: 0.5;"></div>
+                    <div class="reality-layer" style="animation-delay: 0.2s; opacity: 0.3;"></div>
+                </div>
+            </div>
+            
+            <!-- 7. Smoke Tendrils -->
+            <div class="experiment-card">
+                <div class="experiment-header">
+                    <h2 class="experiment-title">Smoke Tendrils</h2>
+                    <p class="experiment-description">Ethereal smoke simulation in grayscale</p>
+                </div>
+                <div class="experiment-content" id="smoke-tendrils"></div>
+            </div>
+            
+            <!-- 8. Dimensional Mesh -->
+            <div class="experiment-card">
+                <div class="experiment-header">
+                    <h2 class="experiment-title">Dimensional Mesh</h2>
+                    <p class="experiment-description">3D grid warping through space-time</p>
+                </div>
+                <div class="experiment-content" id="dimensional-mesh">
+                    <div class="mesh-plane"></div>
+                </div>
+            </div>
+            
+            <!-- 9. Aurora Flow -->
+            <div class="experiment-card">
+                <div class="experiment-header">
+                    <h2 class="experiment-title">Aurora Flow</h2>
+                    <p class="experiment-description">Northern lights with fluid dynamics</p>
+                </div>
+                <div class="experiment-content" id="aurora-flow">
+                    <div class="aurora"></div>
+                    <div class="aurora" style="animation-delay: -5s; animation-duration: 20s;"></div>
+                    <div class="aurora" style="animation-delay: -10s; animation-duration: 25s;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Mouse tracking for cards
+        document.querySelectorAll('.experiment-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = ((e.clientX - rect.left) / rect.width) * 100;
+                const y = ((e.clientY - rect.top) / rect.height) * 100;
+                card.style.setProperty('--mouse-x', x + '%');
+                card.style.setProperty('--mouse-y', y + '%');
+            });
+        });
+        
+        // 2. Quantum Field Animation
+        const quantumCanvas = document.getElementById('quantum-canvas');
+        const qCtx = quantumCanvas.getContext('2d');
+        quantumCanvas.width = quantumCanvas.offsetWidth;
+        quantumCanvas.height = quantumCanvas.offsetHeight;
+        
+        class QuantumParticle {
+            constructor() {
+                this.x = Math.random() * quantumCanvas.width;
+                this.y = Math.random() * quantumCanvas.height;
+                this.vx = (Math.random() - 0.5) * 0.5;
+                this.vy = (Math.random() - 0.5) * 0.5;
+                this.radius = Math.random() * 2 + 1;
+                this.entangled = null;
+                this.phase = Math.random() * Math.PI * 2;
+            }
+            
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                this.phase += 0.05;
+                
+                if (this.x < 0 || this.x > quantumCanvas.width) this.vx *= -1;
+                if (this.y < 0 || this.y > quantumCanvas.height) this.vy *= -1;
+            }
+            
+            draw() {
+                const opacity = 0.5 + Math.sin(this.phase) * 0.3;
+                qCtx.beginPath();
+                qCtx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                qCtx.fillStyle = `rgba(0, 255, 255, ${opacity})`;
+                qCtx.fill();
+                
+                // Quantum probability cloud
+                const gradient = qCtx.createRadialGradient(this.x, this.y, 0, this.x, this.y, 20);
+                gradient.addColorStop(0, `rgba(0, 255, 255, ${opacity * 0.3})`);
+                gradient.addColorStop(1, 'transparent');
+                qCtx.beginPath();
+                qCtx.arc(this.x, this.y, 20, 0, Math.PI * 2);
+                qCtx.fillStyle = gradient;
+                qCtx.fill();
+            }
+        }
+        
+        const quantumParticles = [];
+        for (let i = 0; i < 30; i++) {
+            quantumParticles.push(new QuantumParticle());
+        }
+        
+        function animateQuantum() {
+            qCtx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+            qCtx.fillRect(0, 0, quantumCanvas.width, quantumCanvas.height);
+            
+            quantumParticles.forEach((p, i) => {
+                p.update();
+                p.draw();
+                
+                // Draw entanglement connections
+                quantumParticles.forEach((p2, j) => {
+                    if (i < j) {
+                        const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+                        if (dist < 100) {
+                            qCtx.beginPath();
+                            qCtx.moveTo(p.x, p.y);
+                            qCtx.lineTo(p2.x, p2.y);
+                            qCtx.strokeStyle = `rgba(0, 255, 255, ${0.2 * (1 - dist / 100)})`;
+                            qCtx.stroke();
+                        }
+                    }
+                });
+            });
+            
+            requestAnimationFrame(animateQuantum);
+        }
+        animateQuantum();
+        
+        // 3. Neural Synapses
+        const neuralContainer = document.getElementById('neural-synapses');
+        const neurons = [];
+        
+        class Neuron {
+            constructor(x, y) {
+                this.x = x;
+                this.y = y;
+                this.connections = [];
+                this.firing = false;
+                this.charge = 0;
+                
+                const el = document.createElement('div');
+                el.className = 'synapse';
+                el.style.left = x + 'px';
+                el.style.top = y + 'px';
+                neuralContainer.appendChild(el);
+                this.element = el;
+            }
+            
+            fire() {
+                if (this.firing || this.charge < 1) return;
+                this.firing = true;
+                this.element.style.boxShadow = '0 0 30px rgba(255, 255, 255, 1)';
+                
+                setTimeout(() => {
+                    this.firing = false;
+                    this.charge = 0;
+                    this.element.style.boxShadow = '0 0 10px rgba(255, 255, 255, 0.5)';
+                    
+                    this.connections.forEach(conn => {
+                        conn.neuron.charge += 0.5;
+                        if (conn.neuron.charge >= 1) {
+                            setTimeout(() => conn.neuron.fire(), 100);
+                        }
+                    });
+                }, 200);
+            }
+        }
+        
+        // Create neural network
+        for (let i = 0; i < 15; i++) {
+            const x = Math.random() * (neuralContainer.offsetWidth - 50) + 25;
+            const y = Math.random() * (neuralContainer.offsetHeight - 50) + 25;
+            neurons.push(new Neuron(x, y));
+        }
+        
+        // Connect neurons
+        neurons.forEach((n1, i) => {
+            const connections = 2 + Math.floor(Math.random() * 3);
+            for (let j = 0; j < connections; j++) {
+                const idx = Math.floor(Math.random() * neurons.length);
+                if (idx !== i) {
+                    n1.connections.push({ neuron: neurons[idx] });
+                    
+                    const line = document.createElement('div');
+                    line.className = 'synapse-connection';
+                    const dx = neurons[idx].x - n1.x;
+                    const dy = neurons[idx].y - n1.y;
+                    const dist = Math.hypot(dx, dy);
+                    const angle = Math.atan2(dy, dx);
+                    
+                    line.style.width = dist + 'px';
+                    line.style.left = n1.x + 'px';
+                    line.style.top = n1.y + 'px';
+                    line.style.transform = `rotate(${angle}rad)`;
+                    neuralContainer.appendChild(line);
+                }
+            }
+        });
+        
+        // Random firing
+        setInterval(() => {
+            const randomNeuron = neurons[Math.floor(Math.random() * neurons.length)];
+            randomNeuron.charge = 1;
+            randomNeuron.fire();
+        }, 2000);
+        
+        // 4. Void Portal
+        const portal = document.querySelector('.portal');
+        for (let i = 0; i < 8; i++) {
+            const ring = document.createElement('div');
+            ring.className = 'portal-ring';
+            const size = 250 - i * 30;
+            ring.style.width = size + 'px';
+            ring.style.height = size + 'px';
+            ring.style.left = `calc(50% - ${size/2}px)`;
+            ring.style.top = `calc(50% - ${size/2}px)`;
+            ring.style.borderColor = `rgba(${255 - i * 30}, ${255 - i * 30}, ${255 - i * 30}, ${0.8 - i * 0.1})`;
+            ring.style.animationDelay = `${i * 0.2}s`;
+            ring.style.animationDirection = i % 2 === 0 ? 'normal' : 'reverse';
+            portal.appendChild(ring);
+        }
+        
+        // 5. Crystal Formation
+        const crystalContainer = document.getElementById('crystal-formation');
+        
+        function createCrystal(x, y, size) {
+            const crystal = document.createElement('div');
+            crystal.className = 'crystal';
+            crystal.style.left = x + 'px';
+            crystal.style.top = y + 'px';
+            
+            const gray = 150 + Math.floor(Math.random() * 105);
+            crystal.style.borderLeftWidth = size + 'px';
+            crystal.style.borderRightWidth = size + 'px';
+            crystal.style.borderBottomWidth = size * 1.5 + 'px';
+            crystal.style.borderLeftColor = 'transparent';
+            crystal.style.borderRightColor = 'transparent';
+            crystal.style.borderBottomColor = `rgb(${gray}, ${gray}, ${gray})`;
+            crystal.style.animationDelay = Math.random() * 4 + 's';
+            
+            crystalContainer.appendChild(crystal);
+        }
+        
+        // Create crystal cluster
+        for (let i = 0; i < 12; i++) {
+            const angle = (i / 12) * Math.PI * 2;
+            const radius = 50 + Math.random() * 50;
+            const x = crystalContainer.offsetWidth / 2 + Math.cos(angle) * radius;
+            const y = crystalContainer.offsetHeight / 2 + Math.sin(angle) * radius;
+            const size = 15 + Math.random() * 20;
+            createCrystal(x, y, size);
+        }
+        
+        // 7. Smoke Tendrils
+        const smokeContainer = document.getElementById('smoke-tendrils');
+        
+        function createSmoke() {
+            const smoke = document.createElement('div');
+            smoke.className = 'smoke';
+            smoke.style.left = Math.random() * smokeContainer.offsetWidth + 'px';
+            smoke.style.animationDuration = (8 + Math.random() * 4) + 's';
+            smokeContainer.appendChild(smoke);
+            
+            setTimeout(() => smoke.remove(), 12000);
+        }
+        
+        setInterval(createSmoke, 800);
+        
+        // 8. Dimensional Mesh
+        const meshPlane = document.querySelector('.mesh-plane');
+        for (let i = 0; i < 10; i++) {
+            for (let j = 0; j < 10; j++) {
+                const point = document.createElement('div');
+                point.className = 'mesh-point';
+                point.style.setProperty('--i', i);
+                point.style.setProperty('--j', j);
+                meshPlane.appendChild(point);
+            }
+        }
+        
+        // Window resize handlers
+        window.addEventListener('resize', () => {
+            quantumCanvas.width = quantumCanvas.offsetWidth;
+            quantumCanvas.height = quantumCanvas.offsetHeight;
+        });
+    </script>
+</body>
+</html>

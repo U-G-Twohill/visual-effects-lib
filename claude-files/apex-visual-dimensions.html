@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apex Visual Dimensions</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --apex-white: #ffffff;
+            --apex-platinum: #e5e5e5;
+            --apex-silver: #c0c0c0;
+            --apex-gray: #808080;
+            --apex-graphite: #404040;
+            --apex-obsidian: #1a1a1a;
+            --apex-void: #000000;
+            --apex-glow: rgba(255, 255, 255, 0.05);
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: var(--apex-void);
+            color: var(--apex-white);
+            overflow-x: hidden;
+            cursor: none;
+            position: relative;
+            min-height: 100vh;
+        }
+        
+        /* Dimensional cursor that exists between realities */
+        .dimensional-cursor {
+            position: fixed;
+            width: 80px;
+            height: 80px;
+            pointer-events: none;
+            z-index: 30000;
+            mix-blend-mode: difference;
+        }
+        
+        .cursor-dimension {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 1px solid var(--apex-white);
+            animation: dimension-shift 4s ease-in-out infinite;
+        }
+        
+        .cursor-dimension:nth-child(1) {
+            transform: scale(1);
+            clip-path: polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%);
+        }
+        
+        .cursor-dimension:nth-child(2) {
+            transform: scale(0.7) rotate(60deg);
+            animation-delay: 1.33s;
+        }
+        
+        .cursor-dimension:nth-child(3) {
+            transform: scale(0.4) rotate(-60deg);
+            animation-delay: 2.66s;
+        }
+        
+        @keyframes dimension-shift {
+            0%, 100% { 
+                transform: scale(var(--scale, 1)) rotate(var(--rotation, 0deg));
+                opacity: 0.2;
+            }
+            50% { 
+                transform: scale(calc(var(--scale, 1) * 1.5)) rotate(calc(var(--rotation, 0deg) + 180deg));
+                opacity: 1;
+            }
+        }
+        
+        /* Quantum background field */
+        .quantum-substrate {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .substrate-layer {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="1" fill="white" opacity="0.5"/></svg>') repeat;
+            background-size: 50px 50px;
+            opacity: 0.02;
+            animation: substrate-flow 60s linear infinite;
+        }
+        
+        @keyframes substrate-flow {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+        
+        .apex-container {
+            max-width: 3000px;
+            margin: 0 auto;
+            padding: 200px 100px;
+            position: relative;
+            z-index: 10;
+        }
+        
+        /* Revolutionary title design */
+        .apex-title {
+            font-size: 20rem;
+            font-weight: 100;
+            text-align: center;
+            margin-bottom: 300px;
+            position: relative;
+            height: 500px;
+            letter-spacing: 100px;
+            perspective: 5000px;
+        }
+        
+        .title-apex {
+            position: absolute;
+            width: 100%;
+            text-align: center;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            transform-style: preserve-3d;
+        }
+        
+        .apex-letter {
+            display: inline-block;
+            position: relative;
+            animation: apex-morph 10s ease-in-out infinite;
+        }
+        
+        .apex-letter::before,
+        .apex-letter::after {
+            content: attr(data-letter);
+            position: absolute;
+            top: 0;
+            left: 0;
+            color: transparent;
+            -webkit-text-stroke: 1px rgba(255, 255, 255, 0.1);
+        }
+        
+        .apex-letter::before {
+            animation: letter-echo-1 3s ease-in-out infinite;
+        }
+        
+        .apex-letter::after {
+            animation: letter-echo-2 3s ease-in-out infinite;
+        }
+        
+        @keyframes apex-morph {
+            0%, 100% { 
+                transform: rotateY(0deg) translateZ(0);
+                filter: blur(0);
+            }
+            25% { 
+                transform: rotateY(90deg) translateZ(100px);
+                filter: blur(1px);
+            }
+            50% { 
+                transform: rotateY(180deg) translateZ(0);
+                filter: blur(0);
+            }
+            75% { 
+                transform: rotateY(270deg) translateZ(-100px);
+                filter: blur(1px);
+            }
+        }
+        
+        @keyframes letter-echo-1 {
+            0%, 100% { transform: translateZ(-50px); opacity: 0; }
+            50% { transform: translateZ(-100px); opacity: 1; }
+        }
+        
+        @keyframes letter-echo-2 {
+            0%, 100% { transform: translateZ(50px); opacity: 0; }
+            50% { transform: translateZ(100px); opacity: 1; }
+        }
+        
+        .dimensions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(800px, 1fr));
+            gap: 150px;
+            margin-bottom: 300px;
+        }
+        
+        .dimension-portal {
+            background: rgba(255, 255, 255, 0.0001);
+            border: 1px solid rgba(255, 255, 255, 0.005);
+            border-radius: 120px;
+            overflow: hidden;
+            position: relative;
+            transition: all 2.5s cubic-bezier(0.23, 1, 0.32, 1);
+            transform-style: preserve-3d;
+            min-height: 1200px;
+        }
+        
+        .dimension-portal::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1), transparent 70%);
+            transform: translate(-50%, -50%);
+            transition: all 1s cubic-bezier(0.23, 1, 0.32, 1);
+            pointer-events: none;
+        }
+        
+        .dimension-portal:hover::before {
+            width: 200%;
+            height: 200%;
+        }
+        
+        .dimension-portal:hover {
+            transform: translateY(-80px) translateZ(150px) rotateX(8deg) scale(1.05);
+            border-color: rgba(255, 255, 255, 0.02);
+            box-shadow: 
+                0 120px 240px rgba(255, 255, 255, 0.008),
+                0 60px 120px rgba(0, 0, 0, 0.98),
+                inset 0 0 400px rgba(255, 255, 255, 0.001);
+        }
+        
+        .dimension-header {
+            padding: 120px;
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0.8), transparent);
+            backdrop-filter: blur(100px);
+            position: relative;
+            z-index: 2;
+        }
+        
+        .dimension-id {
+            font-size: 0.6rem;
+            color: rgba(255, 255, 255, 0.08);
+            letter-spacing: 8px;
+            margin-bottom: 30px;
+            font-family: 'JetBrains Mono', monospace;
+            opacity: 0.3;
+        }
+        
+        .dimension-name {
+            font-size: 5rem;
+            font-weight: 100;
+            margin-bottom: 40px;
+            letter-spacing: 20px;
+            line-height: 0.8;
+        }
+        
+        .dimension-concept {
+            color: rgba(255, 255, 255, 0.15);
+            font-size: 1.5rem;
+            letter-spacing: 5px;
+            line-height: 2.2;
+            font-weight: 100;
+        }
+        
+        .dimension-space {
+            height: 1200px;
+            position: relative;
+            overflow: hidden;
+            background: var(--apex-void);
+        }
+        
+        /* Individual dimension styles */
+        
+        /* 1. Consciousness Collapse */
+        #consciousness-collapse {
+            background: radial-gradient(circle at center, #010101, #000);
+        }
+        
+        .collapse-field {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .consciousness-wave {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            animation: wave-collapse 4s ease-in-out infinite;
+        }
+        
+        @keyframes wave-collapse {
+            0%, 100% {
+                transform: scale(0);
+                opacity: 0;
+                filter: blur(20px);
+            }
+            50% {
+                transform: scale(1);
+                opacity: 1;
+                filter: blur(0);
+            }
+        }
+        
+        /* 2. Temporal Origami */
+        #temporal-origami {
+            background: linear-gradient(45deg, #0a0a0a, #1a1a1a);
+            perspective: 3000px;
+        }
+        
+        .origami-time {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: time-fold 20s ease-in-out infinite;
+        }
+        
+        @keyframes time-fold {
+            0%, 100% { transform: rotateX(0) rotateY(0); }
+            25% { transform: rotateX(45deg) rotateY(90deg); }
+            50% { transform: rotateX(-45deg) rotateY(180deg); }
+            75% { transform: rotateX(45deg) rotateY(270deg); }
+        }
+        
+        .time-plane {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+        }
+        
+        /* 3. Void Calligraphy */
+        #void-calligraphy {
+            background: var(--apex-white);
+        }
+        
+        .calligraphy-void {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            cursor: crosshair;
+        }
+        
+        .void-stroke {
+            position: absolute;
+            background: var(--apex-void);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: stroke-fade 3s ease-out forwards;
+        }
+        
+        @keyframes stroke-fade {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+                filter: blur(0);
+            }
+            100% {
+                transform: scale(1.5);
+                opacity: 0;
+                filter: blur(10px);
+            }
+        }
+        
+        /* 4. Quantum Archaeology */
+        #quantum-archaeology {
+            background: linear-gradient(180deg, #050505, #000);
+        }
+        
+        .archaeology-quantum {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            perspective: 2000px;
+        }
+        
+        .quantum-artifact {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            background: rgba(255, 255, 255, 0.01);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            transform-style: preserve-3d;
+            animation: artifact-float 10s ease-in-out infinite;
+        }
+        
+        @keyframes artifact-float {
+            0%, 100% {
+                transform: translateZ(0) rotateX(0) rotateY(0);
+            }
+            50% {
+                transform: translateZ(200px) rotateX(180deg) rotateY(180deg);
+            }
+        }
+        
+        /* 5. Memory Crystallization */
+        #memory-crystallization {
+            background: radial-gradient(circle at center, #1a1a1a, #000);
+        }
+        
+        .crystallization-chamber {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .memory-crystal {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+            background: rgba(255, 255, 255, 0.02);
+            animation: crystal-memory 8s linear infinite;
+        }
+        
+        @keyframes crystal-memory {
+            0% { transform: rotate(0deg) scale(0.5); opacity: 0; }
+            50% { transform: rotate(180deg) scale(1); opacity: 1; }
+            100% { transform: rotate(360deg) scale(0.5); opacity: 0; }
+        }
+        
+        /* 6. Dimensional Weaving */
+        #dimensional-weaving {
+            background: #000;
+        }
+        
+        .weaving-loom {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .dimension-thread {
+            position: absolute;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--apex-white), transparent);
+            animation: thread-weave 5s linear infinite;
+        }
+        
+        @keyframes thread-weave {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        /* 7. Entropy Symphony */
+        #entropy-symphony {
+            background: linear-gradient(135deg, #0a0a0a, #000);
+        }
+        
+        .symphony-entropy {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .entropy-conductor {
+            width: 800px;
+            height: 800px;
+            position: relative;
+        }
+        
+        .entropy-wave {
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            background: var(--apex-white);
+            top: 50%;
+            opacity: 0.2;
+            transform-origin: center;
+        }
+        
+        /* 8. Reality Compiler */
+        #reality-compiler {
+            background: #000;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            color: #0f0;
+        }
+        
+        .compiler-interface {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            padding: 40px;
+            overflow: hidden;
+        }
+        
+        .compile-line {
+            margin: 5px 0;
+            opacity: 0;
+            animation: compile-appear 0.5s forwards;
+        }
+        
+        @keyframes compile-appear {
+            0% { transform: translateX(-50px); opacity: 0; }
+            100% { transform: translateX(0); opacity: 1; }
+        }
+        
+        /* 9. Void Meditation Engine */
+        #void-meditation-engine {
+            background: radial-gradient(circle at center, #080808, #000);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .meditation-core {
+            width: 600px;
+            height: 600px;
+            position: relative;
+        }
+        
+        .meditation-ring {
+            position: absolute;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: meditate 10s ease-in-out infinite;
+        }
+        
+        @keyframes meditate {
+            0%, 100% { 
+                transform: translate(-50%, -50%) scale(0.5);
+                opacity: 0;
+            }
+            50% { 
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 1;
+            }
+        }
+        
+        /* 10. Silence Architecture */
+        #silence-architecture-apex {
+            background: var(--apex-pearl);
+        }
+        
+        .architecture-silence {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            perspective: 3000px;
+        }
+        
+        .silence-pillar {
+            position: absolute;
+            width: 100px;
+            height: 600px;
+            background: linear-gradient(to bottom, var(--apex-graphite), transparent);
+            transform-style: preserve-3d;
+        }
+        
+        /* 11. Consciousness Cartography */
+        #consciousness-cartography {
+            background: #000;
+        }
+        
+        .cartography-map {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+        
+        .consciousness-region {
+            position: absolute;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.01);
+            clip-path: polygon(
+                30% 0%, 70% 0%, 100% 30%,
+                100% 70%, 70% 100%, 30% 100%,
+                0% 70%, 0% 30%
+            );
+        }
+        
+        /* 12. Infinite Recursion Engine */
+        #infinite-recursion-engine {
+            background: radial-gradient(circle at center, #0a0a0a, #000);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .recursion-core {
+            width: 800px;
+            height: 800px;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: recurse-infinite 30s linear infinite;
+        }
+        
+        @keyframes recurse-infinite {
+            0% { transform: rotateX(0) rotateY(0) rotateZ(0); }
+            100% { transform: rotateX(360deg) rotateY(360deg) rotateZ(360deg); }
+        }
+        
+        .recursion-layer {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transform-style: preserve-3d;
+        }
+        
+        /* Apex navigation system */
+        .apex-navigator {
+            position: fixed;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+            display: flex;
+            gap: 40px;
+        }
+        
+        .apex-nav-node {
+            width: 30px;
+            height: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: transparent;
+            cursor: pointer;
+            transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+            position: relative;
+            clip-path: circle(50%);
+        }
+        
+        .apex-nav-node::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 10px;
+            height: 10px;
+            background: var(--apex-white);
+            transform: translate(-50%, -50%) scale(0);
+            transition: transform 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+            border-radius: 50%;
+        }
+        
+        .apex-nav-node:hover {
+            border-color: var(--apex-white);
+            transform: scale(1.5);
+        }
+        
+        .apex-nav-node:hover::before {
+            transform: translate(-50%, -50%) scale(1);
+        }
+        
+        /* Consciousness meter */
+        .consciousness-meter {
+            position: fixed;
+            top: 100px;
+            right: 100px;
+            width: 2px;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.1);
+            z-index: 1000;
+        }
+        
+        .consciousness-level {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            background: var(--apex-white);
+            animation: consciousness-rise 30s ease-in-out infinite;
+        }
+        
+        @keyframes consciousness-rise {
+            0%, 100% { height: 10%; }
+            50% { height: 90%; }
+        }
+    </style>
+</head>
+<body>
+    <div class="dimensional-cursor">
+        <div class="cursor-dimension" style="--scale: 1; --rotation: 0deg;"></div>
+        <div class="cursor-dimension" style="--scale: 0.7; --rotation: 60deg;"></div>
+        <div class="cursor-dimension" style="--scale: 0.4; --rotation: -60deg;"></div>
+    </div>
+    
+    <div class="quantum-substrate">
+        <div class="substrate-layer"></div>
+        <div class="substrate-layer" style="animation-delay: -20s; opacity: 0.01;"></div>
+        <div class="substrate-layer" style="animation-delay: -40s; opacity: 0.005;"></div>
+    </div>
+    
+    <div class="apex-container">
+        <h1 class="apex-title">
+            <div class="title-apex">
+                <span class="apex-letter" data-letter="A" style="animation-delay: 0s">A</span>
+                <span class="apex-letter" data-letter="P" style="animation-delay: 0.5s">P</span>
+                <span class="apex-letter" data-letter="E" style="animation-delay: 1s">E</span>
+                <span class="apex-letter" data-letter="X" style="animation-delay: 1.5s">X</span>
+            </div>
+        </h1>
+        
+        <div class="dimensions-grid">
+            <!-- 1. Consciousness Collapse -->
+            <div class="dimension-portal">
+                <div class="dimension-header">
+                    <div class="dimension-id">APEX://CONS.COLLAPSE.∞01</div>
+                    <h2 class="dimension-name">CONSCIOUSNESS<br>COLLAPSE</h2>
+                    <p class="dimension-concept">The moment awareness observes itself</p>
+                </div>
+                <div class="dimension-space" id="consciousness-collapse">
+                    <div class="collapse-field"></div>
+                </div>
+            </div>
+            
+            <!-- 2. Temporal Origami -->
+            <div class="dimension-portal">
+                <div class="dimension-header">
+                    <div class="dimension-id">APEX://TEMP.ORIGAMI.∞02</div>
+                    <h2 class="dimension-name">TEMPORAL<br>ORIGAMI</h2>
+                    <p class="dimension-concept">Time folding into impossible shapes</p>
+                </div>
+                <div class="dimension-space" id="temporal-origami">
+                    <div class="origami-time"></div>
+                </div>
+            </div>
+            
+            <!-- 3. Void Calligraphy -->
+            <div class="dimension-portal">
+                <div class="dimension-header">
+                    <div class="dimension-id">APEX://VOID.CALLI.∞03</div>
+                    <h2 class="dimension-name">VOID<br>CALLIGRAPHY</h2>
+                    <p class="dimension-concept">Writing existence with emptiness</p>
+                </div>
+                <div class="dimension-space" id="void-calligraphy">
+                    <div class="calligraphy-void"></div>
+                </div>
+            </div>
+            
+            <!-- 4. Quantum Archaeology -->
+            <div class="dimension-portal">
+                <div class="dimension-header">
+                    <div class="dimension-id">APEX://QUAN.ARCH.∞04</div>
+                    <h2 class="dimension-name">QUANTUM<br>ARCHAEOLOGY</h2>
+                    <p class="dimension-concept">Excavating possibilities that never were</p>
+                </div>
+                <div class="dimension-space" id="quantum-archaeology">
+                    <div class="archaeology-quantum"></div>
+                </div>
+            </div>
+            
+            <!-- 5. Memory Crystallization -->
+            <div class="dimension-portal">
+                <div class="dimension-header">
+                    <div class="dimension-id">APEX://MEM.CRYSTAL.∞05</div>
+                    <h2 class="dimension-name">MEMORY<br>CRYSTALLIZATION</h2>
+                    <p class="dimension-concept">Thoughts becoming geometric permanence</p>
+                </div>
+                <div class="dimension-space" id="memory-crystallization">
+                    <div class="crystallization-chamber"></div>
+                </div>
+            </div>
+            
+            <!-- 6. Dimensional Weaving -->
+            <div class="dimension-portal">
+                <div class="dimension-header">
+                    <div class="dimension-id">APEX://DIM.WEAVE.∞06</div>
+                    <h2 class="dimension-name">DIMENSIONAL<br>WEAVING</h2>
+                    <p class="dimension-concept">Interlacing parallel realities</p>
+                </div>
+                <div class="dimension-space" id="dimensional-weaving">
+                    <div class="weaving-loom"></div>
+                </div>
+            </div>
+            
+            <!-- 7. Entropy Symphony -->
+            <div class="dimension-portal">
+                <div class="dimension-header">
+                    <div class="dimension-id">APEX://ENTR.SYMPH.∞07</div>
+                    <h2 class="dimension-name">ENTROPY<br>SYMPHONY</h2>
+                    <p class="dimension-concept">Chaos composing its own destruction</p>
+                </div>
+                <div class="dimension-space" id="entropy-symphony">
+                    <div class="symphony-entropy">
+                        <div class="entropy-conductor"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 8. Reality Compiler -->
+            <div class="dimension-portal">
+                <div class="dimension-header">
+                    <div class="dimension-id">APEX://REAL.COMP.∞08</div>
+                    <h2 class="dimension-name">REALITY<br>COMPILER</h2>
+                    <p class="dimension-concept">Building existence from source code</p>
+                </div>
+                <div class="dimension-space" id="reality-compiler">
+                    <div class="compiler-interface"></div>
+                </div>
+            </div>
+            
+            <!-- 9. Void Meditation Engine -->
+            <div class="dimension-portal">
+                <div class="dimension-header">
+                    <div class="dimension-id">APEX://VOID.MED.∞09</div>
+                    <h2 class="dimension-name">VOID MEDITATION<br>ENGINE</h2>
+                    <p class="dimension-concept">Finding being in non-being</p>
+                </div>
+                <div class="dimension-space" id="void-meditation-engine">
+                    <div class="meditation-core"></div>
+                </div>
+            </div>
+            
+            <!-- 10. Silence Architecture -->
+            <div class="dimension-portal">
+                <div class="dimension-header">
+                    <div class="dimension-id">APEX://SIL.ARCH.∞10</div>
+                    <h2 class="dimension-name">SILENCE<br>ARCHITECTURE</h2>
+                    <p class="dimension-concept">Structures built from absence</p>
+                </div>
+                <div class="dimension-space" id="silence-architecture-apex">
+                    <div class="architecture-silence"></div>
+                </div>
+            </div>
+            
+            <!-- 11. Consciousness Cartography -->
+            <div class="dimension-portal">
+                <div class="dimension-header">
+                    <div class="dimension-id">APEX://CONS.CART.∞11</div>
+                    <h2 class="dimension-name">CONSCIOUSNESS<br>CARTOGRAPHY</h2>
+                    <p class="dimension-concept">Mapping territories of awareness</p>
+                </div>
+                <div class="dimension-space" id="consciousness-cartography">
+                    <div class="cartography-map"></div>
+                </div>
+            </div>
+            
+            <!-- 12. Infinite Recursion Engine -->
+            <div class="dimension-portal">
+                <div class="dimension-header">
+                    <div class="dimension-id">APEX://INF.REC.∞12</div>
+                    <h2 class="dimension-name">INFINITE<br>RECURSION ENGINE</h2>
+                    <p class="dimension-concept">Self-referencing into eternity</p>
+                </div>
+                <div class="dimension-space" id="infinite-recursion-engine">
+                    <div class="recursion-core"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <nav class="apex-navigator">
+        <div class="apex-nav-node" data-dimension="1"></div>
+        <div class="apex-nav-node" data-dimension="2"></div>
+        <div class="apex-nav-node" data-dimension="3"></div>
+        <div class="apex-nav-node" data-dimension="4"></div>
+        <div class="apex-nav-node" data-dimension="5"></div>
+        <div class="apex-nav-node" data-dimension="6"></div>
+    </nav>
+    
+    <div class="consciousness-meter">
+        <div class="consciousness-level"></div>
+    </div>
+    
+    <script>
+        // Dimensional cursor tracking
+        const cursor = document.querySelector('.dimensional-cursor');
+        let mouseX = 0, mouseY = 0;
+        let currentX = 0, currentY = 0;
+        
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+        });
+        
+        function animateDimensionalCursor() {
+            const dx = mouseX - currentX;
+            const dy = mouseY - currentY;
+            
+            // Multi-dimensional easing
+            currentX += dx * 0.06;
+            currentY += dy * 0.06;
+            
+            // Quantum fluctuation
+            const fluctuation = Math.sin(Date.now() * 0.002) * 3;
+            
+            cursor.style.left = (currentX + fluctuation) + 'px';
+            cursor.style.top = (currentY - fluctuation) + 'px';
+            
+            requestAnimationFrame(animateDimensionalCursor);
+        }
+        animateDimensionalCursor();
+        
+        // 1. Consciousness Collapse
+        const collapseField = document.querySelector('.collapse-field');
+        
+        // Create collapsing waves
+        for (let i = 0; i < 10; i++) {
+            const wave = document.createElement('div');
+            wave.className = 'consciousness-wave';
+            wave.style.animationDelay = `${i * 0.4}s`;
+            wave.style.width = wave.style.height = (600 - i * 50) + 'px';
+            collapseField.appendChild(wave);
+        }
+        
+        // 2. Temporal Origami
+        const origamiTime = document.querySelector('.origami-time');
+        
+        // Create time planes
+        const planePositions = [
+            { x: 0, y: 0, z: 0, rx: 0, ry: 0 },
+            { x: 200, y: 0, z: 0, rx: 0, ry: 90 },
+            { x: -200, y: 0, z: 0, rx: 0, ry: -90 },
+            { x: 0, y: 200, z: 0, rx: 90, ry: 0 },
+            { x: 0, y: -200, z: 0, rx: -90, ry: 0 },
+            { x: 0, y: 0, z: 200, rx: 0, ry: 0 },
+            { x: 0, y: 0, z: -200, rx: 0, ry: 180 }
+        ];
+        
+        planePositions.forEach((pos, i) => {
+            const plane = document.createElement('div');
+            plane.className = 'time-plane';
+            plane.style.transform = `translate3d(${pos.x}px, ${pos.y}px, ${pos.z}px) rotateX(${pos.rx}deg) rotateY(${pos.ry}deg)`;
+            plane.style.left = '50%';
+            plane.style.top = '50%';
+            plane.style.marginLeft = '-200px';
+            plane.style.marginTop = '-200px';
+            origamiTime.appendChild(plane);
+        });
+        
+        // 3. Void Calligraphy
+        const calligraphyVoid = document.querySelector('.calligraphy-void');
+        let isDrawing = false;
+        
+        calligraphyVoid.addEventListener('mousedown', () => isDrawing = true);
+        calligraphyVoid.addEventListener('mouseup', () => isDrawing = false);
+        calligraphyVoid.addEventListener('mouseleave', () => isDrawing = false);
+        
+        calligraphyVoid.addEventListener('mousemove', (e) => {
+            if (!isDrawing) return;
+            
+            const rect = calligraphyVoid.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            
+            const stroke = document.createElement('div');
+            stroke.className = 'void-stroke';
+            
+            const size = 20 + Math.random() * 40;
+            stroke.style.width = size + 'px';
+            stroke.style.height = size + 'px';
+            stroke.style.left = (x - size/2) + 'px';
+            stroke.style.top = (y - size/2) + 'px';
+            
+            calligraphyVoid.appendChild(stroke);
+            
+            setTimeout(() => stroke.remove(), 3000);
+        });
+        
+        // 4. Quantum Archaeology
+        const archaeologyQuantum = document.querySelector('.archaeology-quantum');
+        
+        // Create quantum artifacts
+        for (let i = 0; i < 8; i++) {
+            const artifact = document.createElement('div');
+            artifact.className = 'quantum-artifact';
+            
+            const x = Math.random() * (archaeologyQuantum.offsetWidth - 150);
+            const y = Math.random() * (archaeologyQuantum.offsetHeight - 150);
+            
+            artifact.style.left = x + 'px';
+            artifact.style.top = y + 'px';
+            artifact.style.animationDelay = `${i * 1.25}s`;
+            
+            archaeologyQuantum.appendChild(artifact);
+        }
+        
+        // 5. Memory Crystallization
+        const crystallizationChamber = document.querySelector('.crystallization-chamber');
+        
+        // Create memory crystals
+        for (let i = 0; i < 6; i++) {
+            const crystal = document.createElement('div');
+            crystal.className = 'memory-crystal';
+            crystal.style.animationDelay = `${i * 1.33}s`;
+            crystal.style.transform = `rotate(${i * 60}deg)`;
+            crystallizationChamber.appendChild(crystal);
+        }
+        
+        // 6. Dimensional Weaving
+        const weavingLoom = document.querySelector('.weaving-loom');
+        
+        // Create dimensional threads
+        function weaveThread() {
+            const thread = document.createElement('div');
+            thread.className = 'dimension-thread';
+            
+            const isVertical = Math.random() > 0.5;
+            
+            if (isVertical) {
+                thread.style.width = '1px';
+                thread.style.height = '100%';
+                thread.style.left = Math.random() * weavingLoom.offsetWidth + 'px';
+                thread.style.background = 'linear-gradient(to bottom, transparent, var(--apex-white), transparent)';
+                thread.style.animation = 'thread-weave-vertical 5s linear infinite';
+            } else {
+                thread.style.width = '100%';
+                thread.style.top = Math.random() * weavingLoom.offsetHeight + 'px';
+            }
+            
+            weavingLoom.appendChild(thread);
+            
+            setTimeout(() => thread.remove(), 5000);
+        }
+        
+        setInterval(weaveThread, 200);
+        
+        // 7. Entropy Symphony
+        const entropyConductor = document.querySelector('.entropy-conductor');
+        
+        // Create entropy waves
+        for (let i = 0; i < 36; i++) {
+            const wave = document.createElement('div');
+            wave.className = 'entropy-wave';
+            wave.style.transform = `rotate(${i * 10}deg)`;
+            wave.style.opacity = 0.1 + Math.random() * 0.2;
+            
+            wave.animate([
+                { width: '0%', opacity: 0 },
+                { width: '100%', opacity: 0.3 },
+                { width: '0%', opacity: 0 }
+            ], {
+                duration: 3000 + Math.random() * 2000,
+                iterations: Infinity,
+                easing: 'ease-in-out'
+            });
+            
+            entropyConductor.appendChild(wave);
+        }
+        
+        // 8. Reality Compiler
+        const compilerInterface = document.querySelector('.compiler-interface');
+        const codeLines = [
+            'reality.initialize();',
+            'universe.constants.load();',
+            'spacetime.fabric.weave();',
+            'consciousness.modules.import();',
+            'quantum.fields.generate();',
+            'dimensions.parallel.connect();',
+            'entropy.engine.start();',
+            'time.flow.enable();',
+            'matter.particles.create();',
+            'energy.conservation.enforce();',
+            'causality.chains.link();',
+            'observer.effects.apply();',
+            'reality.compile()... SUCCESS'
+        ];
+        
+        function compileLine(index) {
+            if (index >= codeLines.length) {
+                setTimeout(() => {
+                    compilerInterface.innerHTML = '';
+                    compileLine(0);
+                }, 3000);
+                return;
+            }
+            
+            const line = document.createElement('div');
+            line.className = 'compile-line';
+            line.textContent = '> ' + codeLines[index];
+            line.style.animationDelay = '0s';
+            compilerInterface.appendChild(line);
+            
+            setTimeout(() => compileLine(index + 1), 300);
+        }
+        
+        compileLine(0);
+        
+        // 9. Void Meditation Engine
+        const meditationCore = document.querySelector('.meditation-core');
+        
+        // Create meditation rings
+        for (let i = 0; i < 12; i++) {
+            const ring = document.createElement('div');
+            ring.className = 'meditation-ring';
+            
+            const size = 100 + i * 50;
+            ring.style.width = size + 'px';
+            ring.style.height = size + 'px';
+            ring.style.animationDelay = `${i * 0.8}s`;
+            ring.style.animationDuration = `${10 + i}s`;
+            
+            meditationCore.appendChild(ring);
+        }
+        
+        // 10. Silence Architecture
+        const architectureSilence = document.querySelector('.architecture-silence');
+        
+        // Create silence pillars
+        for (let i = 0; i < 8; i++) {
+            const pillar = document.createElement('div');
+            pillar.className = 'silence-pillar';
+            
+            const x = (i / 8) * architectureSilence.offsetWidth;
+            const z = Math.sin(i * 0.8) * 200;
+            
+            pillar.style.left = x + 'px';
+            pillar.style.top = '50%';
+            pillar.style.transform = `translate3d(0, -50%, ${z}px) rotateY(${i * 20}deg)`;
+            
+            architectureSilence.appendChild(pillar);
+        }
+        
+        // 11. Consciousness Cartography
+        const cartographyMap = document.querySelector('.cartography-map');
+        
+        // Create consciousness regions
+        for (let i = 0; i < 15; i++) {
+            const region = document.createElement('div');
+            region.className = 'consciousness-region';
+            
+            const size = 100 + Math.random() * 200;
+            region.style.width = size + 'px';
+            region.style.height = size + 'px';
+            region.style.left = Math.random() * (cartographyMap.offsetWidth - size) + 'px';
+            region.style.top = Math.random() * (cartographyMap.offsetHeight - size) + 'px';
+            region.style.transform = `rotate(${Math.random() * 360}deg)`;
+            
+            cartographyMap.appendChild(region);
+            
+            // Pulsing animation
+            region.animate([
+                { opacity: 0.01, transform: `rotate(${Math.random() * 360}deg) scale(0.9)` },
+                { opacity: 0.05, transform: `rotate(${Math.random() * 360}deg) scale(1.1)` },
+                { opacity: 0.01, transform: `rotate(${Math.random() * 360}deg) scale(0.9)` }
+            ], {
+                duration: 5000 + Math.random() * 5000,
+                iterations: Infinity,
+                easing: 'ease-in-out'
+            });
+        }
+        
+        // 12. Infinite Recursion Engine
+        const recursionCore = document.querySelector('.recursion-core');
+        
+        // Create recursive layers
+        function createRecursiveLayer(size, depth) {
+            if (depth <= 0) return;
+            
+            const layer = document.createElement('div');
+            layer.className = 'recursion-layer';
+            layer.style.width = size + 'px';
+            layer.style.height = size + 'px';
+            layer.style.left = `calc(50% - ${size/2}px)`;
+            layer.style.top = `calc(50% - ${size/2}px)`;
+            layer.style.transform = `translateZ(${depth * 50}px) rotateX(${depth * 30}deg) rotateY(${depth * 30}deg)`;
+            
+            recursionCore.appendChild(layer);
+            
+            createRecursiveLayer(size * 0.8, depth - 1);
+        }
+        
+        createRecursiveLayer(800, 10);
+        
+        // Navigation
+        document.querySelectorAll('.apex-nav-node').forEach((node, index) => {
+            node.addEventListener('click', () => {
+                const targetDimension = document.querySelectorAll('.dimension-portal')[index * 2];
+                if (targetDimension) {
+                    targetDimension.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            });
+        });
+        
+        // Add vertical weave animation
+        const verticalStyle = document.createElement('style');
+        verticalStyle.textContent = `
+            @keyframes thread-weave-vertical {
+                0% { transform: translateY(-100%); }
+                100% { transform: translateY(100%); }
+            }
+        `;
+        document.head.appendChild(verticalStyle);
+    </script>
+</body>
+</html>

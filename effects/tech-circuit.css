@@ -1,0 +1,73 @@
+/* effects/tech-circuit.css */
+[data-effect="tech-circuit"] {
+    position: relative;
+    overflow: hidden;
+    background: var(--circuit-bg, #050508);
+    /* Tunables (overridden via JS inline vars) */
+    --circuit-color: #00f0ff;
+    --circuit-glow: 20px;
+    --trace-thickness: 2px;
+    --node-size: 6px;
+    --pulse-speed: 3s;
+  }
+  
+  /* Lines (traces) */
+  [data-effect="tech-circuit"] .circuit-line {
+    position: absolute;
+    background: var(--circuit-color);
+    box-shadow: 0 0 10px var(--circuit-color), 0 0 var(--circuit-glow) var(--circuit-color);
+    opacity: 0.9;
+  }
+  
+  /* Horizontal vs Vertical (we’ll size in JS) */
+  [data-effect="tech-circuit"] .circuit-line.h { height: var(--trace-thickness); }
+  [data-effect="tech-circuit"] .circuit-line.v { width:  var(--trace-thickness); }
+  
+  /* Nodes (junctions) */
+  [data-effect="tech-circuit"] .circuit-node {
+    position: absolute;
+    width: var(--node-size);
+    height: var(--node-size);
+    border-radius: 50%;
+    background: var(--circuit-color);
+    box-shadow:
+      0 0 6px var(--circuit-color),
+      0 0 var(--circuit-glow) var(--circuit-color),
+      inset 0 0 4px var(--circuit-color);
+    transform: translate(-50%, -50%);
+    animation: node-pulse var(--pulse-speed) ease-in-out infinite;
+  }
+  
+  /* Data packets that travel along traces */
+  [data-effect="tech-circuit"] .packet {
+    position: absolute;
+    width: calc(var(--node-size) * 0.5);
+    height: calc(var(--node-size) * 0.5);
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 6px #fff, 0 0 10px var(--circuit-color);
+    opacity: 0.9;
+  }
+  
+  /* Keyframes */
+  @keyframes node-pulse {
+    0%, 100% { filter: brightness(1); }
+    50%      { filter: brightness(1.6); }
+  }
+  
+  /* Horizontal packet animation (move along X) */
+  @keyframes packet-h {
+    0%   { transform: translateX(0); opacity: 0; }
+    10%  { opacity: 1; }
+    90%  { opacity: 1; }
+    100% { transform: translateX(var(--packet-span, 100%)); opacity: 0; }
+  }
+  
+  /* Vertical packet animation (move along Y) */
+  @keyframes packet-v {
+    0%   { transform: translateY(0); opacity: 0; }
+    10%  { opacity: 1; }
+    90%  { opacity: 1; }
+    100% { transform: translateY(var(--packet-span, 100%)); opacity: 0; }
+  }
+  

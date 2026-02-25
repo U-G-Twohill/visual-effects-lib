@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prismatic Essence</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            /* Base palette */
+            --prism-white: #ffffff;
+            --prism-light: #f8f9fa;
+            --prism-gray: #6c757d;
+            --prism-dark: #212529;
+            --prism-black: #000000;
+            
+            /* Vibrant spectrum */
+            --spectrum-red: #ff0844;
+            --spectrum-orange: #ff6600;
+            --spectrum-yellow: #ffd600;
+            --spectrum-green: #00ff88;
+            --spectrum-cyan: #00e5ff;
+            --spectrum-blue: #0066ff;
+            --spectrum-purple: #8800ff;
+            --spectrum-magenta: #ff0088;
+            
+            /* Pastel variants */
+            --pastel-pink: #ffd6e8;
+            --pastel-peach: #ffe5cc;
+            --pastel-lemon: #fff9cc;
+            --pastel-mint: #d6ffec;
+            --pastel-sky: #d6f0ff;
+            --pastel-lavender: #e8d6ff;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: var(--prism-black);
+            color: var(--prism-white);
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        /* Prismatic background effect */
+        .prism-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(255, 8, 68, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(0, 229, 255, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(136, 0, 255, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 60px 30px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        /* Animated prismatic title */
+        .prism-title {
+            font-size: 5rem;
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 80px;
+            letter-spacing: -2px;
+            position: relative;
+        }
+        
+        .prism-title span {
+            display: inline-block;
+            animation: prism-wave 3s ease-in-out infinite;
+            animation-delay: calc(var(--i) * 0.1s);
+        }
+        
+        @keyframes prism-wave {
+            0%, 100% { 
+                transform: translateY(0);
+                color: var(--spectrum-red);
+            }
+            20% { color: var(--spectrum-orange); }
+            40% { 
+                transform: translateY(-20px);
+                color: var(--spectrum-yellow);
+            }
+            60% { color: var(--spectrum-green); }
+            80% { color: var(--spectrum-blue); }
+        }
+        
+        .visuals-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 80px;
+        }
+        
+        .visual-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .visual-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        .visual-header {
+            padding: 24px;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(20px);
+        }
+        
+        .visual-name {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .visual-desc {
+            color: var(--prism-gray);
+            font-size: 0.9rem;
+        }
+        
+        .visual-canvas {
+            height: 350px;
+            position: relative;
+            overflow: hidden;
+            background: rgba(0, 0, 0, 0.5);
+        }
+        
+        /* 1. Hue Wheel */
+        #hue-wheel {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .hue-circle {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: conic-gradient(
+                from 0deg,
+                var(--spectrum-red),
+                var(--spectrum-orange),
+                var(--spectrum-yellow),
+                var(--spectrum-green),
+                var(--spectrum-cyan),
+                var(--spectrum-blue),
+                var(--spectrum-purple),
+                var(--spectrum-magenta),
+                var(--spectrum-red)
+            );
+            animation: spin 20s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* 2. Gradient Mesh */
+        #gradient-mesh {
+            background: 
+                radial-gradient(circle at 0% 0%, var(--spectrum-red) 0%, transparent 40%),
+                radial-gradient(circle at 100% 0%, var(--spectrum-blue) 0%, transparent 40%),
+                radial-gradient(circle at 100% 100%, var(--spectrum-green) 0%, transparent 40%),
+                radial-gradient(circle at 0% 100%, var(--spectrum-purple) 0%, transparent 40%);
+            animation: mesh-morph 10s ease-in-out infinite;
+        }
+        
+        @keyframes mesh-morph {
+            0%, 100% { filter: hue-rotate(0deg) blur(0px); }
+            50% { filter: hue-rotate(180deg) blur(2px); }
+        }
+        
+        /* 3. Color Cascade */
+        #color-cascade {
+            background: var(--prism-dark);
+        }
+        
+        .cascade-bar {
+            position: absolute;
+            width: 100%;
+            height: 4px;
+            left: 0;
+            animation: cascade-fall 3s ease-in-out infinite;
+        }
+        
+        @keyframes cascade-fall {
+            0% {
+                top: -4px;
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                top: 100%;
+                opacity: 0;
+            }
+        }
+        
+        /* 4. Prism Split */
+        #prism-split {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--prism-black);
+        }
+        
+        .prism-light {
+            width: 2px;
+            height: 200px;
+            background: white;
+            position: relative;
+        }
+        
+        .prism-light::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 100%;
+            width: 200px;
+            height: 2px;
+            background: linear-gradient(90deg, 
+                var(--spectrum-red),
+                var(--spectrum-orange),
+                var(--spectrum-yellow),
+                var(--spectrum-green),
+                var(--spectrum-cyan),
+                var(--spectrum-blue),
+                var(--spectrum-purple)
+            );
+            transform: translateY(-50%);
+            animation: prism-expand 3s ease-in-out infinite;
+        }
+        
+        @keyframes prism-expand {
+            0%, 100% { width: 0; opacity: 0; }
+            50% { width: 200px; opacity: 1; }
+        }
+        
+        /* 5. Aurora Borealis */
+        #aurora {
+            background: linear-gradient(180deg, #001, #000);
+            position: relative;
+        }
+        
+        .aurora-wave {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0.3;
+            filter: blur(40px);
+            animation: aurora-flow 15s ease-in-out infinite;
+        }
+        
+        .aurora-1 {
+            background: linear-gradient(45deg, transparent, var(--spectrum-green), transparent);
+        }
+        
+        .aurora-2 {
+            background: linear-gradient(-45deg, transparent, var(--spectrum-cyan), transparent);
+            animation-delay: 5s;
+        }
+        
+        .aurora-3 {
+            background: linear-gradient(90deg, transparent, var(--spectrum-purple), transparent);
+            animation-delay: 10s;
+        }
+        
+        @keyframes aurora-flow {
+            0%, 100% { transform: translateY(100%); }
+            50% { transform: translateY(-100%); }
+        }
+        
+        /* 6. Neon Grid */
+        #neon-grid {
+            background: #0a0a0a;
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            grid-template-rows: repeat(8, 1fr);
+            padding: 20px;
+            gap: 2px;
+        }
+        
+        .neon-cell {
+            background: transparent;
+            border: 1px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .neon-cell:hover {
+            border-color: var(--spectrum-cyan);
+            box-shadow: 
+                0 0 10px var(--spectrum-cyan),
+                inset 0 0 10px var(--spectrum-cyan);
+        }
+        
+        /* 7. Pastel Clouds */
+        #pastel-clouds {
+            background: linear-gradient(180deg, var(--pastel-sky), var(--pastel-pink));
+        }
+        
+        .cloud {
+            position: absolute;
+            width: 150px;
+            height: 60px;
+            background: white;
+            border-radius: 100px;
+            opacity: 0.6;
+            animation: float-by 20s linear infinite;
+        }
+        
+        .cloud::before {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            background: white;
+            border-radius: 50%;
+            top: -25px;
+            left: 20px;
+        }
+        
+        .cloud::after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 40px;
+            background: white;
+            border-radius: 50%;
+            top: -20px;
+            right: 20px;
+        }
+        
+        @keyframes float-by {
+            0% { transform: translateX(-200px); }
+            100% { transform: translateX(calc(100% + 200px)); }
+        }
+        
+        /* 8. RGB Overlap */
+        #rgb-overlap {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--prism-black);
+        }
+        
+        .rgb-circle {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            position: absolute;
+            mix-blend-mode: screen;
+            animation: rgb-pulse 4s ease-in-out infinite;
+        }
+        
+        .rgb-r {
+            background: #ff0000;
+            transform: translateX(-30px);
+        }
+        
+        .rgb-g {
+            background: #00ff00;
+            transform: translateX(30px) translateY(-20px);
+        }
+        
+        .rgb-b {
+            background: #0000ff;
+            transform: translateY(40px);
+        }
+        
+        @keyframes rgb-pulse {
+            0%, 100% { transform: scale(1) translate(var(--x, 0), var(--y, 0)); }
+            50% { transform: scale(1.2) translate(var(--x, 0), var(--y, 0)); }
+        }
+        
+        /* 9. Spectrum Bar */
+        #spectrum-bar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--prism-dark);
+        }
+        
+        .spectrum {
+            width: 80%;
+            height: 40px;
+            background: linear-gradient(90deg,
+                var(--spectrum-red),
+                var(--spectrum-orange),
+                var(--spectrum-yellow),
+                var(--spectrum-green),
+                var(--spectrum-cyan),
+                var(--spectrum-blue),
+                var(--spectrum-purple)
+            );
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .spectrum::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            animation: spectrum-shine 3s ease-in-out infinite;
+        }
+        
+        @keyframes spectrum-shine {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+        
+        /* 10. Color Morph */
+        #color-morph {
+            background: var(--spectrum-red);
+            animation: morph-bg 10s ease-in-out infinite;
+        }
+        
+        @keyframes morph-bg {
+            0%, 100% { background: var(--spectrum-red); }
+            14% { background: var(--spectrum-orange); }
+            28% { background: var(--spectrum-yellow); }
+            42% { background: var(--spectrum-green); }
+            57% { background: var(--spectrum-cyan); }
+            71% { background: var(--spectrum-blue); }
+            85% { background: var(--spectrum-purple); }
+        }
+        
+        /* 11. Holographic */
+        #holographic {
+            background: linear-gradient(45deg, 
+                #ff0080,
+                #ff8c00,
+                #ffd700,
+                #00ff00,
+                #00ffff,
+                #0080ff,
+                #8000ff
+            );
+            background-size: 400% 400%;
+            animation: holo-shift 5s ease infinite;
+        }
+        
+        .holo-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                0deg,
+                transparent,
+                transparent 2px,
+                rgba(255, 255, 255, 0.03) 2px,
+                rgba(255, 255, 255, 0.03) 4px
+            );
+        }
+        
+        @keyframes holo-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        /* 12. Paint Drops */
+        #paint-drops {
+            background: var(--prism-white);
+            cursor: pointer;
+        }
+        
+        .paint-drop {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            animation: drop-fall 2s ease-in forwards;
+        }
+        
+        @keyframes drop-fall {
+            0% {
+                transform: translateY(0) scale(0);
+                opacity: 1;
+            }
+            50% {
+                transform: translateY(100px) scale(1);
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(150px) scale(2);
+                opacity: 0;
+            }
+        }
+        
+        /* Navigation */
+        .nav-bar {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+            padding: 15px 30px;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            z-index: 1000;
+        }
+        
+        .nav-item {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--prism-gray);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-item:hover {
+            background: var(--spectrum-cyan);
+            transform: scale(1.5);
+            box-shadow: 0 0 10px var(--spectrum-cyan);
+        }
+    </style>
+</head>
+<body>
+    <div class="prism-bg"></div>
+    
+    <div class="container">
+        <h1 class="prism-title">
+            <span style="--i: 0">P</span>
+            <span style="--i: 1">R</span>
+            <span style="--i: 2">I</span>
+            <span style="--i: 3">S</span>
+            <span style="--i: 4">M</span>
+            <span style="--i: 5">A</span>
+            <span style="--i: 6">T</span>
+            <span style="--i: 7">I</span>
+            <span style="--i: 8">C</span>
+        </h1>
+        
+        <div class="visuals-grid">
+            <!-- 1. Hue Wheel -->
+            <div class="visual-card">
+                <div class="visual-header">
+                    <h2 class="visual-name">Hue Wheel</h2>
+                    <p class="visual-desc">360° of pure color</p>
+                </div>
+                <div class="visual-canvas" id="hue-wheel">
+                    <div class="hue-circle"></div>
+                </div>
+            </div>
+            
+            <!-- 2. Gradient Mesh -->
+            <div class="visual-card">
+                <div class="visual-header">
+                    <h2 class="visual-name">Gradient Mesh</h2>
+                    <p class="visual-desc">Blended color fields</p>
+                </div>
+                <div class="visual-canvas" id="gradient-mesh"></div>
+            </div>
+            
+            <!-- 3. Color Cascade -->
+            <div class="visual-card">
+                <div class="visual-header">
+                    <h2 class="visual-name">Color Cascade</h2>
+                    <p class="visual-desc">Falling rainbow</p>
+                </div>
+                <div class="visual-canvas" id="color-cascade"></div>
+            </div>
+            
+            <!-- 4. Prism Split -->
+            <div class="visual-card">
+                <div class="visual-header">
+                    <h2 class="visual-name">Prism Split</h2>
+                    <p class="visual-desc">Light decomposition</p>
+                </div>
+                <div class="visual-canvas" id="prism-split">
+                    <div class="prism-light"></div>
+                </div>
+            </div>
+            
+            <!-- 5. Aurora Borealis -->
+            <div class="visual-card">
+                <div class="visual-header">
+                    <h2 class="visual-name">Aurora Borealis</h2>
+                    <p class="visual-desc">Northern lights effect</p>
+                </div>
+                <div class="visual-canvas" id="aurora">
+                    <div class="aurora-wave aurora-1"></div>
+                    <div class="aurora-wave aurora-2"></div>
+                    <div class="aurora-wave aurora-3"></div>
+                </div>
+            </div>
+            
+            <!-- 6. Neon Grid -->
+            <div class="visual-card">
+                <div class="visual-header">
+                    <h2 class="visual-name">Neon Grid</h2>
+                    <p class="visual-desc">Hover to illuminate</p>
+                </div>
+                <div class="visual-canvas" id="neon-grid"></div>
+            </div>
+            
+            <!-- 7. Pastel Clouds -->
+            <div class="visual-card">
+                <div class="visual-header">
+                    <h2 class="visual-name">Pastel Clouds</h2>
+                    <p class="visual-desc">Soft floating shapes</p>
+                </div>
+                <div class="visual-canvas" id="pastel-clouds"></div>
+            </div>
+            
+            <!-- 8. RGB Overlap -->
+            <div class="visual-card">
+                <div class="visual-header">
+                    <h2 class="visual-name">RGB Overlap</h2>
+                    <p class="visual-desc">Additive color mixing</p>
+                </div>
+                <div class="visual-canvas" id="rgb-overlap">
+                    <div class="rgb-circle rgb-r" style="--x: -30px; --y: 0;"></div>
+                    <div class="rgb-circle rgb-g" style="--x: 30px; --y: -20px;"></div>
+                    <div class="rgb-circle rgb-b" style="--x: 0; --y: 40px;"></div>
+                </div>
+            </div>
+            
+            <!-- 9. Spectrum Bar -->
+            <div class="visual-card">
+                <div class="visual-header">
+                    <h2 class="visual-name">Spectrum Bar</h2>
+                    <p class="visual-desc">Full color range</p>
+                </div>
+                <div class="visual-canvas" id="spectrum-bar">
+                    <div class="spectrum"></div>
+                </div>
+            </div>
+            
+            <!-- 10. Color Morph -->
+            <div class="visual-card">
+                <div class="visual-header">
+                    <h2 class="visual-name">Color Morph</h2>
+                    <p class="visual-desc">Smooth transitions</p>
+                </div>
+                <div class="visual-canvas" id="color-morph"></div>
+            </div>
+            
+            <!-- 11. Holographic -->
+            <div class="visual-card">
+                <div class="visual-header">
+                    <h2 class="visual-name">Holographic</h2>
+                    <p class="visual-desc">Iridescent surface</p>
+                </div>
+                <div class="visual-canvas" id="holographic">
+                    <div class="holo-overlay"></div>
+                </div>
+            </div>
+            
+            <!-- 12. Paint Drops -->
+            <div class="visual-card">
+                <div class="visual-header">
+                    <h2 class="visual-name">Paint Drops</h2>
+                    <p class="visual-desc">Click to drop color</p>
+                </div>
+                <div class="visual-canvas" id="paint-drops"></div>
+            </div>
+        </div>
+    </div>
+    
+    <nav class="nav-bar">
+        <div class="nav-item"></div>
+        <div class="nav-item"></div>
+        <div class="nav-item"></div>
+        <div class="nav-item"></div>
+        <div class="nav-item"></div>
+        <div class="nav-item"></div>
+    </nav>
+    
+    <script>
+        // 3. Color Cascade
+        const cascade = document.getElementById('color-cascade');
+        const cascadeColors = [
+            'var(--spectrum-red)',
+            'var(--spectrum-orange)',
+            'var(--spectrum-yellow)',
+            'var(--spectrum-green)',
+            'var(--spectrum-cyan)',
+            'var(--spectrum-blue)',
+            'var(--spectrum-purple)'
+        ];
+        
+        function createCascadeBar() {
+            const bar = document.createElement('div');
+            bar.className = 'cascade-bar';
+            bar.style.background = cascadeColors[Math.floor(Math.random() * cascadeColors.length)];
+            bar.style.animationDelay = Math.random() * 3 + 's';
+            cascade.appendChild(bar);
+            
+            setTimeout(() => bar.remove(), 3000);
+        }
+        
+        setInterval(createCascadeBar, 300);
+        
+        // 6. Neon Grid
+        const neonGrid = document.getElementById('neon-grid');
+        for (let i = 0; i < 64; i++) {
+            const cell = document.createElement('div');
+            cell.className = 'neon-cell';
+            neonGrid.appendChild(cell);
+        }
+        
+        // 7. Pastel Clouds
+        const pastelClouds = document.getElementById('pastel-clouds');
+        
+        function createCloud() {
+            const cloud = document.createElement('div');
+            cloud.className = 'cloud';
+            cloud.style.top = Math.random() * 80 + '%';
+            cloud.style.animationDuration = (15 + Math.random() * 10) + 's';
+            cloud.style.opacity = 0.3 + Math.random() * 0.3;
+            pastelClouds.appendChild(cloud);
+            
+            setTimeout(() => cloud.remove(), 25000);
+        }
+        
+        // Create initial clouds
+        for (let i = 0; i < 3; i++) {
+            setTimeout(createCloud, i * 5000);
+        }
+        setInterval(createCloud, 8000);
+        
+        // 12. Paint Drops
+        const paintDrops = document.getElementById('paint-drops');
+        const dropColors = [
+            '#ff0844',
+            '#ff6600',
+            '#ffd600',
+            '#00ff88',
+            '#00e5ff',
+            '#0066ff',
+            '#8800ff',
+            '#ff0088'
+        ];
+        
+        paintDrops.addEventListener('click', (e) => {
+            const rect = paintDrops.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            
+            const drop = document.createElement('div');
+            drop.className = 'paint-drop';
+            drop.style.left = (x - 25) + 'px';
+            drop.style.top = (y - 25) + 'px';
+            drop.style.background = dropColors[Math.floor(Math.random() * dropColors.length)];
+            paintDrops.appendChild(drop);
+            
+            setTimeout(() => drop.remove(), 2000);
+        });
+        
+        // Navigation
+        document.querySelectorAll('.nav-item').forEach((item, index) => {
+            item.addEventListener('click', () => {
+                const cards = document.querySelectorAll('.visual-card');
+                const targetCard = cards[index * 2];
+                if (targetCard) {
+                    targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
